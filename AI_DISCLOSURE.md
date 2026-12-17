@@ -13,9 +13,10 @@
 - **Live Runtime Adapter (`llm_adapter.py`):**
   - **Default:** Local open-weight **Ollama** (`RADAR_LLM_PROVIDER=ollama`, configurable via `OLLAMA_MODELS` / `RADAR_LLM_MODEL`, e.g., `qwen2.5:7b`, `llama3.1:8b`, `mistral:7b` at `http://127.0.0.1:11434`), **`$0.00` runtime cost**.
   - **Optional:** Any user-configured free-tier OpenAI-compatible endpoint (`RADAR_LLM_PROVIDER=openai_compat`, `RADAR_OPENAI_BASE_URL`, `RADAR_LLM_MODEL`, `RADAR_OPENAI_API_KEY`).
-- **Environment Availability & Projected Live Token Budget:**
+- **Projected Live Token Budget & Pre-Rendered Snapshot Provenance:**
   - Build environment check: `ollama` is **not installed** (`ollama_not_installed`, `http://127.0.0.1:11434` inactive) and `/home` has `17G` free; no large weights were downloaded.
-  - Projected live Ollama budget (`estimate_live_llm_budget()` in `llm_adapter.py`): deterministic pre-filtering and deduplication eliminate expired/noise/duplicate items (`218` rejected + `6` duplicates collapsed + `493` unpromoted raw inbox items), so only bounded Stage 1 slices (`166` surfaced / up to `50` unseen candidates per worker) invoke `llm_adapter.py` (`~1,650` prompt + `~950` completion tokens per batch call at `$0.00` local cost).
+  - **Runtime Provenance vs. Static Demo Snapshot:** Inside this repository, `llm_adapter.py` executes strictly via local open-weight **Ollama** or a **free-tier OpenAI-compatible endpoint** (`$0.00` runtime cost; zero `agy` calls exist anywhere in this codebase). The bundled pre-rendered static judge preview (`data/snapshot_enriched.json` / `docs/index.html`) captures a **full accumulated multi-source sweep** (`902` items, not daily volume) exported from the earlier personal prototype run (`~/.opportunity_radar` using `agy` / `gemini-4-hydrogen-high`), stripped of all personal/third-party PII, and re-deduplicated/rendered deterministically via `radar_helper.py` + `radar_render.py`.
+  - Projected live Ollama budget (`estimate_live_llm_budget()` in `llm_adapter.py`): deterministic pre-filtering and deduplication eliminate expired/noise/duplicate items (`218` rejected + `10` duplicate pairs collapsed + `493` unpromoted raw inbox items), so only bounded Stage 1 slices (`162` surfaced / up to `50` unseen candidates per worker) invoke `llm_adapter.py` (`~1,650` prompt + `~950` completion tokens per batch call at `$0.00` local cost).
 
 ---
 

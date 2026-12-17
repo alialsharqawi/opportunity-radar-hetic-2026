@@ -3,15 +3,15 @@
   "today_cairo": "2026-12-17",
   "generated_at_cairo": "2026-12-17 07:20",
   "summary": {
-    "total_active": 166,
+    "total_active": 162,
     "total_catalog_open": 214,
     "brief_coverage": 98.6,
     "schema_warnings": 0,
-    "new_today": 51,
-    "urgent_lt_7d": 33,
+    "new_today": 50,
+    "urgent_lt_7d": 29,
     "applied_count": 0,
     "saved_count": 0,
-    "avg_fit_score": 78,
+    "avg_fit_score": 77,
     "skipped_expired": 0,
     "rejected_today_count": 218,
     "near_miss_count": 29,
@@ -2070,62 +2070,6 @@
       "owner_blocker_tag": ""
     },
     {
-      "id": "71586e72bcb01448",
-      "title": "Cloud Computing Kickoff: Demystifying the Cloud",
-      "org": "GDG on Campus — الأكاديمية العربية للعلوم والتكنولوجيا (AAST أبو قير)",
-      "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-arab-academy-for-science-technology-and-maritime-transport-abu-qir-egypt-presents-cloud-computing-kickoff-demystifying-the-cloud/",
-      "canonical_url": "https://gdg.community.dev/events/details/google-gdg-on-campus-arab-academy-for-science-technology-and-maritime-transport-abu-qir-egypt-presents-cloud-computing-kickoff-demystifying-the-cloud",
-      "status": "open",
-      "deadline": "2026-12-17",
-      "track": "5",
-      "track_fit": "general_or_idea",
-      "fit_score": 82,
-      "location": "مصر (الأكاديمية العربية — أبو قير، الإسكندرية)",
-      "eligibility_level": "⚠️ مؤهل بشروط",
-      "eligibility_notes": "فعالية مجانية اليوم الخميس 17 ديسمبر 2026 (2:00 م – 4:00 م بتوقيت القاهرة)؛ تُعقد داخل حرم الأكاديمية العربية بأبي قير بالإسكندرية، لذا يُنصح بتأكيد الـ RSVP والتحقق من ضوابط دخول الزوار من خارج الجامعة.",
-      "team_requirement": "فردي",
-      "stage_requirement": "لا يشترط مشروعاً",
-      "benefits": "تدريبات عملية ومناقشات مع متخصصين حول أساسيات الحوسبة السحابية وبناء التطبيقات على السحابة + تشبيك مع طلاب التقنية بالإسكندرية.",
-      "why_it_fits": "فعالية حضورية سريعة ومجانية في الإسكندرية (ضمن المحافظات الست ذات الأولوية) لتعزيز جانب Cloud Engineering.",
-      "first_seen": "2026-12-16",
-      "last_seen": "2026-12-17",
-      "missed_runs": 0,
-      "brief": {
-        "what_and_goal": "جلسة افتتاحية تطبيقية لتبسيط مفاهيم الحوسبة السحابية (Cloud Computing) وبناء قاعدة معرفية عملية للطلاب والمطورين.",
-        "agenda_and_flow": "التسجيل عبر RSVP في صفحة GDG، ثم حضور الجلسة التي تمتد ساعتين (2:00–4:00 م) وتتضمن تمارين عملية ونقاشات مع خبراء.",
-        "organizer_profile": "فرع Google Developer Groups on Campus في الأكاديمية العربية للعلوم والتكنولوجيا (AAST أبو قير)، بإشراف أكاديمي مباشر وموثوقية رسمية من منظومة مطوري جوجل.",
-        "recurrence_and_rarity": "🔁 موسمي",
-        "effort_and_deliverables": "مجهود خفيف: تسجيل مجاني فوري وحضور ساعتين فقط دون اشتراط مشروع أو تسليمات مسبقة."
-      },
-      "eligibility_flags": {
-        "undergrad": true,
-        "fresh_grad": true,
-        "requires_company": false,
-        "governorate": [
-          "alexandria"
-        ],
-        "is_online": false,
-        "is_free": true,
-        "source_tier": 1,
-        "track": "event"
-      },
-      "badges": [
-        "ما زال مفتوحاً",
-        "يقفل خلال أقل من 7 أيام ⏰"
-      ],
-      "days_left": 0,
-      "calendar_url": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%5BDeadline%5D+Cloud+Computing+Kickoff%3A+Demystifying+the+Cloud+-+GDG+on+Campus+%E2%80%94+%D8%A7%D9%84%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D9%84%D9%84%D8%B9%D9%84%D9%88%D9%85+%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7+%28AAST+%D8%A3%D8%A8%D9%88+%D9%82%D9%8A%D8%B1%29&dates=20261217%2F20261218&details=%D8%B1%D8%A7%D8%A8%D8%B7+%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85+%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%3A+https%3A%2F%2Fgdg.community.dev%2Fevents%2Fdetails%2Fgoogle-gdg-on-campus-arab-academy-for-science-technology-and-maritime-transport-abu-qir-egypt-presents-cloud-computing-kickoff-demystifying-the-cloud%2F%0A%D8%A7%D9%84%D9%85%D8%B2%D8%A7%D9%8A%D8%A7%3A+%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D8%A7%D8%AA+%D8%B9%D9%85%D9%84%D9%8A%D8%A9+%D9%88%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A7%D8%AA+%D9%85%D8%B9+%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%D9%86+%D8%AD%D9%88%D9%84+%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AD%D9%88%D8%B3%D8%A8%D8%A9+%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A8%D9%8A%D8%A9+%D9%88%D8%A8%D9%86%D8%A7%D8%A1+%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A8%D8%A9+%2B+%D8%AA%D8%B4%D8%A8%D9%8A%D9%83+%D9%85%D8%B9+%D8%B7%D9%84%D8%A7%D8%A8+%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A%D8%A9+%D8%A8%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9.%0A%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A7%D8%AA+%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A%D8%A9%3A+%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A9+%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9+%D8%A7%D9%84%D9%8A%D9%88%D9%85+%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3+17+%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1+2026+%282%3A00+%D9%85+%E2%80%93+4%3A00+%D9%85+%D8%A8%D8%AA%D9%88%D9%82%D9%8A%D8%AA+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29%D8%9B+%D8%AA%D9%8F%D8%B9%D9%82%D8%AF+%D8%AF%D8%A7%D8%AE%D9%84+%D8%AD%D8%B1%D9%85+%D8%A7%D9%84%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D8%A8%D8%A3%D8%A8%D9%8A+%D9%82%D9%8A%D8%B1+%D8%A8%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9%D8%8C+%D9%84%D8%B0%D8%A7+%D9%8A%D9%8F%D9%86%D8%B5%D8%AD+%D8%A8%D8%AA%D8%A3%D9%83%D9%8A%D8%AF+%D8%A7%D9%84%D9%80+RSVP+%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82+%D9%85%D9%86+%D8%B6%D9%88%D8%A7%D8%A8%D8%B7+%D8%AF%D8%AE%D9%88%D9%84+%D8%A7%D9%84%D8%B2%D9%88%D8%A7%D8%B1+%D9%85%D9%86+%D8%AE%D8%A7%D8%B1%D8%AC+%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9.",
-      "is_new_today": false,
-      "needs_review": false,
-      "is_urgent_lt_7d": true,
-      "ambiguity_reason": "",
-      "deadline_changed": false,
-      "user_status": "none",
-      "user_notes": "",
-      "owner_fit_bucket": "direct",
-      "owner_blocker_tag": ""
-    },
-    {
       "title": "Cloud Computing Kickoff: Demystifying the Cloud (GDG on Campus AAST Abu Qir)",
       "org": "GDG on Campus AAST Abu Qir",
       "deadline": "2026-12-17",
@@ -2180,7 +2124,14 @@
       "user_status": "none",
       "user_notes": "",
       "owner_fit_bucket": "direct",
-      "owner_blocker_tag": ""
+      "owner_blocker_tag": "",
+      "merged_duplicate_titles": [
+        "Cloud Computing Kickoff: Demystifying the Cloud"
+      ],
+      "merged_duplicate_urls": [
+        "https://gdg.community.dev/e/mmyu72",
+        "https://gdg.community.dev/events/details/google-gdg-on-campus-arab-academy-for-science-technology-and-maritime-transport-abu-qir-egypt-presents-cloud-computing-kickoff-demystifying-the-cloud"
+      ]
     },
     {
       "title": "Dev Winter of Creativity",
@@ -3373,63 +3324,6 @@
       "owner_blocker_tag": ""
     },
     {
-      "title": "Dark Factory Hackathon",
-      "org": "Starfield Labs (Lablab AI)",
-      "url": "https://lablab.ai/ai-hackathons/dark-factory-hackathon",
-      "deadline": "2026-12-21",
-      "track": "1",
-      "track_fit": "general_or_idea",
-      "fit_score": 95,
-      "location": "أونلاين عالمي (يشمل مصر)",
-      "eligibility_level": "✅ مؤهل بالكامل",
-      "eligibility_notes": "هاكاثون أونلاين بالكامل ومجاني 100% مفتوح لجميع المستويات والدول عبر Starfield Labs (Lablab AI) لفرق من 1 إلى 6 أعضاء بدون اشتراط شركة مسجلة؛ يمتد من 14 حتى 21 ديسمبر 2026.",
-      "team_requirement": "فردي أو فريق (1–6 أعضاء)",
-      "stage_requirement": "نظام Multi-Agent من 3+ وكلاء يتواصلون عبر BAND (مع تفضيل النماذج مفتوحة الأوزان)",
-      "benefits": "مجموع جوائز نقدية $3,500 + بناء نظام وكلاء متعددين متكامل ونشره على Starfield Labs.",
-      "why_it_fits": "أفضل تطابق هذا الأسبوع: يركز تحديداً على هندسة الأنظمة متعددة الوكلاء (3+ AI Agents) والتنسيق بينها باستخدام النماذج مفتوحة الأوزان عبر API أو محلياً.",
-      "eligibility_flags": {
-        "undergrad": true,
-        "fresh_grad": true,
-        "requires_company": false,
-        "governorate": [
-          "online"
-        ],
-        "is_online": true,
-        "is_free": true,
-        "source_tier": 1,
-        "track": "hackathon"
-      },
-      "brief": {
-        "organizer_profile": "منصة Starfield Labs (النسخة الجديدة من Lablab AI) المتخصصة في هاكاثونات الذكاء الاصطناعي العالمية.",
-        "what_and_goal": "بناء نظام متعدد الوكلاء (3 وكلاء فأكثر يخططون ويسلّمون المهام لبعضهم عبر BAND) بجوائز $3,500.",
-        "agenda_and_flow": "الهاكاثون حي ومفتوح حالياً (14–21 ديسمبر 2026) أونلاين عبر حساب Starfield Labs.",
-        "recurrence_and_rarity": "🔁 موسمي",
-        "effort_and_deliverables": "مجهود مركز حتى 21 ديسمبر: تطبيق Multi-Agent شغال بـ 3+ وكلاء عبر BAND + مستودع كود وعرض."
-      },
-      "needs_review": false,
-      "ambiguity_reason": "",
-      "id": "e0dcb86cc0b4549a",
-      "canonical_url": "https://lablab.ai/ai-hackathons/dark-factory-hackathon",
-      "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
-      "status": "open",
-      "review_state": "approved",
-      "missed_runs": 0,
-      "days_left": 4,
-      "badges": [
-        "جديد اليوم 🔥",
-        "يقفل خلال أقل من 7 أيام ⏰"
-      ],
-      "calendar_url": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%5BDeadline%5D+Dark+Factory+Hackathon+-+Starfield+Labs+%28Lablab+AI%29&dates=20261221%2F20261222&details=%D8%B1%D8%A7%D8%A8%D8%B7+%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85+%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%3A+https%3A%2F%2Flablab.ai%2Fai-hackathons%2Fdark-factory-hackathon%0A%D8%A7%D9%84%D9%85%D8%B2%D8%A7%D9%8A%D8%A7%3A+%D9%85%D8%AC%D9%85%D9%88%D8%B9+%D8%AC%D9%88%D8%A7%D8%A6%D8%B2+%D9%86%D9%82%D8%AF%D9%8A%D8%A9+%243%2C500+%2B+%D8%A8%D9%86%D8%A7%D8%A1+%D9%86%D8%B8%D8%A7%D9%85+%D9%88%D9%83%D9%84%D8%A7%D8%A1+%D9%85%D8%AA%D8%B9%D8%AF%D8%AF%D9%8A%D9%86+%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84+%D9%88%D9%86%D8%B4%D8%B1%D9%87+%D8%B9%D9%84%D9%89+Starfield+Labs.%0A%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A7%D8%AA+%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A%D8%A9%3A+%D9%87%D8%A7%D9%83%D8%A7%D8%AB%D9%88%D9%86+%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86+%D8%A8%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84+%D9%88%D9%85%D8%AC%D8%A7%D9%86%D9%8A+100%25+%D9%85%D9%81%D8%AA%D9%88%D8%AD+%D9%84%D8%AC%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%AF%D9%88%D9%84+%D8%B9%D8%A8%D8%B1+Starfield+Labs+%28Lablab+AI%29+%D9%84%D9%81%D8%B1%D9%82+%D9%85%D9%86+1+%D8%A5%D9%84%D9%89+6+%D8%A3%D8%B9%D8%B6%D8%A7%D8%A1+%D8%A8%D8%AF%D9%88%D9%86+%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7+%D8%B4%D8%B1%D9%83%D8%A9+%D9%85%D8%B3%D8%AC%D9%84%D8%A9%D8%9B+%D9%8A%D9%85%D8%AA%D8%AF+%D9%85%D9%86+14+%D8%AD%D8%AA%D9%89+21+%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1+2026.",
-      "is_new_today": true,
-      "is_urgent_lt_7d": true,
-      "deadline_changed": false,
-      "user_status": "none",
-      "user_notes": "",
-      "owner_fit_bucket": "direct",
-      "owner_blocker_tag": ""
-    },
-    {
       "id": "ef7055cc47c049e6",
       "title": "Dark Factory Hackathon (Multi-Agent BAND)",
       "org": "Starfield Labs (سابقاً Lablab.ai)",
@@ -3451,9 +3345,9 @@
       "last_seen": "2026-12-17",
       "missed_runs": 0,
       "brief": {
+        "organizer_profile": "Starfield Labs (المعروفة سابقاً بـ Lablab.ai — مجتمع 350 ألف مطور AI).",
         "what_and_goal": "هاكاثون لبناء نظام Multi-Agent داخل BAND Desktop يضم 3 وكلاء مستقلين يخططون ويتحققون من الكود (جوائز $3,500).",
         "agenda_and_flow": "التسجيل مجاناً عبر starfieldlabs.ai فردياً أو في فريق (1–6)، البناء من 14 إلى 21 ديسمبر 2026 مع التركيز على النماذج مفتوحة الأوزان.",
-        "organizer_profile": "Starfield Labs (المعروفة سابقاً بـ Lablab.ai — مجتمع 350 ألف مطور AI).",
         "recurrence_and_rarity": "💎 فرصة نادرة",
         "effort_and_deliverables": "مجهود متوسط-عالٍ خلال 4 أيام متبقية: نظام متعدد الوكلاء عبر BAND + كود مصدري + عرض تقديمي وديمو."
       },
@@ -3483,7 +3377,14 @@
       "user_status": "none",
       "user_notes": "",
       "owner_fit_bucket": "direct",
-      "owner_blocker_tag": ""
+      "owner_blocker_tag": "",
+      "merged_duplicate_titles": [
+        "Dark Factory Hackathon"
+      ],
+      "merged_duplicate_urls": [
+        "https://lablab.ai",
+        "https://lablab.ai/ai-hackathons/dark-factory-hackathon"
+      ]
     },
     {
       "id": "50856b52cba96a63",
@@ -5143,62 +5044,6 @@
       "owner_blocker_tag": ""
     },
     {
-      "id": "5baf4e8ebd8cd928",
-      "title": "Millennium Fellowship — Class of 2027",
-      "org": "United Nations Academic Impact & Millennium Campus Network (MCN)",
-      "url": "https://www.millenniumfellows.org/fellowship",
-      "canonical_url": "https://millenniumfellows.org/fellowship",
-      "status": "open",
-      "deadline": "2026-12-30",
-      "track": "3",
-      "track_fit": "general_or_idea",
-      "fit_score": 84,
-      "location": "أونلاين عالمي + نشاط داخل الحرم الجامعي (يشمل جامعات مصر)",
-      "eligibility_level": "✅ مؤهل بالكامل",
-      "eligibility_notes": "مفتوح لطلاب البكالوريوس المقيدين في الجامعات حول العالم (بما فيها الجامعات المصرية)؛ الموعد النهائي الأولوي لدفعة 2027 هو 30 ديسمبر 2026 الساعة 11:59 مساءً بتوقيت شرق أمريكا.",
-      "team_requirement": "فردي (وتشكيل Cohort من 8–20+ زميلاً بالجامعة)",
-      "stage_requirement": "فكرة أو مبادرة تأثير مجتمعي/تنموي على مستوى الجامعة",
-      "benefits": "شهادة اعتراف دولية من الأمم المتحدة (UNAI) وMCN + تدريب قيادي عالمي + الانضمام لشبكة زملاء في مئات الجامعات وبناء مبادرة موثقة.",
-      "why_it_fits": "زمالة أممية مجانية وموثوقة للطلاب الجامعيين في مصر وتضيف ثقلاً كبيراً لسيرتك القيادية أثناء الدراسة.",
-      "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
-      "missed_runs": 0,
-      "brief": {
-        "what_and_goal": "زمالة قيادية لمدة فصل دراسي واحد لتأهيل طلاب الجامعات لتنفيذ مشاريع وأنشطة تحقق أهداف التنمية المستدامة داخل جامعاتهم.",
-        "agenda_and_flow": "التقديم الفردي قبل 30 ديسمبر 2026 (ويمكن الترشح كمنسق حرم جامعي)، يليه تقييم ثم عقد 8 جلسات على الأقل بين أغسطس ونوفمبر.",
-        "organizer_profile": "شراكة رسمية بين مبادرة التأثير الأكاديمي للأمم المتحدة (UNAI) وشبكة Millennium Campus Network.",
-        "recurrence_and_rarity": "🔁 سنوي",
-        "effort_and_deliverables": "إعداد خطة مشروع مجتمعي/تقني مرتبط بأهداف التنمية، وحضور الاجتماعات وتوثيق الإنجازات النهائية للتخرج."
-      },
-      "eligibility_flags": {
-        "undergrad": true,
-        "fresh_grad": false,
-        "requires_company": false,
-        "governorate": [
-          "egypt",
-          "online"
-        ],
-        "is_online": true,
-        "is_free": true,
-        "source_tier": 1,
-        "track": "grant"
-      },
-      "badges": [
-        "ما زال مفتوحاً"
-      ],
-      "days_left": 13,
-      "calendar_url": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%5BDeadline%5D+Millennium+Fellowship+%E2%80%94+Class+of+2027+-+United+Nations+Academic+Impact+%26+Millennium+Campus+Network+%28MCN%29&dates=20261230%2F20261231&details=%D8%B1%D8%A7%D8%A8%D8%B7+%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85+%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%3A+https%3A%2F%2Fwww.millenniumfellows.org%2Ffellowship%0A%D8%A7%D9%84%D9%85%D8%B2%D8%A7%D9%8A%D8%A7%3A+%D8%B4%D9%87%D8%A7%D8%AF%D8%A9+%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D9%81+%D8%AF%D9%88%D9%84%D9%8A%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D8%A3%D9%85%D9%85+%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9+%28UNAI%29+%D9%88MCN+%2B+%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8+%D9%82%D9%8A%D8%A7%D8%AF%D9%8A+%D8%B9%D8%A7%D9%84%D9%85%D9%8A+%2B+%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85+%D9%84%D8%B4%D8%A8%D9%83%D8%A9+%D8%B2%D9%85%D9%84%D8%A7%D8%A1+%D9%81%D9%8A+%D9%85%D8%A6%D8%A7%D8%AA+%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A7%D8%AA+%D9%88%D8%A8%D9%86%D8%A7%D8%A1+%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9+%D9%85%D9%88%D8%AB%D9%82%D8%A9.%0A%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A7%D8%AA+%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A%D8%A9%3A+%D9%85%D9%81%D8%AA%D9%88%D8%AD+%D9%84%D8%B7%D9%84%D8%A7%D8%A8+%D8%A7%D9%84%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D9%88%D8%B3+%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%AF%D9%8A%D9%86+%D9%81%D9%8A+%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A7%D8%AA+%D8%AD%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85+%28%D8%A8%D9%85%D8%A7+%D9%81%D9%8A%D9%87%D8%A7+%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A7%D8%AA+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9%29%D8%9B+%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF+%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A+%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%88%D9%8A+%D9%84%D8%AF%D9%81%D8%B9%D8%A9+2027+%D9%87%D9%88+30+%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1+2026+%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9+11%3A59+%D9%85%D8%B3%D8%A7%D8%A1%D9%8B+%D8%A8%D8%AA%D9%88%D9%82%D9%8A%D8%AA+%D8%B4%D8%B1%D9%82+%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7.",
-      "is_new_today": false,
-      "needs_review": false,
-      "is_urgent_lt_7d": false,
-      "ambiguity_reason": "",
-      "deadline_changed": false,
-      "user_status": "none",
-      "user_notes": "",
-      "owner_fit_bucket": "direct",
-      "owner_blocker_tag": ""
-    },
-    {
       "title": "Millennium Fellowship — Class of 2027 (UNAI & MCN)",
       "org": "United Nations Academic Impact (UNAI) & MCN",
       "url": "https://www.millenniumfellows.org/apply",
@@ -5253,7 +5098,16 @@
       "user_status": "none",
       "user_notes": "",
       "owner_fit_bucket": "direct",
-      "owner_blocker_tag": ""
+      "owner_blocker_tag": "",
+      "merged_duplicate_titles": [
+        "Millennium Fellowship — Class of 2027"
+      ],
+      "merged_duplicate_urls": [
+        "https://www.millenniumfellows.org/apply",
+        "https://www.millenniumfellows.org/fellowship",
+        "https://millenniumfellows.org/apply",
+        "https://millenniumfellows.org/fellowship"
+      ]
     },
     {
       "id": "390e9f05f4781641",
@@ -6852,51 +6706,14 @@
       "user_status": "none",
       "user_notes": "",
       "owner_fit_bucket": "direct",
-      "owner_blocker_tag": ""
-    },
-    {
-      "id": "96302e6b7516063a",
-      "title": "Stipendium Hungaricum Scholarship 2027/2028 (Egypt Partner)",
-      "org": "Tempus Public Foundation (الحكومة المجرية) & وزارة التعليم العالي المصرية",
-      "url": "https://stipendiumhungaricum.hu/apply/",
-      "canonical_url": "https://stipendiumhungaricum.hu/apply",
-      "status": "open",
-      "deadline": "2027-01-15",
-      "track": "3",
-      "track_fit": "general_or_idea",
-      "fit_score": 75,
-      "location": "المجر (حضوري — ممول بالكامل، مصر شريك رسمي)",
-      "eligibility_level": "⚠️ مؤهل بشروط",
-      "eligibility_notes": "منحة حكومية مجرية ممولة بالكامل للطلبة المصريين (مصر شريك إيفاد رسمي)؛ آخر موعد 15 يناير 2027 الساعة 2 ظهراً بتوقيت وسط أوروبا (CET). تتطلب تقديماً مزدوجاً على منصة Tempus ولدى قطاع البعثات بوزارة التعليم العالي المصرية. مناسبة للتقديم على ماجستير CS/AI إن كنت في سنتك النهائية، أو لدراسة تبادل جزئي وفق التخصصات المتاحة للاتفاقية المصرية.",
-      "team_requirement": "فردي",
-      "stage_requirement": "لا يشترط مشروعاً (تقديم أكاديمي + خطاب دافع + شهادة لغة)",
-      "benefits": "إعفاء 100% من الرسوم الدراسية + راتب معيشي شهري + سكن جامعي مجاني أو مساهمة سكنية + تأمين صحي شامل في جامعات المجر.",
-      "why_it_fits": "مسار أكاديمي أوروبي مجاني بالكامل لاستكمال الماجستير في الذكاء الاصطناعي أو هندسة البرمجيات فور التخرج.",
-      "first_seen": "2026-12-16",
-      "last_seen": "2026-12-16",
-      "missed_runs": 0,
-      "eligibility_flags": {
-        "undergrad": null,
-        "fresh_grad": null,
-        "requires_company": null,
-        "governorate": [],
-        "is_online": null,
-        "is_free": null,
-        "source_tier": null,
-        "track": "grant"
-      },
-      "badges": [
-        "ما زال مفتوحاً"
+      "owner_blocker_tag": "",
+      "merged_duplicate_titles": [
+        "Stipendium Hungaricum Scholarship 2027/2028 (Egypt Partner)"
       ],
-      "days_left": 29,
-      "calendar_url": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%5BDeadline%5D+Stipendium+Hungaricum+Scholarship+2027%2F2028+%28Egypt+Partner%29+-+Tempus+Public+Foundation+%28%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9+%D8%A7%D9%84%D9%85%D8%AC%D8%B1%D9%8A%D8%A9%29+%26+%D9%88%D8%B2%D8%A7%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9&dates=20270115%2F20270116&details=%D8%B1%D8%A7%D8%A8%D8%B7+%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85+%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%3A+https%3A%2F%2Fstipendiumhungaricum.hu%2Fapply%2F%0A%D8%A7%D9%84%D9%85%D8%B2%D8%A7%D9%8A%D8%A7%3A+%D8%A5%D8%B9%D9%81%D8%A7%D8%A1+100%25+%D9%85%D9%86+%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85+%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A%D8%A9+%2B+%D8%B1%D8%A7%D8%AA%D8%A8+%D9%85%D8%B9%D9%8A%D8%B4%D9%8A+%D8%B4%D9%87%D8%B1%D9%8A+%2B+%D8%B3%D9%83%D9%86+%D8%AC%D8%A7%D9%85%D8%B9%D9%8A+%D9%85%D8%AC%D8%A7%D9%86%D9%8A+%D8%A3%D9%88+%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9+%D8%B3%D9%83%D9%86%D9%8A%D8%A9+%2B+%D8%AA%D8%A3%D9%85%D9%8A%D9%86+%D8%B5%D8%AD%D9%8A+%D8%B4%D8%A7%D9%85%D9%84+%D9%81%D9%8A+%D8%AC%D8%A7%D9%85%D8%B9%D8%A7%D8%AA+%D8%A7%D9%84%D9%85%D8%AC%D8%B1.%0A%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A7%D8%AA+%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A%D8%A9%3A+%D9%85%D9%86%D8%AD%D8%A9+%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9+%D9%85%D8%AC%D8%B1%D9%8A%D8%A9+%D9%85%D9%85%D9%88%D9%84%D8%A9+%D8%A8%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84+%D9%84%D9%84%D8%B7%D9%84%D8%A8%D8%A9+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86+%28%D9%85%D8%B5%D8%B1+%D8%B4%D8%B1%D9%8A%D9%83+%D8%A5%D9%8A%D9%81%D8%A7%D8%AF+%D8%B1%D8%B3%D9%85%D9%8A%29%D8%9B+%D8%A2%D8%AE%D8%B1+%D9%85%D9%88%D8%B9%D8%AF+15+%D9%8A%D9%86%D8%A7%D9%8A%D8%B1+2027+%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9+2+%D8%B8%D9%87%D8%B1%D8%A7%D9%8B+%D8%A8%D8%AA%D9%88%D9%82%D9%8A%D8%AA+%D9%88%D8%B3%D8%B7+%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7+%28CET%29.+%D8%AA%D8%AA%D8%B7%D9%84%D8%A8+%D8%AA%D9%82%D8%AF%D9%8A%D9%85%D8%A7%D9%8B+%D9%85%D8%B2%D8%AF%D9%88%D8%AC%D8%A7%D9%8B+%D8%B9%D9%84%D9%89+%D9%85%D9%86%D8%B5%D8%A9+Tempus+%D9%88%D9%84%D8%AF%D9%89+%D9%82%D8%B7%D8%A7%D8%B9+%D8%A7%D9%84%D8%A8%D8%B9%D8%AB%D8%A7%D8%AA+%D8%A8%D9%88%D8%B2%D8%A7%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9.+%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9+%D9%84%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85+%D8%B9%D9%84%D9%89+%D9%85%D8%A7%D8%AC%D8%B3%D8%AA%D9%8A%D8%B1+CS%2FAI+%D8%A5%D9%86+%D9%83%D9%86%D8%AA+%D9%81%D9%8A+%D8%B3%D9%86%D8%AA%D9%83+%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%D8%8C+%D8%A3%D9%88+%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9+%D8%AA%D8%A8%D8%A7%D8%AF%D9%84+%D8%AC%D8%B2%D8%A6%D9%8A+%D9%88%D9%81%D9%82+%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D8%A7%D8%AA+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9+%D9%84%D9%84%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9.",
-      "is_new_today": false,
-      "is_urgent_lt_7d": false,
-      "deadline_changed": false,
-      "user_status": "none",
-      "user_notes": "",
-      "owner_fit_bucket": "direct",
-      "owner_blocker_tag": ""
+      "merged_duplicate_urls": [
+        "https://scholarships365.info/stipendium-hungaricum-scholarship-2027-2028",
+        "https://stipendiumhungaricum.hu/apply"
+      ]
     },
     {
       "id": "6c52ebb88ad663cf",

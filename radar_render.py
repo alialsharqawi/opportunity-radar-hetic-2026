@@ -11,6 +11,14 @@ import json
 from typing import Any
 
 TRACK_LABELS: dict[str, str] = {
+    "1": "Track 1: AI & Tech Hackathons",
+    "2": "Track 2: Incubators & Pre-Seed",
+    "3": "Track 3: Fellowships & Founders",
+    "4": "Track 4: Grants & Cloud Credits",
+    "5": "Track 5: Summits & Pitch Events",
+}
+
+TRACK_LABELS_AR: dict[str, str] = {
     "1": "المسار 1: مسابقات وهاكاثونات AI & Tech",
     "2": "المسار 2: حاضنات وما قبل التأسيس",
     "3": "المسار 3: زمالات ومعسكرات ومؤسسين",
@@ -19,16 +27,114 @@ TRACK_LABELS: dict[str, str] = {
 }
 
 TRACK_SHORT: dict[str, str] = {
-    "1": "مسابقات وهاكاثونات AI & Tech",
-    "2": "حاضنات وما قبل التأسيس",
-    "3": "زمالات ومعسكرات ومؤسسين",
-    "4": "منح وCloud Credits",
-    "5": "مؤتمرات وفعاليات Pitch",
+    "1": "AI & Tech Hackathons",
+    "2": "Incubators & Pre-Seed",
+    "3": "Fellowships & Founders",
+    "4": "Grants & Cloud Credits",
+    "5": "Summits & Pitch",
 }
+
+GOV_EN_LABELS: dict[str, str] = {
+    "alexandria": "Alexandria",
+    "aswan": "Aswan",
+    "cairo": "Cairo",
+    "dakahlia": "Dakahlia",
+    "egypt": "Egypt",
+    "giza": "Giza",
+    "online": "Online",
+    "qalyubia": "Qalyubia",
+    "red_sea": "Red Sea",
+    "suez": "Suez",
+}
+
+_PHRASE_EN_MAP: tuple[tuple[str, str], ...] = (
+    ("⚠️ مؤهل بشروط", "⚠️ Conditional"),
+    ("✅ مؤهل بالكامل", "✅ Eligible"),
+    ("فردي أو فريق مؤسس (طلب واحد لكل شركة ناشئة)", "Solo or Founding Team (1 per startup)"),
+    ("فردي أو فريق مؤسس", "Solo or Founding Team"),
+    ("فردي أو فريق طلابي", "Solo or Student Team"),
+    ("فردي أو فريق (تحقق في Devpost)", "Solo or Team (verify on Devpost)"),
+    ("فردي أو فريق (أي حجم)", "Solo or Team (any size)"),
+    ("فردي أو فريق (2–4 طلاب جامعة)", "Solo or Team (2–4 undergrads)"),
+    ("فردي أو فريق (2–4 طلاب)", "Solo or Team (2–4 students)"),
+    ("فردي أو فريق (1–4 طلاب)", "Solo or Team (1–4 students)"),
+    ("فردي أو فريق", "Solo or Team"),
+    ("فردي أو ثنائي", "Solo or Duo"),
+    ("فردي / مؤسس", "Solo / Founder"),
+    ("فردي", "Solo"),
+    ("لا يشترط مشروعاً", "No prior project required"),
+    ("بدون خبرة سابقة", "No prior experience"),
+    ("خلال الهاكاثون", "during hackathon"),
+    ("بناء برمجي حقيقي جديد", "New Software Build"),
+    ("بناء جديد", "New Build"),
+    ("فكرة أو نموذج أولي", "Idea or Prototype"),
+    ("فكرة أو MVP", "Idea or MVP"),
+    ("أونلاين عالمي", "Online · Global"),
+    ("أونلاين (مصر وعالمي)", "Online (Regional & Global)"),
+    ("أونلاين (مصر)", "Online (Egypt)"),
+    ("أونلاين", "Online"),
+    ("غير محدد", "Unspecified"),
+)
 
 
 def _esc(val: Any) -> str:
     return html.escape(str(val if val is not None else ""), quote=True)
+
+
+def _has_arabic(text: str) -> bool:
+    return any("\u0600" <= ch <= "\u06FF" for ch in text)
+
+
+def _bidi_html(val: Any, block_if_long: bool = False) -> str:
+    """Wrap scraped content in an isolated bidi element so EN labels and AR prose never scramble."""
+    s = str(val if val is not None else "")
+    if not s:
+        return ""
+    if _has_arabic(s):
+        if block_if_long and len(s) >= 35:
+            return f'<span class="bidi-block-rtl" dir="rtl" lang="ar">{_esc(s)}</span>'
+        return f'<bdi class="bidi-rtl" dir="rtl" lang="ar">{_esc(s)}</bdi>'
+    return f'<bdi class="bidi-ltr" dir="ltr">{_esc(s)}</bdi>'
+
+
+def _translate_recurrence(raw: str) -> tuple[str, str]:
+    ar = raw.strip()
+    low = ar.lower()
+    if "دائم" in low or "مفتوح" in low:
+        return "♾️ Rolling", ar
+    if "نادر" in low or "مرة واحدة" in low:
+        return "💎 Rare Opportunity", ar
+    if "موسمي" in low:
+        return "🔁 Seasonal", ar
+    if "سنوي" in low:
+        return "🔁 Annual", ar
+    if "شهري" in low:
+        return "🔁 Monthly", ar
+    if "أسبوعي" in low:
+        return "🔁 Weekly", ar
+    if "ربع سنوي" in low:
+        return "🔁 Quarterly", ar
+    return (ar if not _has_arabic(ar) else "🔁 Periodic"), ar
+
+
+def _translate_phrase_en(val: Any) -> str:
+    s = str(val if val is not None else "").strip()
+    if not s:
+        return ""
+    out = s
+    for ar_pat, en_rep in _PHRASE_EN_MAP:
+        if ar_pat in out:
+            out = out.replace(ar_pat, en_rep)
+    out = (
+        out.replace("طلاب جامعة", "university students")
+        .replace("طلاب", "students")
+        .replace("أعضاء", "members")
+        .replace("مع كود وفيديو ديمو", "with code & demo video")
+        .replace("شركة مسجلة", "Registered startup")
+        .replace("أو ", "or ")
+        .replace("يشمل مصر", "open internationally")
+    )
+    return out
 
 
 def _format_cairo_time(raw: str) -> str:
@@ -221,18 +327,18 @@ def _fit_class(score: int) -> str:
 
 def _days_label(deadline: str, days_left: int | None) -> tuple[str, str]:
     if days_left is None or deadline.lower() == "rolling":
-        return "⏳ مفتوح دائماً (Rolling)", ""
+        return '⏳ <span data-en="Always Open (Rolling)" data-ar="مفتوح دائماً (Rolling)">Always Open (Rolling)</span>', ""
     if days_left == 0:
-        return f"⏳ {_esc(deadline)} · <strong>يقفل اليوم!</strong>", "deadline-urgent"
+        return f'⏳ <bdi dir="ltr">{_esc(deadline)}</bdi> · <strong data-en="Closes Today!" data-ar="يقفل اليوم!">Closes Today!</strong>', "deadline-urgent"
     if days_left == 1:
-        return f"⏳ {_esc(deadline)} · <strong>متبقي يوم واحد</strong>", "deadline-urgent"
+        return f'⏳ <bdi dir="ltr">{_esc(deadline)}</bdi> · <strong data-en="1 day left" data-ar="متبقي يوم واحد">1 day left</strong>', "deadline-urgent"
     if days_left == 2:
-        return f"⏳ {_esc(deadline)} · <strong>متبقي يومان</strong>", "deadline-urgent"
+        return f'⏳ <bdi dir="ltr">{_esc(deadline)}</bdi> · <strong data-en="2 days left" data-ar="متبقي يومان">2 days left</strong>', "deadline-urgent"
     if days_left <= 7:
-        return f"⏳ {_esc(deadline)} · <strong>متبقي {days_left} أيام</strong>", "deadline-urgent"
+        return f'⏳ <bdi dir="ltr">{_esc(deadline)}</bdi> · <strong data-en="{days_left} days left" data-ar="متبقي {days_left} أيام">{days_left} days left</strong>', "deadline-urgent"
     if days_left <= 10:
-        return f"⏳ {_esc(deadline)} · <strong>متبقي {days_left} أيام</strong>", ""
-    return f"⏳ {_esc(deadline)} · <strong>متبقي {days_left} يوماً</strong>", ""
+        return f'⏳ <bdi dir="ltr">{_esc(deadline)}</bdi> · <strong data-en="{days_left} days left" data-ar="متبقي {days_left} أيام">{days_left} days left</strong>', ""
+    return f'⏳ <bdi dir="ltr">{_esc(deadline)}</bdi> · <strong data-en="{days_left} days left" data-ar="متبقي {days_left} يوماً">{days_left} days left</strong>', ""
 
 
 def _resolve_top_picks(
@@ -341,46 +447,53 @@ def _render_card(opp: dict[str, Any], is_rolling: bool = False) -> str:
 
     badges_html: list[str] = []
     if is_new:
-        badges_html.append('<span class="badge badge-new">جديد اليوم 🔥</span>')
+        badges_html.append('<span class="badge badge-new" data-en="New Today 🔥" data-ar="جديد اليوم 🔥">New Today 🔥</span>')
     else:
-        badges_html.append('<span class="badge badge-open">ما زال مفتوحاً</span>')
+        badges_html.append('<span class="badge badge-open" data-en="Still Open" data-ar="ما زال مفتوحاً">Still Open</span>')
     if is_urgent:
-        badges_html.append('<span class="badge badge-urgent">يقفل خلال أقل من 7 أيام ⏰</span>')
+        badges_html.append('<span class="badge badge-urgent" data-en="Closing &lt; 7d ⏰" data-ar="يقفل خلال أقل من 7 أيام ⏰">Closing &lt; 7d ⏰</span>')
     if deadline_changed and prev_deadline:
-        badges_html.append(f'<span class="badge badge-changed" title="الموعد السابق: {_esc(prev_deadline)}">تغيّر الموعد 📌</span>')
+        badges_html.append(f'<span class="badge badge-changed" title="Previous deadline: {_esc(prev_deadline)}" data-en="Deadline Changed 📌" data-ar="تغيّر الموعد 📌">Deadline Changed 📌</span>')
     recurrence_txt = str(brief.get("recurrence_and_rarity") or "").strip()
     if recurrence_txt:
         rec_short = recurrence_txt.split("—")[0].split("(")[0].strip()[:34]
+        rec_en, rec_ar = _translate_recurrence(rec_short)
         rec_cls = "badge-rare" if ("💎" in recurrence_txt or "نادر" in recurrence_txt or "مرة واحدة" in recurrence_txt) else "badge-open"
-        badges_html.append(f'<span class="badge {rec_cls}" title="معدل التكرار والندرة">{_esc(rec_short)}</span>')
+        badges_html.append(f'<span class="badge {rec_cls}" title="Recurrence &amp; scarcity" data-en="{_esc(rec_en)}" data-ar="{_esc(rec_ar)}">{_esc(rec_en)}</span>')
 
     flags = opp.get("eligibility_flags") if isinstance(opp.get("eligibility_flags"), dict) else {}
     if flags:
         if flags.get("undergrad") is True:
-            badges_html.append('<span class="badge badge-open" title="متاح لطلاب الجامعة">🎓 طلاب</span>')
+            badges_html.append('<span class="badge badge-open" title="Open to university students" data-en="🎓 Students" data-ar="🎓 طلاب">🎓 Students</span>')
         elif flags.get("undergrad") is False and flags.get("fresh_grad") is True:
-            badges_html.append('<span class="badge badge-open" title="للخريجين">🎓 خريجين</span>')
+            badges_html.append('<span class="badge badge-open" title="For graduates" data-en="🎓 Graduates" data-ar="🎓 خريجين">🎓 Graduates</span>')
         if flags.get("requires_company") is True:
-            badges_html.append('<span class="badge badge-open" title="يتطلب شركة مسجلة">🏢 يتطلب شركة</span>')
+            badges_html.append('<span class="badge badge-open" title="Requires registered legal entity" data-en="🏢 Company Req." data-ar="🏢 يتطلب شركة">🏢 Company Req.</span>')
         if flags.get("is_online") is True:
-            badges_html.append('<span class="badge badge-open" title="أونلاين">🌐 أونلاين</span>')
+            badges_html.append('<span class="badge badge-open" title="Online participation" data-en="🌐 Online" data-ar="🌐 أونلاين">🌐 Online</span>')
         if flags.get("is_free") is True:
-            badges_html.append('<span class="badge badge-open" title="مجاني">🆓 مجاني</span>')
+            badges_html.append('<span class="badge badge-open" title="Free to join" data-en="🆓 Free" data-ar="🆓 مجاني">🆓 Free</span>')
         govs = flags.get("governorate") or []
         if isinstance(govs, list) and govs:
-            badges_html.append(f'<span class="badge badge-open" title="المحافظة">📍 {_esc(", ".join(str(g) for g in govs[:2]))}</span>')
+            filtered_govs = [g for g in govs if not (flags.get("is_online") is True and str(g).lower() == "online")]
+            if filtered_govs:
+                govs_ar = ", ".join(str(g) for g in filtered_govs[:2])
+                govs_en = ", ".join(GOV_EN_LABELS.get(str(g).lower(), str(g)) for g in filtered_govs[:2])
+                badges_html.append(f'<span class="badge badge-open" title="Region" data-en="📍 {_esc(govs_en)}" data-ar="📍 {_esc(govs_ar)}">📍 {_esc(govs_en)}</span>')
 
     attr = opp.get("attribution")
     attr_line = ""
     if isinstance(attr, dict) and attr.get("label"):
-        attr_line = f'<div class="card-org">📡 عبر Scout: {_esc(attr["label"])}</div>'
+        attr_line = f'<div class="card-org">📡 Scout: {_bidi_html(attr["label"])}</div>'
     elif isinstance(attr, str) and attr.strip():
-        attr_line = f'<div class="card-org">📡 عبر Scout: {_esc(attr)}</div>'
+        attr_line = f'<div class="card-org">📡 Scout: {_bidi_html(attr)}</div>'
 
     ev_code, ev_cls, ev_label = _infer_evidence_status(opp)
     risk_note = _build_risk_note(opp, ev_code)
     badges_html.append(f'<span class="badge {ev_cls}" title="Evidence verification status">{_esc(ev_label)}</span>')
-    badges_html.append(f'<span class="badge badge-track">{_esc(TRACK_LABELS.get(track, TRACK_LABELS["1"]))}</span>')
+    tr_en = TRACK_LABELS.get(track, TRACK_LABELS["1"])
+    tr_ar = TRACK_LABELS_AR.get(track, TRACK_LABELS_AR["1"])
+    badges_html.append(f'<span class="badge badge-track" data-en="{_esc(tr_en)}" data-ar="{_esc(tr_ar)}">{_esc(tr_en)}</span>')
 
     dl_text, dl_cls = _days_label(deadline, days_left)
     fp_cls = "elig-full" if elig_tok == "full" else "elig-cond"
@@ -398,7 +511,7 @@ def _render_card(opp: dict[str, Any], is_rolling: bool = False) -> str:
         if bval:
             brief_rows.append(
                 f'<div class="brief-row"><span class="brief-k" data-en="{_esc(blabel_en)}" data-ar="{_esc(blabel_ar)}">{_esc(blabel_en)}</span> '
-                f'<span class="brief-v">{_esc(bval)}</span></div>'
+                f'<span class="brief-v">{_bidi_html(bval, block_if_long=(bkey != "recurrence_and_rarity"))}</span></div>'
             )
 
     brief_html = ""
@@ -446,9 +559,14 @@ def _render_card(opp: dict[str, Any], is_rolling: bool = False) -> str:
 
     merged_dups = opp.get("merged_duplicate_titles") or []
     dup_line = (
-        f'<div class="dup-merged">🔁 Collapsed duplicate: {_esc(", ".join(str(x) for x in merged_dups))}</div>'
+        f'<div class="dup-merged">🔁 <strong data-en="Collapsed duplicate:" data-ar="تم دمج مكرر:">Collapsed duplicate:</strong> {", ".join(_bidi_html(x) for x in merged_dups)}</div>'
         if merged_dups else ""
     )
+
+    elig_en = _translate_phrase_en(elig_level)
+    team_en = _translate_phrase_en(team_req)
+    stage_en = _translate_phrase_en(stage_req)
+    loc_en = _translate_phrase_en(location)
 
     return f"""
     <article class="{' '.join(card_classes)}{' card-ev-blocked' if ev_code == 'UNVERIFIED_BLOCKED' else ''}"
@@ -473,37 +591,37 @@ def _render_card(opp: dict[str, Any], is_rolling: bool = False) -> str:
         </div>
       </div>
 
-      <h3 class="card-title">{_esc(title)}</h3>
-      <div class="card-org">🏛️ {_esc(org)} &nbsp;·&nbsp; 📍 {_esc(location)}</div>
+      <h3 class="card-title">{_bidi_html(title)}</h3>
+      <div class="card-org">🏛️ {_bidi_html(org)} &nbsp;·&nbsp; 📍 <bdi dir="auto" data-en="{_esc(loc_en)}" data-ar="{_esc(location)}">{_esc(loc_en)}</bdi></div>
       {attr_line}
       {dup_line}
 
       <div class="fineprint-box {fp_cls}">
         <div class="fp-header">
           <span class="fp-title" data-en="🔎 Fine Print Check" data-ar="🔎 فحص الشروط (Fine Print Check)">🔎 Fine Print Check</span>
-          <span class="fp-level">{_esc(elig_level)}</span>
+          <span class="fp-level" data-en="{_esc(elig_en)}" data-ar="{_esc(elig_level)}">{_esc(elig_en)}</span>
         </div>
         <div class="fp-grid">
-          <div class="fp-item"><span class="fp-k" data-en="Undergrad?" data-ar="طالب قبل التخرج؟">Undergrad?</span> <span class="fp-v">{undergrad_fp}</span></div>
-          <div class="fp-item"><span class="fp-k" data-en="Team?" data-ar="فرد / فريق؟">Team?</span> <span class="fp-v">{_esc(team_req)}</span></div>
-          <div class="fp-item"><span class="fp-k" data-en="Stage?" data-ar="المرحلة المطلوبة؟">Stage?</span> <span class="fp-v">{_esc(stage_req)}</span></div>
-          <div class="fp-item"><span class="fp-k" data-en="Company Req?" data-ar="يشترط شركة مسجلة؟">Company Req?</span> <span class="fp-v">{company_fp}</span></div>
+          <div class="fp-item"><span class="fp-k" data-en="Undergrad?" data-ar="طالب قبل التخرج؟">Undergrad?</span> <span class="fp-v"><bdi dir="auto">{undergrad_fp}</bdi></span></div>
+          <div class="fp-item"><span class="fp-k" data-en="Team?" data-ar="فرد / فريق؟">Team?</span> <span class="fp-v"><bdi dir="auto" data-en="{_esc(team_en)}" data-ar="{_esc(team_req)}">{_esc(team_en)}</bdi></span></div>
+          <div class="fp-item"><span class="fp-k" data-en="Stage?" data-ar="المرحلة المطلوبة؟">Stage?</span> <span class="fp-v"><bdi dir="auto" data-en="{_esc(stage_en)}" data-ar="{_esc(stage_req)}">{_esc(stage_en)}</bdi></span></div>
+          <div class="fp-item"><span class="fp-k" data-en="Company Req?" data-ar="يشترط شركة مسجلة؟">Company Req?</span> <span class="fp-v"><bdi dir="auto">{company_fp}</bdi></span></div>
         </div>
-        <p class="fp-notes">{_esc(elig_notes)}</p>
+        <p class="fp-notes">{_bidi_html(elig_notes)}</p>
       </div>
 
       <div class="risk-note">
-        <strong data-en="⚠️ Why You Might Skip:" data-ar="⚠️ نقاط الحذر والمخاطر:">⚠️ Why You Might Skip:</strong> {_esc(risk_note)}
+        <strong data-en="⚠️ Why You Might Skip:" data-ar="⚠️ نقاط الحذر والمخاطر:">⚠️ Why You Might Skip:</strong> {_bidi_html(risk_note)}
       </div>
 
       <div class="card-details">
         <div class="detail-row">
           <span class="detail-label" data-en="🎁 Benefits &amp; Prizes:" data-ar="🎁 المزايا والجوائز:">🎁 Benefits &amp; Prizes:</span>
-          <span class="detail-text">{_esc(benefits)}</span>
+          <span class="detail-text">{_bidi_html(benefits, block_if_long=True)}</span>
         </div>
         <div class="detail-row">
           <span class="detail-label" data-en="🎯 Why It Fits:" data-ar="🎯 سبب الملاءمة لك:">🎯 Why It Fits:</span>
-          <span class="detail-text">{_esc(why)}</span>
+          <span class="detail-text">{_bidi_html(why, block_if_long=True)}</span>
         </div>
       </div>
       {brief_html}
@@ -560,10 +678,10 @@ def render_html_report(
     raw_picks = editorial.get("top_picks") or enriched.get("top_picks") or []
     top_picks = _resolve_top_picks(opportunities, raw_picks)
 
-    total_active = int(summary.get("total_active", len(opportunities)))
-    new_today_cnt = int(summary.get("new_today", sum(1 for o in opportunities if o.get("is_new_today"))))
-    urgent_cnt = int(summary.get("urgent_lt_7d", len(urgent_opps)))
-    avg_fit = int(summary.get("avg_fit_score", round(sum(int(o.get("fit_score", 70)) for o in opportunities) / len(opportunities)) if opportunities else 0))
+    total_active = len(opportunities)
+    new_today_cnt = sum(1 for o in opportunities if o.get("is_new_today"))
+    urgent_cnt = len(urgent_opps)
+    avg_fit = round(sum(int(o.get("fit_score", 70)) for o in opportunities) / len(opportunities)) if opportunities else 0
 
     # Build initial server-side user status & notes maps so JS merges history.json + live sync seamlessly
     initial_states = {
@@ -594,8 +712,8 @@ def render_html_report(
           <div class="urgent-item" data-urgent-id="{_esc(u.get('id', ''))}">
             <div class="urgent-info">
               <span class="urgent-days" data-en="{_esc(d_txt_en)}" data-ar="{_esc(d_txt_ar)}">{_esc(d_txt_en)}</span>
-              <span class="urgent-title">{_esc(u.get('title'))}</span>
-              <span class="urgent-meta">— {_esc(u.get('org'))} · {_esc(u.get('deadline'))}</span>
+              <span class="urgent-title">{_bidi_html(u.get('title'))}</span>
+              <span class="urgent-meta">— {_bidi_html(u.get('org'))} · <bdi dir="ltr">{_esc(u.get('deadline'))}</bdi></span>
               {new_chip}
             </div>
             <div class="urgent-links">
@@ -634,9 +752,9 @@ def render_html_report(
                 <span class="pick-tag">{_esc(pk['tag'])}</span>
               </div>
             </div>
-            <h3 class="pick-title">{_esc(o.get('title'))}</h3>
-            <div class="pick-meta">🏛️ {_esc(o.get('org'))} · ⏳ {_esc(dl_str)}{left_part}</div>
-            <p class="pick-reason">{_esc(pk['reason'])}</p>
+            <h3 class="pick-title">{_bidi_html(o.get('title'))}</h3>
+            <div class="pick-meta">🏛️ {_bidi_html(o.get('org'))} · ⏳ <bdi dir="ltr">{_esc(dl_str)}{_esc(left_part)}</bdi></div>
+            <p class="pick-reason">{_bidi_html(pk['reason'])}</p>
           </div>
           <div class="pick-actions">
             <a class="btn btn-primary" href="{_esc(o.get('url'))}" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="رابط التقديم الرسمي ↗">Official Link ↗</a>
@@ -739,8 +857,12 @@ def render_html_report(
         else '<p style="color:var(--muted);margin:0;">لا توجد فرص بشروط إضافية مسجلة في هذا التشغيل (تظهر هنا فرص الشركات المسجلة أو الخريجين أو المجالات التقنية الأخرى عند رصدها).</p>'
     )
 
-    # Raw Discovery Inbox (No-Miss Mode: every unseen candidate from all 27+ collectors not already in verified opportunities)
+    # Raw Discovery Inbox (No-Miss Mode: every unseen candidate from collectors not already in verified opportunities)
     verified_urls = {str(o.get("canonical_url") or o.get("url") or "").rstrip("/").lower() for o in opportunities}
+    for o in opportunities:
+        for mu in (o.get("merged_duplicate_urls") or []):
+            if mu:
+                verified_urls.add(str(mu).rstrip("/").lower())
     raw_cands = [
         c for c in digest.get("rss_unseen_candidates", [])
         if str(c.get("url") or "").rstrip("/").lower() not in verified_urls
@@ -822,11 +944,14 @@ def render_html_report(
     ready_cnt = len(opportunities) - blocked_cnt
     rej_cnt = len(rejected_today) if rejected_today else len(known_rejected)
     raw_inbox_cnt = len(raw_cands)
-    total_scanned = len(opportunities) + len(near_miss_items) + rej_cnt + raw_inbox_cnt
-    manual_before_min = round(total_scanned * 4.0, 1)
+    substantive_cnt = len(opportunities) + len(near_miss_items)
+    noise_triage_cnt = rej_cnt + raw_inbox_cnt
+    total_scanned = substantive_cnt + noise_triage_cnt
+    manual_before_min = round((substantive_cnt * 4.0) + (noise_triage_cnt * 0.5), 1)
     assisted_after_min = round((ready_cnt * 1.0) + (blocked_cnt * 2.5), 1)
     net_saved_min = round(max(0.0, manual_before_min - assisted_after_min), 1)
-    saved_pct = round((net_saved_min / manual_before_min) * 100.0, 1) if manual_before_min > 0 else 0.0
+    net_saved_hrs = round(net_saved_min / 60.0, 1)
+    saved_pct_int = round((net_saved_min / manual_before_min) * 100.0) if manual_before_min > 0 else 0
 
     return f"""<!DOCTYPE html>
 <html lang="en" dir="ltr">
@@ -987,11 +1112,17 @@ def render_html_report(
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }}
     .urgent-item.is-done {{ opacity: 0.55; }}
-    .urgent-info {{ display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }}
+    .urgent-info {{
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }}
     .urgent-days {{
       background: #dc2626;
       color: #fff;
@@ -999,8 +1130,10 @@ def render_html_report(
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }}
-    .urgent-title {{ font-weight: 700; font-size: 0.95rem; }}
+    .urgent-title {{ font-weight: 700; font-size: 0.95rem; overflow-wrap: anywhere; }}
     .urgent-meta {{ color: var(--muted); font-size: 0.84rem; }}
     .mini-new {{
       background: var(--new-bg);
@@ -1010,8 +1143,15 @@ def render_html_report(
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }}
-    .urgent-links {{ display: flex; align-items: center; gap: 8px; }}
+    .urgent-links {{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }}
     .urgent-apply {{
       background: #dc2626;
       color: #fff;
@@ -1020,6 +1160,7 @@ def render_html_report(
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 8px;
+      white-space: nowrap;
     }}
     .urgent-apply:hover {{ background: #b91c1c; }}
     .urgent-cal {{
@@ -1029,6 +1170,11 @@ def render_html_report(
       padding: 5px 9px;
       border-radius: 8px;
       font-size: 0.9rem;
+      white-space: nowrap;
+    }}
+    @media (max-width: 560px) {{
+      .urgent-item {{ flex-wrap: wrap; }}
+      .urgent-links {{ margin-inline-start: auto; }}
     }}
 
     /* Sections & Top Picks */
@@ -1153,8 +1299,24 @@ def render_html_report(
       grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
       gap: 16px;
     }}
+    .cards-grid.cols-2 {{
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }}
     @media (max-width: 520px) {{
-      .cards-grid {{ grid-template-columns: 1fr; }}
+      .cards-grid, .cards-grid.cols-2 {{ grid-template-columns: 1fr; }}
+    }}
+    body.showcase-mode .container {{
+      max-width: 1200px;
+      padding: 18px;
+    }}
+    body.showcase-mode .hero,
+    body.showcase-mode .filter-panel,
+    body.showcase-mode #urgentBanner,
+    body.showcase-mode #topPicksSection,
+    body.showcase-mode .section-head,
+    body.showcase-mode details.rolling-box,
+    body.showcase-mode .audit-footer {{
+      display: none !important;
     }}
     .opp-card {{
       background: var(--surface);
@@ -1255,13 +1417,32 @@ def render_html_report(
       gap: 6px 10px;
       margin-bottom: 7px;
     }}
-    .fp-item {{ font-size: 0.8rem; }}
-    .fp-k {{ color: var(--muted); margin-left: 4px; }}
-    .fp-v {{ font-weight: 700; }}
-    .fp-notes {{ margin: 0; font-size: 0.82rem; color: var(--text); opacity: 0.9; }}
+    .fp-item {{ font-size: 0.8rem; unicode-bidi: isolate; }}
+    .fp-k {{ color: var(--muted); margin-inline-end: 4px; unicode-bidi: isolate; }}
+    .fp-v {{ font-weight: 700; unicode-bidi: isolate; }}
+    .fp-notes {{ margin: 0; font-size: 0.82rem; color: var(--text); opacity: 0.9; unicode-bidi: isolate; }}
 
     .card-details {{ display: flex; flex-direction: column; gap: 7px; font-size: 0.86rem; flex-grow: 1; }}
-    .detail-label {{ font-weight: 800; margin-left: 4px; }}
+    .detail-row, .brief-row {{ unicode-bidi: isolate; }}
+    .detail-label {{ font-weight: 800; margin-inline-end: 4px; unicode-bidi: isolate; }}
+    .detail-text {{ unicode-bidi: isolate; }}
+    .bidi-rtl {{ unicode-bidi: isolate; direction: rtl; }}
+    .bidi-block-rtl {{ display: block; margin-top: 2px; unicode-bidi: isolate; direction: rtl; text-align: right; }}
+    .bidi-ltr {{ unicode-bidi: isolate; direction: ltr; }}
+    html[dir="ltr"] .opp-card,
+    html[dir="ltr"] .fineprint-box,
+    html[dir="ltr"] .fp-grid,
+    html[dir="ltr"] .fp-item,
+    html[dir="ltr"] .detail-row,
+    html[dir="ltr"] .brief-row,
+    html[dir="ltr"] .risk-note {{ direction: ltr; text-align: left; }}
+    html[dir="rtl"] .opp-card,
+    html[dir="rtl"] .fineprint-box,
+    html[dir="rtl"] .fp-grid,
+    html[dir="rtl"] .fp-item,
+    html[dir="rtl"] .detail-row,
+    html[dir="rtl"] .brief-row,
+    html[dir="rtl"] .risk-note {{ direction: rtl; text-align: right; }}
 
     /* Deep Event Brief (Zero-Click Context v5.0) */
     details.brief-box {{
@@ -1566,14 +1747,14 @@ def render_html_report(
           <div class="kpi-label" data-en="Your Tracker (Applied · Saved)" data-ar="متابعتك (قدّمت · محفوظ)">Your Tracker (Applied · Saved)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-num">~{net_saved_min:g}m ({saved_pct:g}%)</div>
-          <div class="kpi-lbl-wrap kpi-label" data-en="Est. Triage Time Saved (Assumed)" data-ar="الوقت التقديري الموفّر (افتراضي)">Est. Triage Time Saved (Assumed)</div>
+          <div class="kpi-num">~{net_saved_hrs:.1f}h ({saved_pct_int}%)</div>
+          <div class="kpi-lbl-wrap kpi-label" data-en="Est. Triage Time Saved (Assumed · Full Sweep)" data-ar="الوقت التقديري الموفّر (افتراضي · مسح شامل)">Est. Triage Time Saved (Assumed · Full Sweep)</div>
         </div>
       </div>
 
       <div class="bv-strip">
-        <span><strong>Pipeline Funnel:</strong> {total_scanned} raw items ({len(opportunities)} surfaced [{ready_cnt} ready/cond. + {blocked_cnt} UNVERIFIED_BLOCKED] · {len(near_miss_items)} near-miss · {rej_cnt} filtered · {raw_inbox_cnt} raw inbox)</span>
-        <span><strong>Before vs. After (Assumed 4m/raw vs. 1m/ready + 2.5m/blocked):</strong> {manual_before_min:g}m → {assisted_after_min:g}m = <strong>{net_saved_min:g} min (~{net_saved_min / 60:.1f} hrs) saved</strong></span>
+        <span><strong>Full Accumulated Sweep:</strong> {total_scanned} items ({len(opportunities)} open [{ready_cnt} ready/cond. + {blocked_cnt} UNVERIFIED_BLOCKED] · {len(near_miss_items)} near-miss · {rej_cnt} rejected · {raw_inbox_cnt} raw inbox)</span>
+        <span><strong>Tiered Time-Saved (Assumed):</strong> {substantive_cnt}×4m + {noise_triage_cnt}×0.5m = {manual_before_min:g}m → {ready_cnt}×1m + {blocked_cnt}×2.5m = {assisted_after_min:g}m ⇒ <strong>~{net_saved_hrs:.1f}h ({saved_pct_int}%) saved</strong></span>
       </div>
     </header>
 
@@ -1671,8 +1852,8 @@ def render_html_report(
     <!-- Collapsible Rolling Section -->
     <details class="rolling-box">
       <summary>
-        <span>♾️ موارد ومنح دائمة (Rolling / Always-Open)</span>
-        <span class="count-pill" id="rollingCount">{len(rolling_opps)} مورد دائم</span>
+        <span data-en="♾️ Always-Open Resources &amp; Rolling Programs" data-ar="♾️ موارد ومنح دائمة (Rolling / Always-Open)">♾️ Always-Open Resources &amp; Rolling Programs</span>
+        <span class="count-pill" id="rollingCount">{len(rolling_opps)} rolling</span>
       </summary>
       <div class="rolling-inner">
         <div class="cards-grid" id="rollingGrid">
@@ -1684,8 +1865,8 @@ def render_html_report(
     <!-- Collapsible Near-Miss Section (No-Miss Mode) -->
     <details class="rolling-box" style="margin-top:16px;">
       <summary>
-        <span>🔓 فرص حقيقية بشروط إضافية / للمستقبل القريب (شركة مسجلة · خريجين · مجالات أخرى)</span>
-        <span class="count-pill">{len(near_miss_items)} فرصة</span>
+        <span data-en="🔓 Near-Miss Opportunities (Extra Requirements: Legal Entity · Graduates · Adjacent Domain)" data-ar="🔓 فرص حقيقية بشروط إضافية / للمستقبل القريب (شركة مسجلة · خريجين · مجالات أخرى)">🔓 Near-Miss Opportunities (Extra Requirements: Legal Entity · Graduates · Adjacent Domain)</span>
+        <span class="count-pill">{len(near_miss_items)} items</span>
       </summary>
       <div class="rolling-inner">
         {near_miss_body}
@@ -1695,31 +1876,31 @@ def render_html_report(
     <!-- Collapsible Raw Discovery Inbox (No-Miss Mode) -->
     <details class="rolling-box" style="margin-top:16px;">
       <summary>
-        <span>📥 شبكة الأمان — كل الفرص والفعاليات المرصودة أوتوماتيكياً قبل فلترة الـ AI</span>
-        <span class="count-pill" id="rawCount">{len(raw_cands)} رابط مرصود</span>
+        <span data-en="📥 Safety-Net Raw Discovery Inbox (All Collector Candidates Pre-LLM)" data-ar="📥 شبكة الأمان — كل الفرص والفعاليات المرصودة أوتوماتيكياً قبل فلترة الـ AI">📥 Safety-Net Raw Discovery Inbox (All Collector Candidates Pre-LLM)</span>
+        <span class="count-pill" id="rawCount">{len(raw_cands)} candidates</span>
       </summary>
       <div class="rolling-inner">
-        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
-          مرتّبة بالأهم في الوش: <strong>فعاليات مصر الحية (GDG · Luma · Eventbrite · الجامعات)</strong> ثم <strong>هاكاثونات Devpost المفتوحة</strong> ثم <strong>الحاضنات والمنح</strong> (بدون أخبار تمويل أو استحواذات). افتح القسم ده لو حابب تتأكد إن مفيش فعالية أو هاكاثون فاتك.
+        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);" data-en="Priority-sorted pre-LLM candidates (live events, open Devpost hackathons, incubators, and grants) kept here as an audit safety net so zero genuine candidates are silently lost." data-ar="مرتّبة بالأهم في الوش: فعاليات مصر الحية ثم هاكاثونات Devpost المفتوحة ثم الحاضنات والمنح لضمان عدم ضياع أي فرصة حقيقية.">
+          Priority-sorted pre-LLM candidates (live events, open Devpost hackathons, incubators, and grants) kept here as an audit safety net so zero genuine candidates are silently lost.
         </p>
         <div class="raw-controls">
-          <input id="rawSearch" class="filter-input" type="search" style="flex:2;min-width:220px;" placeholder="🔍 ابحث في المرشحات (GDG، Devpost، القاهرة، Cloud، Mobile، FinTech...)"/>
+          <input id="rawSearch" class="filter-input" type="search" style="flex:2;min-width:220px;" placeholder="🔍 Filter raw candidates (GDG, Devpost, Cloud, AI, FinTech...)"/>
           <select id="rawWorker" class="filter-select" style="flex:1;min-width:190px;">
             {''.join(raw_worker_options_html)}
           </select>
         </div>
         <div class="raw-list" id="rawList">
-          {''.join(raw_rows_html) if raw_rows_html else '<p style="color:var(--muted);">لا توجد مرشحات خام إضافية في هذا التشغيل.</p>'}
+          {''.join(raw_rows_html) if raw_rows_html else '<p style="color:var(--muted);">No additional raw candidates in this snapshot.</p>'}
         </div>
       </div>
     </details>
 
     <!-- Audit Footer -->
     <footer class="audit-footer">
-      <h3>🔍 تذييل الشفافية والتدقيق (Audit Footer — {_esc(today_cairo)})</h3>
+      <h3 data-en="🔍 Transparency &amp; Verification Audit Footer ({_esc(today_cairo)})" data-ar="🔍 تذييل الشفافية والتدقيق (Audit Footer — {_esc(today_cairo)})">🔍 Transparency &amp; Verification Audit Footer ({_esc(today_cairo)})</h3>
       <div class="audit-grid">
         <div>
-          <strong>1) صحة المصادر والـ APIs ({len(feeds_ok)} ناجحة · {len(feeds_failed)} فاشلة{f' · {len(feeds_skipped)} اختياري Playwright' if feeds_skipped else ''}):</strong>
+          <strong>1) Source &amp; Feed Health ({len(feeds_ok)} OK · {len(feeds_failed)} failed{f' · {len(feeds_skipped)} optional Playwright' if feeds_skipped else ''}):</strong>
           <div class="feed-pills">
             {''.join(feed_pills)}
           </div>
@@ -2140,6 +2321,12 @@ def render_html_report(
       if (urlParams.get('status')) statusFilter.value = urlParams.get('status');
       applyFilters();
 
+      if (urlParams.get('cols') === '2') {{
+        document.querySelectorAll('.cards-grid').forEach(g => g.classList.add('cols-2'));
+      }}
+      if (urlParams.get('showcase') === '1') {{
+        document.body.classList.add('showcase-mode');
+      }}
       const onlyParam = urlParams.get('only');
       if (onlyParam) {{
         const ub = document.getElementById('urgentBanner');
@@ -2147,11 +2334,14 @@ def render_html_report(
         if (ub) ub.style.display = 'none';
         if (tp) tp.style.display = 'none';
         const terms = onlyParam.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-        let visI = 0, visM = 0;
+        const limitN = Number(urlParams.get('limit') || 0);
+        let visI = 0, visM = 0, shown = 0;
         allCards.forEach(c => {{
-          const match = terms.some(t => (c.dataset.search || '').includes(t));
+          let match = terms.some(t => (c.dataset.search || '').includes(t));
+          if (match && limitN > 0 && shown >= limitN) match = false;
           c.classList.toggle('hidden', !match);
           if (match) {{
+            shown++;
             if (grids.idea && grids.idea.contains(c)) visI++;
             if (grids.mvp && grids.mvp.contains(c)) visM++;
           }}
@@ -2159,14 +2349,22 @@ def render_html_report(
         if (visI === 0 && document.getElementById('secIdea')) document.getElementById('secIdea').style.display = 'none';
         if (visM === 0 && document.getElementById('secMvp')) document.getElementById('secMvp').style.display = 'none';
       }}
-      if (urlParams.get('open_brief') === '1') {{
-        allCards.filter(c => !c.classList.contains('hidden')).slice(0, 1).forEach(c => {{
+      const openBriefParam = urlParams.get('open_brief');
+      if (openBriefParam === '1' || openBriefParam === 'all') {{
+        const visCards = allCards.filter(c => !c.classList.contains('hidden'));
+        const targets = openBriefParam === 'all' ? visCards : visCards.slice(0, 1);
+        targets.forEach(c => {{
           const d = c.querySelector('details.brief-box');
           if (d) d.open = true;
         }});
       }}
-      if (urlParams.get('open_override') === '1') {{
-        allCards.filter(c => !c.classList.contains('hidden')).slice(0, 1).forEach(c => {{
+      const openOvParam = urlParams.get('open_override');
+      if (openOvParam === '1' || openOvParam === 'all' || openOvParam === '2') {{
+        const visCards = allCards.filter(c => !c.classList.contains('hidden'));
+        const targets = openOvParam === 'all'
+          ? visCards
+          : (openOvParam === '2' ? visCards.slice(1, 2) : visCards.slice(0, 1));
+        targets.forEach(c => {{
           const o = c.querySelector('.override-panel');
           if (o) o.hidden = false;
         }});
@@ -2189,7 +2387,7 @@ def render_html_report(
           r.classList.toggle('hidden', !ok);
           if (ok) vis++;
         }});
-        if (rawCount) rawCount.textContent = vis + ' رابط مرصود';
+        if (rawCount) rawCount.textContent = vis + ' candidates';
       }}
       if (rawSearch) rawSearch.addEventListener('input', filterRaw);
       if (rawWorker) rawWorker.addEventListener('change', filterRaw);

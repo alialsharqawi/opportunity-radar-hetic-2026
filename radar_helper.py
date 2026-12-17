@@ -1814,6 +1814,13 @@ def _jaccard_sim(a: str, b: str) -> float:
     return len(ta & tb) / len(ta | tb)
 
 
+_ORG_GENERIC_TOKENS = frozenset({
+    "the", "and", "for", "with", "campus", "chapter", "club", "community",
+    "team", "hub", "group", "network", "egypt", "official", "org", "com",
+    "net", "edu", "center", "centre", "program", "programme",
+})
+
+
 def _norm_org_key(item: dict[str, Any]) -> str:
     org = re.sub(r"[^a-z0-9\u0600-\u06ff]+", "", str(item.get("org") or "").lower())
     if org:
@@ -1823,6 +1830,20 @@ def _norm_org_key(item: dict[str, Any]) -> str:
         return host.removeprefix("www.")
     except Exception:
         return ""
+
+
+def _org_anchor_tokens(item: dict[str, Any]) -> set[str]:
+    text = f"{item.get('org') or ''} {item.get('title') or ''}".lower()
+    raw = re.findall(r"[a-z0-9]{3,}|[\u0600-\u06ff]{3,}", text)
+    return {t for t in raw if t not in _ORG_GENERIC_TOKENS}
+
+
+def _strip_title_parenthetical(title: str) -> str:
+    s = re.sub(r"\s+", " ", (title or "").strip())
+    stripped = re.sub(r"\s*(?:\([^)]{3,}\)|\[[^\]]{3,}\])\s*$", "", s).strip()
+    if len(stripped) >= 15 and len(stripped.split()) >= 3:
+        return stripped
+    return s
 
 
 def _deadline_month(dl_raw: Any) -> str:
@@ -2115,6 +2136,18 @@ def _merge_duplicate_items(a: dict[str, Any], b: dict[str, Any], today: date) ->
     if merged_titles:
         merged["merged_duplicate_titles"] = merged_titles
 
+    merged_urls = list(dict.fromkeys(
+        str(x).rstrip("/").lower()
+        for x in (
+            list(primary.get("merged_duplicate_urls") or [])
+            + list(secondary.get("merged_duplicate_urls") or [])
+            + [primary.get("url") or "", secondary.get("url") or "", primary.get("canonical_url") or "", secondary.get("canonical_url") or ""]
+        )
+        if str(x).strip()
+    ))
+    if merged_urls:
+        merged["merged_duplicate_urls"] = merged_urls
+
     return merged
 
 
@@ -2138,14 +2171,22 @@ def _is_near_duplicate_opp(a: dict[str, Any], b: dict[str, Any]) -> bool:
     if ca and cb and ca == cb:
         return True
 
-    sim = _title_similarity(str(a.get("title", "")), str(b.get("title", "")))
+    raw_ta = str(a.get("title", ""))
+    raw_tb = str(b.get("title", ""))
+    sim = _title_similarity(raw_ta, raw_tb)
+    base_a = _strip_title_parenthetical(raw_ta)
+    base_b = _strip_title_parenthetical(raw_tb)
+    sim_base = _title_similarity(base_a, base_b) if min(len(base_a), len(base_b)) >= 15 else 0.0
+
     org_a = _norm_org_key(a)
     org_b = _norm_org_key(b)
+    shared_anchors = _org_anchor_tokens(a) & _org_anchor_tokens(b)
     same_org_or_host = bool(
-        org_a and org_b and (
+        (org_a and org_b and (
             org_a == org_b
             or (len(org_a) >= 6 and len(org_b) >= 6 and (org_a in org_b or org_b in org_a))
-        )
+        ))
+        or len(shared_anchors) >= 2
     )
     mon_a = _deadline_month(a.get("deadline"))
     mon_b = _deadline_month(b.get("deadline"))
@@ -2155,8 +2196,10 @@ def _is_near_duplicate_opp(a: dict[str, Any], b: dict[str, Any]) -> bool:
         return True
     if sim >= 0.72 and same_org_or_host and same_window:
         return True
-    ta = re.sub(r"\s+", " ", str(a.get("title", "")).strip().lower())
-    tb = re.sub(r"\s+", " ", str(b.get("title", "")).strip().lower())
+    if sim_base >= 0.90 and same_org_or_host and same_window:
+        return True
+    ta = re.sub(r"\s+", " ", raw_ta.strip().lower())
+    tb = re.sub(r"\s+", " ", raw_tb.strip().lower())
     if same_org_or_host and same_window and min(len(ta), len(tb)) >= 20 and (ta in tb or tb in ta):
         return True
     return False

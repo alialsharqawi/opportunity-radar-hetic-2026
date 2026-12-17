@@ -57,3 +57,27 @@ def test_near_duplicate_events_collapse_in_real_helper() -> None:
     assert len(deduped) == 1
     assert set(deduped[0]["sources"]) == {"Devpost API", "Community Feed"}
     assert deduped[0]["merged_duplicate_titles"] == ["Global AI Agents Hackathon — Global Edition 2026"]
+
+
+def test_bilingual_gdg_aast_parenthetical_duplicate_collapses() -> None:
+    today = date(2026, 12, 17)
+    a = {
+        "title": "Cloud Computing Kickoff: Demystifying the Cloud",
+        "org": "GDG on Campus — الأكاديمية العربية للعلوم والتكنولوجيا (AAST أبو قير)",
+        "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-aast-presents-cloud-computing-kickoff/",
+        "source": "GDG Egypt Live API",
+        "deadline": "2026-12-17",
+        "benefits": "Hands-on cloud workshop",
+        "why_it_fits": "Good cloud fundamentals",
+    }
+    b = {
+        "title": "Cloud Computing Kickoff: Demystifying the Cloud (GDG on Campus AAST Abu Qir)",
+        "org": "GDG on Campus AAST Abu Qir",
+        "url": "https://gdg.community.dev/e/mmyu72/",
+        "source": "GDG Egypt Live API",
+        "deadline": "2026-12-17",
+    }
+    deduped = rh._dedup_incoming_by_canonical_url([a, b], today)
+    assert len(deduped) == 1
+    assert "merged_duplicate_titles" in deduped[0]
+    assert "Cloud Computing Kickoff: Demystifying the Cloud (GDG on Campus AAST Abu Qir)" in deduped[0]["merged_duplicate_titles"]

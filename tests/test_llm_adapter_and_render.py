@@ -20,6 +20,9 @@ FORBIDDEN_LEAKS = [
     re.compile(r"gho_[0-9A-Za-z]{20,}"),
     re.compile(r"(?<!\d)(?:\+20|0020|01[0125]\d{8})(?!\d)"),
     re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"),
+    re.compile(r"wa\.me/|api\.whatsapp\.com", re.I),
+    re.compile(r"[\u0660-\u0669]{10,12}"),
+    re.compile(r"@(?:gmail|yahoo|outlook|hotmail)\.com", re.I),
 ]
 
 
@@ -90,6 +93,18 @@ def test_real_snapshot_renders_and_passes_strict_pii_scan() -> None:
     assert "Export decisions.json" in html_out
     assert "Why You Might Skip" in html_out
     assert "Blocked · Manual Check" in html_out
+    assert "Full Accumulated Sweep:" in html_out
+    assert "Tiered Time-Saved (Assumed):" in html_out
+
+    # Urgent KPI box and Closing Soon banner count must always match dynamically
+    kpi_urgent = re.search(r'<div class="kpi-num">(\d+) ⏰</div>', html_out)
+    banner_urgent = re.search(r'Closing Soon — Opportunities Closing Within 7 Days \((\d+)\)', html_out)
+    assert kpi_urgent and banner_urgent
+    assert kpi_urgent.group(1) == banner_urgent.group(1)
+
+    # EN-mode badges must translate and Arabic prose must have isolated dir="rtl"
+    assert '<span class="badge badge-new" data-en="New Today 🔥"' in html_out
+    assert 'dir="rtl" lang="ar"' in html_out
 
     for pat in FORBIDDEN_LEAKS:
         assert not pat.search(enr_path.read_text(encoding="utf-8")), f"Leak {pat.pattern} in snapshot_enriched.json"

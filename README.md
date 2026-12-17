@@ -8,8 +8,9 @@
 ## Zero-Cost Judge Testing (2 Options)
 
 ### Option A: 1-Click Static Preview (Sanitized Real Snapshot)
-- **Live GitHub Pages Demo:** https://alialsharqawi.github.io/opportunity-radar-hetic-2026/ *(serves `docs/index.html` after merge to `main`)*
-- **Local `file://` Preview:** Open [docs/index.html](docs/index.html) or [dist/radar_report.html](dist/radar_report.html) in any browser—renders **166 deduplicated real public opportunities** (`133` ready/conditional + `33` `UNVERIFIED_BLOCKED` HTTP 403 items, `29` near-miss, `218` filtered, `493` raw inbox) with **EN / AR RTL** toggle, **Fine Print Check**, **5-Question Deep Event Brief**, **"Why You Might Skip"** risk note, **Override AI Score + Reason**, `.ics` export, and `decisions.json` audit export.
+- **Live GitHub Pages Demo:** https://alialsharqawi.github.io/opportunity-radar-hetic-2026/ *(serves `docs/index.html` from `main`)*
+- **Local `file://` Preview:** Open [docs/index.html](docs/index.html) or [dist/radar_report.html](dist/radar_report.html) in any browser—renders **162 deduplicated real public opportunities** (`129` ready/conditional + `33` `UNVERIFIED_BLOCKED` HTTP 403 items, `29` near-miss, `218` rejected, `493` raw inbox) with **EN / AR RTL** toggle, **Fine Print Check**, **5-Question Deep Event Brief**, **"Why You Might Skip"** risk note, **Override AI Score + Reason**, `.ics` export, and `decisions.json` audit export.
+- **Snapshot Provenance:** The pre-rendered static snapshot (`data/snapshot_enriched.json` + `data/snapshot_digest.json`) captures a **full accumulated multi-source sweep** (`902` total items, not daily volume) exported from an earlier local prototype run (`~/.opportunity_radar` using `agy` / `gemini-4-hydrogen-high`), sanitized of personal/third-party PII, and re-deduplicated/rendered cleanly by the ported open-weight pipeline. Inside this repository, `llm_adapter.py` executes strictly via local open-weight **Ollama** or a **free-tier OpenAI-compatible endpoint** (`$0.00` runtime cost; zero `agy` calls).
 
 ### Option B: Run Locally & Verify Tests
 ```bash
@@ -75,11 +76,11 @@ python llm_adapter.py stage1 --worker hackathons
 
 ## Screenshots & Real Snapshot Metrics
 
-- **Snapshot Funnel (`data/snapshot_enriched.json` + `data/snapshot_digest.json`):** `906` raw items evaluated → `166` actionable cards (`133` ready/conditional + `33` `UNVERIFIED_BLOCKED` HTTP 403 items, with `6` duplicates collapsed from `172` raw open items), `29` near-miss, `218` rejected, `493` raw discovery inbox.
-- **Estimated Time Saved (Assumed Formula):** Before (`906 × 4.0m = 3,624.0 min`) − After (`133 × 1.0m + 33 × 2.5m = 215.5 min`) = **`3,408.5 min` (`~56.8 hrs`, `94.1%`)**.
+- **Full Accumulated Sweep Funnel (`data/snapshot_enriched.json` + `data/snapshot_digest.json`, not daily volume):** `902` total items evaluated → `162` actionable cards (`129` ready/conditional + `33` `UNVERIFIED_BLOCKED` HTTP 403 items; `114` dated + `48` rolling; `29` closing ≤ 7d; `10` duplicate pairs collapsed from `172` raw open items including bilingual AR/EN duplicates), `29` near-miss, `218` rejected, `493` raw discovery inbox.
+- **Tiered Time-Saved Model (Assumed):** Manual baseline (`191 substantive [162 open + 29 near-miss] × 4.0m + 711 noise triage [218 rejected + 493 inbox] × 0.5m = 1,119.5 min`) vs. Agent + Human Checkpoint (`129 × 1.0m + 33 × 2.5m = 211.5 min`) = **`908.0 min` (`~15.1h`, `81%`)** saved.
 
 ### Report Overview (`1200×800`, 3:2 Thumbnail)
 ![Opportunity Radar Overview](docs/screenshots/thumbnail-3x2.png)
 
-### Human Checkpoint & HTTP 403 Graceful Degradation
+### Human Checkpoint & HTTP 403 Graceful Degradation (`1200×1290`)
 ![Human Checkpoint and UNVERIFIED_BLOCKED](docs/screenshots/checkpoint_and_blocked.png)

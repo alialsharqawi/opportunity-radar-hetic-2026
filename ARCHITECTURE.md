@@ -22,8 +22,8 @@ Opportunity Radar separates **mechanical high-volume collection & hygiene** (pur
 
 `_dedup_incoming_by_canonical_url()` and `cmd_merge()` combine:
 - `canonicalize_url()` (strips `utm_*`, `fbclid`, `gclid`, `ticket`, `ref`, `source`, `si`, `www.`, and trailing slashes).
-- `_is_near_duplicate_opp()`: computes blended token-Jaccard + `SequenceMatcher` similarity (`_title_similarity()`), matching organizer/host (`_norm_org_key()`, including prefix/substring org matching such as `"GDG on Campus"` vs. `"GDG on Campus AAST Abu Qir"`), and deadline month (`_deadline_month()`).
-- On match, `_merge_duplicate_items()` keeps the richer record, preserves `sources` and `merged_duplicate_titles` for card transparency, and keeps the earlier valid deadline. On the real 172-item snapshot, this collapsed **6 duplicate listings** (`172 → 166`).
+- `_is_near_duplicate_opp()`: computes blended token-Jaccard + `SequenceMatcher` similarity (`_title_similarity()`), parenthetical-stripped normalized title similarity (`_strip_title_parenthetical()`), matching organizer/host (`_norm_org_key()` + cross-lingual `_org_anchor_tokens()` matching bilingual AR/EN organizer variants such as `GDG on Campus — ... (AAST أبو قير)` vs. `GDG on Campus AAST Abu Qir`), and deadline month (`_deadline_month()`).
+- On match, `_merge_duplicate_items()` keeps the richer record, preserves `sources`, `merged_duplicate_titles`, and `merged_duplicate_urls` for card transparency, and keeps the earlier valid deadline. On the real 172-item open sweep, this collapsed **10 duplicate pairs** (`172 → 162`).
 
 ---
 
