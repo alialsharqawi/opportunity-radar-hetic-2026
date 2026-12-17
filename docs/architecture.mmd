@@ -1,0 +1,8 @@
+flowchart LR
+    SRC["Public Sources\n(RSS, APIs, Demo Snapshot)"] --> DET["Deterministic Filter & Fuzzy Dedup\n(URL canon + title/date/org + timezone + $0 prize)"]
+    DET -->|"Expired / Spam / Duplicate"| AUD["Filtered Audit Log\n(0 LLM calls)"]
+    DET --> HTTP["Graceful HTTP 403 Degradation\n(WAF / Timeout -> UNVERIFIED_BLOCKED)"]
+    HTTP -->|"Blocked (skip LLM)"| HITL
+    HTTP -->|"Accessible & fit >= 45"| LLM["Free / Open-Weight LLM Layer\n(Local Ollama $0.00 / Demo Offline + Pydantic Retries)"]
+    LLM --> HITL["Human Judgment Checkpoint\n(Fine Print + Devil's Advocate + Score Override)"]
+    HITL --> EXP["Local Export\n(decisions.json + .ics Calendar)"]

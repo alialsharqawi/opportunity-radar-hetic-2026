@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Opportunity Radar — Student Startup Team (Synthetic Persona)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #dde3ea;
+      --text: #16202a;
+      --muted: #526171;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --ok-bg: #ecfdf5;
+      --ok-fg: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-fg: #92400e;
+      --bad-bg: #fef2f2;
+      --bad-fg: #991b1b;
+      --da-bg: #fff7ed;
+      --da-border: #fdba74;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+    header.topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 1.35rem; }
+    .brand .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .header-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn, .trk-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sec:hover, .trk-btn:hover { background: #eef2f7; }
+    .trk-btn.active[data-action="saved"] { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .trk-btn.active[data-action="applied"] { background: var(--ok-bg); border-color: #10b981; color: var(--ok-fg); }
+    .trk-btn.active[data-action="dismissed"] { background: #e5e7eb; border-color: #9ca3af; color: #374151; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-val { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+    .kpi-lbl { font-size: 0.8rem; color: var(--muted); }
+    .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    .frugality-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .frugality-bar strong { color: var(--text); }
+
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+    .filter-bar select, .filter-bar input[type="search"] {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+    .filter-check { font-size: 0.84rem; display: flex; align-items: center; gap: 6px; }
+
+    .cards-list { display: flex; flex-direction: column; gap: 14px; }
+    .opp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .opp-card.card-blocked { border-left: 4px solid #dc2626; }
+    [dir="rtl"] .opp-card.card-blocked { border-left: 1px solid var(--border); border-right: 4px solid #dc2626; }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge-row, .score-dl-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-track { background: #e0e7ff; color: #1e3a8a; }
+    .badge-verified { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge-conditional { background: var(--warn-bg); color: var(--warn-fg); }
+    .badge-blocked { background: var(--bad-bg); color: var(--bad-fg); }
+    .badge-cash { background: #dcfce7; color: #166534; }
+    .badge-credits { background: #e0f2fe; color: #075985; }
+    .badge-noncash, .badge-zero { background: #f3f4f6; color: #4b5563; }
+    .badge-syn { background: #f3e8ff; color: #6b21a8; }
+
+    .score-pill, .dl-pill {
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .score-high { background: var(--ok-bg); color: var(--ok-fg); }
+    .score-mid { background: var(--warn-bg); color: var(--warn-fg); }
+    .score-low { background: var(--bad-bg); color: var(--bad-fg); }
+    .dl-urgent { background: var(--bad-bg); color: var(--bad-fg); }
+    .dl-ok { background: #eff6ff; color: #1e40af; }
+    .dl-rolling { background: #f3f4f6; color: #374151; }
+    .dl-blocked { background: var(--bad-bg); color: var(--bad-fg); }
+
+    .card-title { margin: 4px 0; font-size: 1.12rem; }
+    .card-meta { color: var(--muted); font-size: 0.84rem; margin-bottom: 8px; }
+    .dup-note {
+      font-size: 0.8rem;
+      color: #1e40af;
+      background: #eff6ff;
+      padding: 5px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .fineprint-box {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+    .fp-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
+    .fp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 6px 12px;
+      margin-bottom: 8px;
+    }
+    .fp-k { color: var(--muted); }
+    .excerpt-box {
+      background: #ffffff;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .excerpt-warn { border-color: #fca5a5; background: #fef2f2; color: var(--bad-fg); }
+
+    .da-box {
+      background: var(--da-bg);
+      border: 1px solid var(--da-border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+    .da-title { font-weight: 700; color: #9a3412; margin-bottom: 4px; }
+    .da-list { margin: 0; padding-inline-start: 18px; color: #7c2d12; }
+
+    details.brief-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+    details.brief-box summary { cursor: pointer; font-weight: 700; }
+    .brief-grid { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .why-line { font-size: 0.85rem; margin-bottom: 10px; color: var(--muted); }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .action-links, .decision-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .human-inputs { display: flex; flex-direction: column; gap: 6px; }
+    .note-input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.83rem;
+    }
+    .override-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 7px;
+      font-size: 0.83rem;
+    }
+    .override-panel[hidden] { display: none; }
+    .override-score-input { width: 70px; padding: 5px; border: 1px solid var(--border); border-radius: 6px; }
+    .override-reason-input { flex: 1; min-width: 200px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; }
+
+    details.filtered-section {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+    table.audit-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    table.audit-tbl th, table.audit-tbl td { text-align: start; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    .empty-msg { text-align: center; padding: 32px; color: var(--muted); background: var(--surface); border-radius: 10px; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1 data-en="Opportunity Radar — Founder Decision Report" data-ar="رادار الفرص — تقرير قرارات المؤسسين">Opportunity Radar — Founder Decision Report</h1>
+        <div class="subtitle">
+          <span data-en="Profile:" data-ar="الملف:">Profile:</span> <strong>Student Startup Team (Synthetic Persona)</strong> ·
+          <span data-en="Generated:" data-ar="تاريخ التوليد:">Generated:</span> 2026-12-17T21:29:51+01:00 (Europe/Paris)
+           · <strong>OFFLINE DEMO MODE (Synthetic Data)</strong>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button type="button" id="lang-toggle" class="btn btn-sec">EN / AR</button>
+        <button type="button" id="export-decisions-btn" class="btn btn-primary" data-en="Export decisions.json" data-ar="تصدير decisions.json">Export decisions.json</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Business value metrics">
+      <div class="kpi-card">
+        <div class="kpi-val">22</div>
+        <div class="kpi-lbl" data-en="Raw Items Scanned" data-ar="إجمالي العناصر المفحوصة">Raw Items Scanned</div>
+        <div class="kpi-sub">−1 dupes −2 filtered = 19 surfaced</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">1</div>
+        <div class="kpi-lbl" data-en="Duplicates Collapsed" data-ar="التكرارات المدمجة">Duplicates Collapsed</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">2</div>
+        <div class="kpi-lbl" data-en="Expired / Excluded Filtered" data-ar="المنتهية أو المستبعدة">Expired / Excluded Filtered</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">19</div>
+        <div class="kpi-lbl" data-en="Actionable Cards Surfaced" data-ar="البطاقات المعروضة للمراجعة">Actionable Cards Surfaced</div>
+        <div class="kpi-sub">17 ready/conditional + 2 UNVERIFIED_BLOCKED</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">~66 min (75%)</div>
+        <div class="kpi-lbl" data-en="Est. Net Time Saved (Assumed)" data-ar="الوقت التقديري الموفّر (افتراضي)">Est. Net Time Saved (Assumed)</div>
+        <div class="kpi-sub" title="Before (22 × 4m = 88m) − After (17 ready × 1m + 2 blocked × 2.5m = 22m) = 66m saved (75%)">Before 88m → After 22m (100-item week: ~300.5m saved)</div>
+      </div>
+    </section>
+
+    <section class="frugality-bar" aria-label="Frugality telemetry">
+      <span><strong>Provider:</strong> demo (deterministic-demo)</span>
+      <span><strong>Runtime Cost:</strong> $0.00</span>
+      <span><strong>Deterministic Steps:</strong> 60</span>
+      <span><strong>LLM Calls Attempted / Succeeded:</strong> 0 / 0</span>
+      <span><strong>LLM Calls Skipped Deterministically:</strong> 22</span>
+      <span><strong>Schema Retries:</strong> 0</span>
+      <span><strong>Latency:</strong> 15.73 ms</span>
+    </section>
+
+    <details class="filtered-section" style="margin-top:0; margin-bottom:16px;">
+      <summary><strong data-en="Before vs. After Time-Saved Formula & Projected Live Ollama Token Budget (Assumptions)" data-ar="معادلة توفير الوقت والميزانية التقديرية لنموذج Ollama المحلي">Before vs. After Time-Saved Formula & Projected Live Ollama Token Budget (Assumptions)</strong></summary>
+      <table class="audit-tbl">
+        <thead>
+          <tr><th>Metric / Scenario</th><th>Manual Baseline (Before)</th><th>Agent + Human Checkpoint (After)</th><th>Net Saved (Assumed)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Current Batch (22 raw listings)</strong><br><span style="color:var(--muted);font-size:0.78rem;">Assumes 4m manual/listing vs. 1m/ready card + 2.5m/blocked card</span></td>
+            <td>88 min</td>
+            <td>22 min (17 ready + 2 blocked)</td>
+            <td><strong>66 min (75%)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Illustrative Scaled Week (100 raw listings)</strong><br><span style="color:var(--muted);font-size:0.78rem;">Projected using current batch pass-through ratios</span></td>
+            <td>400 min</td>
+            <td>99.5 min</td>
+            <td><strong>300.5 min (~5.0 hrs/wk)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:8px; font-size:0.8rem; color:var(--muted);">
+        <strong>Projected Live Ollama Budget (if run with <code>--provider ollama</code>):</strong>
+        16 of 22 items invoke the LLM (6 skipped deterministically)
+        → ~7,680 prompt + ~3,520 completion tokens
+        @ $0.00 local runtime cost.
+      </div>
+    </details>
+
+    <section class="filter-bar" aria-label="Filters">
+      <select id="f-track" aria-label="Filter by track">
+        <option value="all">All Tracks</option>
+        <option value="accelerator">Accelerator</option><option value="competition">Competition</option><option value="event">Event</option><option value="grant">Grant</option><option value="hackathon">Hackathon</option><option value="incubator">Incubator</option>
+      </select>
+      <select id="f-evidence" aria-label="Filter by evidence status">
+        <option value="all">All Statuses</option>
+        <option value="Verified">Verified</option>
+        <option value="Conditional">Conditional</option>
+        <option value="UNVERIFIED_BLOCKED">Blocked (Manual Check)</option>
+      </select>
+      <select id="f-prize" aria-label="Filter by cash vs non-cash">
+        <option value="all">Cash & Non-Cash</option>
+        <option value="cash">Cash Prize Only</option>
+        <option value="non_cash">Credits / Non-Cash</option>
+        <option value="zero">$0 / Unverified</option>
+      </select>
+      <select id="f-deadline" aria-label="Filter by deadline window">
+        <option value="all">All Deadlines</option>
+        <option value="urgent_window">Closing Soon (<=7d)</option>
+        <option value="upcoming">Upcoming (>7d)</option>
+        <option value="rolling">Rolling</option>
+        <option value="unverified">Unverified</option>
+      </select>
+      <input type="search" id="f-search" placeholder="Search title, organizer, prize..." />
+      <label class="filter-check">
+        <input type="checkbox" id="f-hide-dismissed" checked />
+        <span data-en="Hide Dismissed" data-ar="إخفاء المتجاهل">Hide Dismissed</span>
+      </label>
+    </section>
+
+    <main id="cards-container" class="cards-list">
+      
+    <article class="opp-card "
+      data-id="6772d53ca200e832"
+      data-track="hackathon"
+      data-evidence="Verified"
+      data-prize="cash"
+      data-deadline-status="upcoming"
+      data-fit="99"
+      data-search="european student ai builders hackathon 2026 opentech campus alliance paris, france + online hackathon €12,000 cash prize + cloud credits open to university students and recent graduates in teams of 2 to 4. free entry. no registered company required. build working ai prototypes in 48 hours. matches hackathon track (+25 keyword match (student, university, hackathon, ai), +8 target track (hackathon)) no major red flags detected, but confirm ip ownership and time-to-submit roi before starting.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Hackathon</span>
+          <span class="badge badge-verified">Verified</span>
+          <span class="badge badge-cash">Cash: €12,000</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-high" data-base-score="99" title="+25 keyword match (student, university, hackathon, ai); +8 target track (hackathon); +7 remote/online accessible; +10 verified cash prize (€12,000)">
+            Fit: <span class="score-val">99</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">32d left (2027-01-18)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">European Student AI Builders Hackathon 2026</h3>
+      <div class="card-meta">
+        <span>OpenTech Campus Alliance</span> · <span>Paris, France + Online</span> ·
+        <span>Sources: Synthetic DevFeed</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Verified</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Team of 2-4</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Working Prototype</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Open to university students and recent graduates in teams of 2 to 4. Free entry. No registered company required. Build working AI prototypes in 48 hours.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>No major red flags detected, but confirm IP ownership and time-to-submit ROI before starting.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> OpenTech Campus Alliance (source: Synthetic DevFeed; evidence status: Verified).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> €12,000 (cash). 48-hour student-focused AI agent and developer tools hackathon with €12,000 cash pool.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Online / Remote · Hackathon · Team of 2-4 · Stage: Working Prototype.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Working Prototype. Check submission deliverables vs. €12,000 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches hackathon track (+25 keyword match (student, university, hackathon, ai), +8 target track (hackathon))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/events/eu-student-ai-hackathon-2026?utm_source=newsletter" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="European Student AI Builders Hackathon 2026" data-org="OpenTech Campus Alliance" data-date="2027-01-18" data-url="https://example.org/events/eu-student-ai-hackathon-2026?utm_source=newsletter" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="6772d53ca200e832" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="99" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="4df5b863a6aeabab"
+      data-track="competition"
+      data-evidence="Verified"
+      data-prize="cash"
+      data-deadline-status="upcoming"
+      data-fit="96"
+      data-search="university startup pitch cup 2027 intercampus entrepreneurship board paris, france competition €5,000 cash + legal incorporation support at least 50% of team members must be enrolled students. free entry, teams of 2-4, no prior company registration needed. matches competition track (+20 keyword match (student, university, startup, pitch), +8 target track (competition)) no major red flags detected, but confirm ip ownership and time-to-submit roi before starting.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Competition</span>
+          <span class="badge badge-verified">Verified</span>
+          <span class="badge badge-cash">Cash: €5,000</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-high" data-base-score="96" title="+20 keyword match (student, university, startup, pitch); +8 target track (competition); +8 preferred location; +10 verified cash prize (€5,000)">
+            Fit: <span class="score-val">96</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">74d left (2027-03-01)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">University Startup Pitch Cup 2027</h3>
+      <div class="card-meta">
+        <span>InterCampus Entrepreneurship Board</span> · <span>Paris, France</span> ·
+        <span>Sources: Campus RSS</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Verified</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Team of 2-4</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Pitch Deck + Demo</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> At least 50% of team members must be enrolled students. Free entry, teams of 2-4, no prior company registration needed.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>No major red flags detected, but confirm IP ownership and time-to-submit ROI before starting.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> InterCampus Entrepreneurship Board (source: Campus RSS; evidence status: Verified).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> €5,000 (cash). Annual inter-university pitch competition for student-led startups.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Paris, France · Competition · Team of 2-4 · Stage: Pitch Deck + Demo.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Pitch Deck + Demo. Check submission deliverables vs. €5,000 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches competition track (+20 keyword match (student, university, startup, pitch), +8 target track (competition))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/pitch/intercampus-cup-2027" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="University Startup Pitch Cup 2027" data-org="InterCampus Entrepreneurship Board" data-date="2027-03-01" data-url="https://example.org/pitch/intercampus-cup-2027" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="4df5b863a6aeabab" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="96" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="c56f5025769c0040"
+      data-track="hackathon"
+      data-evidence="Verified"
+      data-prize="cash"
+      data-deadline-status="upcoming"
+      data-fit="90"
+      data-search="ai agent builders summit &amp; hackathon 2026 agentcraft collective online (global) hackathon $8,000 cash prize solo or teams up to 4. free registration. open to students and independent builders worldwide. submit github repo + 3-minute demo video. matches hackathon track (+15 keyword match (student, hackathon, ai), +8 target track (hackathon)) no major red flags detected, but confirm ip ownership and time-to-submit roi before starting.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Hackathon</span>
+          <span class="badge badge-verified">Verified</span>
+          <span class="badge badge-cash">Cash: $8,000</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-high" data-base-score="90" title="+15 keyword match (student, hackathon, ai); +8 target track (hackathon); +7 remote/online accessible; +10 verified cash prize ($8,000)">
+            Fit: <span class="score-val">90</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">39d left (2027-01-25)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">AI Agent Builders Summit &amp; Hackathon 2026</h3>
+      <div class="card-meta">
+        <span>AgentCraft Collective</span> · <span>Online (Global)</span> ·
+        <span>Sources: Aggregator RSS, Community Digest</span>
+      </div>
+      <div class="dup-note">Merged near-duplicate: AI Agent Builders Summit Hackathon — Global Edition (sources: Aggregator RSS, Community Digest)</div>
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Verified</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Team of 1-4</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>MVP / Demo</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Solo or teams up to 4. Free registration. Open to students and independent builders worldwide. Submit GitHub repo + 3-minute demo video.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>No major red flags detected, but confirm IP ownership and time-to-submit ROI before starting.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> AgentCraft Collective (source: Aggregator RSS; evidence status: Verified).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> $8,000 (cash). Global online challenge for autonomous multi-agent workflows and tool-use reliability.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Online / Remote · Hackathon · Team of 1-4 · Stage: MVP / Demo.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: MVP / Demo. Check submission deliverables vs. $8,000 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches hackathon track (+15 keyword match (student, hackathon, ai), +8 target track (hackathon))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/agentcraft-summit-2026?utm_medium=social&amp;ref=feed1" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="AI Agent Builders Summit &amp; Hackathon 2026" data-org="AgentCraft Collective" data-date="2027-01-25" data-url="https://example.org/agentcraft-summit-2026?utm_medium=social&amp;ref=feed1" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="c56f5025769c0040" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="90" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="37100537a63bb3e4"
+      data-track="hackathon"
+      data-evidence="Verified"
+      data-prize="cash"
+      data-deadline-status="upcoming"
+      data-fit="90"
+      data-search="responsible ai evaluation &amp; safety hackathon evalbench europe online (europe) hackathon $6,000 cash prize open to solo researchers and student teams (1-4). free to enter. $6,000 total cash awards. matches hackathon track (+15 keyword match (student, hackathon, ai), +8 target track (hackathon)) no major red flags detected, but confirm ip ownership and time-to-submit roi before starting.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Hackathon</span>
+          <span class="badge badge-verified">Verified</span>
+          <span class="badge badge-cash">Cash: $6,000</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-high" data-base-score="90" title="+15 keyword match (student, hackathon, ai); +8 target track (hackathon); +7 remote/online accessible; +10 verified cash prize ($6,000)">
+            Fit: <span class="score-val">90</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">43d left (2027-01-29)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Responsible AI Evaluation &amp; Safety Hackathon</h3>
+      <div class="card-meta">
+        <span>EvalBench Europe</span> · <span>Online (Europe)</span> ·
+        <span>Sources: AI Research Digest</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Verified</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Team of 1-4</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Working Code</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Open to solo researchers and student teams (1-4). Free to enter. $6,000 total cash awards.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>No major red flags detected, but confirm IP ownership and time-to-submit ROI before starting.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> EvalBench Europe (source: AI Research Digest; evidence status: Verified).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> $6,000 (cash). Build deterministic evaluation harnesses, red-teaming benchmarks, and hallucination detectors.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Online / Remote · Hackathon · Team of 1-4 · Stage: Working Code.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Working Code. Check submission deliverables vs. $6,000 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches hackathon track (+15 keyword match (student, hackathon, ai), +8 target track (hackathon))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/hackathons/evalbench-safety-2027" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="Responsible AI Evaluation &amp; Safety Hackathon" data-org="EvalBench Europe" data-date="2027-01-29" data-url="https://example.org/hackathons/evalbench-safety-2027" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="37100537a63bb3e4" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="90" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="f91afa26204eeb44"
+      data-track="competition"
+      data-evidence="Verified"
+      data-prize="cash"
+      data-deadline-status="upcoming"
+      data-fit="90"
+      data-search="climate &amp; energy ai student challenge greengrid institute france + online competition €7,500 cash grant + mentorship teams of 2-5 university students. free registration. €7,500 cash award plus engineering mentorship. matches competition track (+15 keyword match (student, university, ai), +8 target track (competition)) no major red flags detected, but confirm ip ownership and time-to-submit roi before starting.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Competition</span>
+          <span class="badge badge-verified">Verified</span>
+          <span class="badge badge-cash">Cash: €7,500</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-high" data-base-score="90" title="+15 keyword match (student, university, ai); +8 target track (competition); +7 remote/online accessible; +10 verified cash prize (€7,500)">
+            Fit: <span class="score-val">90</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">65d left (2027-02-20)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Climate &amp; Energy AI Student Challenge</h3>
+      <div class="card-meta">
+        <span>GreenGrid Institute</span> · <span>France + Online</span> ·
+        <span>Sources: Impact Tech Feed</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Verified</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Team of 2-5</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Idea or Prototype</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Teams of 2-5 university students. Free registration. €7,500 cash award plus engineering mentorship.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>No major red flags detected, but confirm IP ownership and time-to-submit ROI before starting.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> GreenGrid Institute (source: Impact Tech Feed; evidence status: Verified).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> €7,500 (cash). Student competition applying machine learning to grid forecasting and building efficiency.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Online / Remote · Competition · Team of 2-5 · Stage: Idea or Prototype.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Idea or Prototype. Check submission deliverables vs. €7,500 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches competition track (+15 keyword match (student, university, ai), +8 target track (competition))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/challenges/greengrid-ai-2027" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="Climate &amp; Energy AI Student Challenge" data-org="GreenGrid Institute" data-date="2027-02-20" data-url="https://example.org/challenges/greengrid-ai-2027" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="f91afa26204eeb44" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="90" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="f3e9cdbe1e40eec9"
+      data-track="grant"
+      data-evidence="Verified"
+      data-prize="cash"
+      data-deadline-status="rolling"
+      data-fit="90"
+      data-search="cloudscale startup credits cohort cloudscale developer relations online grant $5,000 cloud &amp; api credits provides $5,000 in infrastructure credits valid for 12 months. no cash payout; requires active github/product url. matches grant track (+15 keyword match (ai, startup, prototype), +8 target track (grant)) rolling intake — confirm whether the current cohort is actively reviewing applications.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Grant</span>
+          <span class="badge badge-verified">Verified</span>
+          <span class="badge badge-cash">Cash: $5,000</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-high" data-base-score="90" title="+15 keyword match (ai, startup, prototype); +8 target track (grant); +7 remote/online accessible; +10 verified cash prize ($5,000)">
+            Fit: <span class="score-val">90</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-rolling">Rolling Intake</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">CloudScale Startup Credits Cohort</h3>
+      <div class="card-meta">
+        <span>CloudScale Developer Relations</span> · <span>Online</span> ·
+        <span>Sources: Cloud Perks Feed</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Verified</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Individual or Team</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Working MVP</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Provides $5,000 in infrastructure credits valid for 12 months. No cash payout; requires active GitHub/product URL.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>Rolling intake — confirm whether the current cohort is actively reviewing applications.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> CloudScale Developer Relations (source: Cloud Perks Feed; evidence status: Verified).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> $5,000 (cash). Rolling application for cloud compute credits for early-stage SaaS &amp; AI prototypes.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Online / Remote · Grant · Individual or Team · Stage: Working MVP.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Rolling</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Working MVP. Check submission deliverables vs. $5,000 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches grant track (+15 keyword match (ai, startup, prototype), +8 target track (grant))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/credits/cloudscale-2027" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="f3e9cdbe1e40eec9" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="90" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="c6e01c1ff14cddac"
+      data-track="hackathon"
+      data-evidence="Verified"
+      data-prize="cash"
+      data-deadline-status="upcoming"
+      data-fit="87"
+      data-search="open-source devtools weekend hackathon codecommons paris paris, france hackathon €4,000 cash + mentorship free food &amp; venue. open to students and indie hackers (teams 1-3). €4,000 cash prizes split across 3 tracks. matches hackathon track (+15 keyword match (student, hackathon, cash prize), +8 target track (hackathon)) no major red flags detected, but confirm ip ownership and time-to-submit roi before starting.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Hackathon</span>
+          <span class="badge badge-verified">Verified</span>
+          <span class="badge badge-cash">Cash: €4,000</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-high" data-base-score="87" title="+15 keyword match (student, hackathon, cash prize); +8 target track (hackathon); +8 preferred location; +6 verified cash prize (€4,000)">
+            Fit: <span class="score-val">87</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">25d left (2027-01-11)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Open-Source DevTools Weekend Hackathon</h3>
+      <div class="card-meta">
+        <span>CodeCommons Paris</span> · <span>Paris, France</span> ·
+        <span>Sources: Dev Community</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Verified</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Team of 1-3</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Idea or Prototype</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Free food &amp; venue. Open to students and indie hackers (teams 1-3). €4,000 cash prizes split across 3 tracks.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>No major red flags detected, but confirm IP ownership and time-to-submit ROI before starting.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> CodeCommons Paris (source: Dev Community; evidence status: Verified).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> €4,000 (cash). In-person Paris weekend buildathon for CLI tools, testing harnesses, and developer productivity.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Paris, France · Hackathon · Team of 1-3 · Stage: Idea or Prototype.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Seasonal</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Idea or Prototype. Check submission deliverables vs. €4,000 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches hackathon track (+15 keyword match (student, hackathon, cash prize), +8 target track (hackathon))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/hackathons/codecommons-devtools" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="Open-Source DevTools Weekend Hackathon" data-org="CodeCommons Paris" data-date="2027-01-11" data-url="https://example.org/hackathons/codecommons-devtools" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="c6e01c1ff14cddac" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="87" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="c9fb69122abe70ec"
+      data-track="grant"
+      data-evidence="Verified"
+      data-prize="cash"
+      data-deadline-status="upcoming"
+      data-fit="85"
+      data-search="open-source llm infrastructure micro-grants frugalcompute foundation online (global) grant $5,000 equity-free grant + gpu credits open to students, solo maintainers, and small teams. no legal entity required to apply. equity-free $5,000 cash + compute credits. matches grant track (+10 keyword match (student, ai), +8 target track (grant)) no major red flags detected, but confirm ip ownership and time-to-submit roi before starting.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Grant</span>
+          <span class="badge badge-verified">Verified</span>
+          <span class="badge badge-cash">Cash: $5,000</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-high" data-base-score="85" title="+10 keyword match (student, ai); +8 target track (grant); +7 remote/online accessible; +10 verified cash prize ($5,000)">
+            Fit: <span class="score-val">85</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">50d left (2027-02-05)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Open-Source LLM Infrastructure Micro-Grants</h3>
+      <div class="card-meta">
+        <span>FrugalCompute Foundation</span> · <span>Online (Global)</span> ·
+        <span>Sources: OSS Grants Feed</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Verified</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Team of 1-4</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Open-Source Repo / Prototype</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Open to students, solo maintainers, and small teams. No legal entity required to apply. Equity-free $5,000 cash + compute credits.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>No major red flags detected, but confirm IP ownership and time-to-submit ROI before starting.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> FrugalCompute Foundation (source: OSS Grants Feed; evidence status: Verified).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> $5,000 (cash). Micro-grants for open-weight inference tooling, small language models, and evaluation suites.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Online / Remote · Grant · Team of 1-4 · Stage: Open-Source Repo / Prototype.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Quarterly</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Open-Source Repo / Prototype. Check submission deliverables vs. $5,000 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches grant track (+10 keyword match (student, ai), +8 target track (grant))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/grants/frugal-llm-microgrants" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="Open-Source LLM Infrastructure Micro-Grants" data-org="FrugalCompute Foundation" data-date="2027-02-05" data-url="https://example.org/grants/frugal-llm-microgrants" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="c9fb69122abe70ec" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="85" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="b20b015ec45d5018"
+      data-track="hackathon"
+      data-evidence="Verified"
+      data-prize="cash"
+      data-deadline-status="urgent"
+      data-fit="81"
+      data-search="winter rapid prototyping sprint (closing soon) indiemakers europe online hackathon €2,500 cash prize open to solo founders and student teams up to 3. free entry. ship a live product demo before dec 22. matches hackathon track (+10 keyword match (student, ai), +8 target track (hackathon)) no major red flags detected, but confirm ip ownership and time-to-submit roi before starting.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Hackathon</span>
+          <span class="badge badge-verified">Verified</span>
+          <span class="badge badge-cash">Cash: €2,500</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-high" data-base-score="81" title="+10 keyword match (student, ai); +8 target track (hackathon); +7 remote/online accessible; +6 verified cash prize (€2,500)">
+            Fit: <span class="score-val">81</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-urgent">5d left (2026-12-22)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Winter Rapid Prototyping Sprint (Closing Soon)</h3>
+      <div class="card-meta">
+        <span>IndieMakers Europe</span> · <span>Online</span> ·
+        <span>Sources: Maker Newsletter</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Verified</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Team of 1-3</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Prototype</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Open to solo founders and student teams up to 3. Free entry. Ship a live product demo before Dec 22.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>No major red flags detected, but confirm IP ownership and time-to-submit ROI before starting.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> IndieMakers Europe (source: Maker Newsletter; evidence status: Verified).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> €2,500 (cash). Weekend micro-SaaS &amp; AI workflow shipping sprint closing shortly.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Online / Remote · Hackathon · Team of 1-3 · Stage: Prototype.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Seasonal</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Prototype. Check submission deliverables vs. €2,500 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches hackathon track (+10 keyword match (student, ai), +8 target track (hackathon))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/sprints/winter-rapid-2026" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="Winter Rapid Prototyping Sprint (Closing Soon)" data-org="IndieMakers Europe" data-date="2026-12-22" data-url="https://example.org/sprints/winter-rapid-2026" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="b20b015ec45d5018" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="81" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="5c28f94c958b0770"
+      data-track="incubator"
+      data-evidence="Verified"
+      data-prize="cash"
+      data-deadline-status="upcoming"
+      data-fit="81"
+      data-search="paris pre-seed deeptech &amp; saas incubator seine founders studio paris, france (hybrid) incubator €10,000 non-dilutive stipend + desk space no registered company required at application; teams incorporate upon demo day if selected. free participation, 0% equity taken. matches incubator track (+5 keyword match (student), +8 target track (incubator)) no major red flags detected, but confirm ip ownership and time-to-submit roi before starting.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Incubator</span>
+          <span class="badge badge-verified">Verified</span>
+          <span class="badge badge-cash">Cash: €10,000</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-high" data-base-score="81" title="+5 keyword match (student); +8 target track (incubator); +8 preferred location; +10 verified cash prize (€10,000)">
+            Fit: <span class="score-val">81</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">36d left (2027-01-22)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Paris Pre-Seed DeepTech &amp; SaaS Incubator</h3>
+      <div class="card-meta">
+        <span>Seine Founders Studio</span> · <span>Paris, France (Hybrid)</span> ·
+        <span>Sources: EU Startup Portals</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Verified</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Team of 1-5</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Idea or Early MVP</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> No registered company required at application; teams incorporate upon Demo Day if selected. Free participation, 0% equity taken.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>No major red flags detected, but confirm IP ownership and time-to-submit ROI before starting.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> Seine Founders Studio (source: EU Startup Portals; evidence status: Verified).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> €10,000 (cash). 12-week student and early-founder pre-incubation cohort in Paris with B2B GTM coaching.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Paris, France (Hybrid) · Incubator · Team of 1-5 · Stage: Idea or Early MVP.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Bi-annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Idea or Early MVP. Check submission deliverables vs. €10,000 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches incubator track (+5 keyword match (student), +8 target track (incubator))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/incubators/seine-preseed-2027" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="Paris Pre-Seed DeepTech &amp; SaaS Incubator" data-org="Seine Founders Studio" data-date="2027-01-22" data-url="https://example.org/incubators/seine-preseed-2027" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="5c28f94c958b0770" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="81" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="e7ee7c22780d18db"
+      data-track="incubator"
+      data-evidence="Conditional"
+      data-prize="non_cash"
+      data-deadline-status="upcoming"
+      data-fit="70"
+      data-search="saas product-led growth bootcamp foundersplaybook online incubator mentorship &amp; peer review (non-cash) free admission for early-stage builders; details on exact cohort cap not published. matches incubator track (+5 keyword match (ai), +8 target track (incubator)) no direct cash prize detected; value depends on mentorship or incubator access. missing fine-print details (e.g., ip terms, fees, or student status) — check official faq.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Incubator</span>
+          <span class="badge badge-conditional">Conditional</span>
+          <span class="badge badge-noncash">Non-Cash Perks</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-mid" data-base-score="70" title="+5 keyword match (ai); +8 target track (incubator); +7 remote/online accessible">
+            Fit: <span class="score-val">70</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">34d left (2027-01-20)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">SaaS Product-Led Growth Bootcamp</h3>
+      <div class="card-meta">
+        <span>FoundersPlaybook</span> · <span>Online</span> ·
+        <span>Sources: Founder Newsletter</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Conditional</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Unconfirmed</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Individual or Team</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Live SaaS Beta</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Free admission for early-stage builders; details on exact cohort cap not published.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>No direct cash prize detected; value depends on mentorship or incubator access.</li><li>Missing fine-print details (e.g., IP terms, fees, or student status) — check official FAQ.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> FoundersPlaybook (source: Founder Newsletter; evidence status: Conditional).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> Non-cash benefits (non cash). 4-week evening workshop series on B2B SaaS onboarding, pricing, and retention.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Online / Remote · Incubator · Individual or Team · Stage: Live SaaS Beta.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Quarterly</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Live SaaS Beta. Check submission deliverables vs. Non-cash benefits upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches incubator track (+5 keyword match (ai), +8 target track (incubator))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/programs/plg-bootcamp-2027" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="SaaS Product-Led Growth Bootcamp" data-org="FoundersPlaybook" data-date="2027-01-20" data-url="https://example.org/programs/plg-bootcamp-2027" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="e7ee7c22780d18db" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="70" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="2d8283eec00fe1d5"
+      data-track="competition"
+      data-evidence="Verified"
+      data-prize="zero"
+      data-deadline-status="upcoming"
+      data-fit="64"
+      data-search="civic data open challenge (badge recognition) open civic lab online competition $0 (digital badges &amp; certificates only) no monetary awards ($0 cash prize). winners receive digital badges, certificates, and showcase links. matches competition track (+5 keyword match (cash prize), +8 target track (competition)) $0 / non-cash badge-only award — evaluate networking/portfolio value before spending build hours.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Competition</span>
+          <span class="badge badge-verified">Verified</span>
+          <span class="badge badge-zero">$0 Non-Cash</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-mid" data-base-score="64" title="+5 keyword match (cash prize); +8 target track (competition); +7 remote/online accessible; -6 $0 / non-cash prize only">
+            Fit: <span class="score-val">64</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">44d left (2027-01-30)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Civic Data Open Challenge (Badge Recognition)</h3>
+      <div class="card-meta">
+        <span>Open Civic Lab</span> · <span>Online</span> ·
+        <span>Sources: OpenGov Portal</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Verified</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Individual or Team</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Idea or Prototype</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> No monetary awards ($0 cash prize). Winners receive digital badges, certificates, and showcase links.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>$0 / non-cash badge-only award — evaluate networking/portfolio value before spending build hours.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> Open Civic Lab (source: OpenGov Portal; evidence status: Verified).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> $0 (Non-cash) (zero value). Non-cash community challenge focused on public transit data visualizations.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Online / Remote · Competition · Individual or Team · Stage: Idea or Prototype.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Seasonal</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Idea or Prototype. Check submission deliverables vs. $0 (Non-cash) upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches competition track (+5 keyword match (cash prize), +8 target track (competition))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/civic-data-badge-challenge" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="Civic Data Open Challenge (Badge Recognition)" data-org="Open Civic Lab" data-date="2027-01-30" data-url="https://example.org/civic-data-badge-challenge" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="2d8283eec00fe1d5" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="64" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="e269a99126799765"
+      data-track="grant"
+      data-evidence="Conditional"
+      data-prize="cash"
+      data-deadline-status="upcoming"
+      data-fit="63"
+      data-search="open data &amp; civic tech fellowship digital commons network remote (europe) grant €4,000 stipend open to students and recent grads. €4,000 stipend paid in two milestones. free application. matches grant track (+10 keyword match (student, ai), +8 target track (grant)) eligibility blocker: team size mismatch (max 2, profile has 3).">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Grant</span>
+          <span class="badge badge-conditional">Conditional</span>
+          <span class="badge badge-cash">Cash: €4,000</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-mid" data-base-score="63" title="+10 keyword match (student, ai); +8 target track (grant); +7 remote/online accessible; +6 verified cash prize (€4,000); -18 eligibility blocker(s)">
+            Fit: <span class="score-val">63</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">73d left (2027-02-28)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Open Data &amp; Civic Tech Fellowship</h3>
+      <div class="card-meta">
+        <span>Digital Commons Network</span> · <span>Remote (Europe)</span> ·
+        <span>Sources: Fellowship Portal</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Conditional</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Team of 1-2</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Project Proposal + GitHub</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Open to students and recent grads. €4,000 stipend paid in two milestones. Free application.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>Eligibility blocker: Team size mismatch (max 2, profile has 3).</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> Digital Commons Network (source: Fellowship Portal; evidence status: Conditional).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> €4,000 (cash). Part-time 8-week fellowship supporting student and junior engineers building public-good tools.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Online / Remote · Grant · Team of 1-2 · Stage: Project Proposal + GitHub.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Project Proposal + GitHub. Check submission deliverables vs. €4,000 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches grant track (+10 keyword match (student, ai), +8 target track (grant))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/fellowships/digital-commons-2027" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="Open Data &amp; Civic Tech Fellowship" data-org="Digital Commons Network" data-date="2027-02-28" data-url="https://example.org/fellowships/digital-commons-2027" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="e269a99126799765" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="63" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="81fe851c17d763b1"
+      data-track="grant"
+      data-evidence="Conditional"
+      data-prize="cash"
+      data-deadline-status="upcoming"
+      data-fit="62"
+      data-search="graduate research commercialization fellowship deepscience foundation europe grant €15,000 research translation grant applicants must hold an engineering degree or be enrolled in a phd program; undergrads are not eligible. matches grant track (+5 keyword match (prototype), +8 target track (grant)) eligibility blocker: not open to current students.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Grant</span>
+          <span class="badge badge-conditional">Conditional</span>
+          <span class="badge badge-cash">Cash: €15,000</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-mid" data-base-score="62" title="+5 keyword match (prototype); +8 target track (grant); +7 remote/online accessible; +10 verified cash prize (€15,000); -18 eligibility blocker(s)">
+            Fit: <span class="score-val">62</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">63d left (2027-02-18)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Graduate Research Commercialization Fellowship</h3>
+      <div class="card-meta">
+        <span>DeepScience Foundation</span> · <span>Europe</span> ·
+        <span>Sources: Academic Grants</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Conditional</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Individual or Team</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Research Prototype</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Applicants must hold an engineering degree or be enrolled in a PhD program; undergrads are not eligible.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>Eligibility blocker: Not open to current students.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> DeepScience Foundation (source: Academic Grants; evidence status: Conditional).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> €15,000 (cash). Funding for Master&#x27;s/PhD graduates turning lab prototypes into spinouts.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Online / Remote · Grant · Individual or Team · Stage: Research Prototype.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Research Prototype. Check submission deliverables vs. €15,000 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches grant track (+5 keyword match (prototype), +8 target track (grant))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/grants/grad-commercialization" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="Graduate Research Commercialization Fellowship" data-org="DeepScience Foundation" data-date="2027-02-18" data-url="https://example.org/grants/grad-commercialization" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="81fe851c17d763b1" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="62" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="1d8c2be8906744ac"
+      data-track="event"
+      data-evidence="Conditional"
+      data-prize="non_cash"
+      data-deadline-status="upcoming"
+      data-fit="52"
+      data-search="global tech founders paid summit (ticketed) summitcorp events london, uk event networking &amp; pitch booth general admission €499; early startup pass €299. no cash prize. matches event track (+20 keyword match (student, ai, startup, cash prize), -18 eligibility blocker(s)) no direct cash prize detected; value depends on mentorship or incubator access. eligibility blocker: paid entry or registration fee.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Event</span>
+          <span class="badge badge-conditional">Conditional</span>
+          <span class="badge badge-noncash">Non-Cash Perks</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-low" data-base-score="52" title="+20 keyword match (student, ai, startup, cash prize); -18 eligibility blocker(s)">
+            Fit: <span class="score-val">52</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">57d left (2027-02-12)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Global Tech Founders Paid Summit (Ticketed)</h3>
+      <div class="card-meta">
+        <span>SummitCorp Events</span> · <span>London, UK</span> ·
+        <span>Sources: Conference Feed</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Conditional</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Individual or Team</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Any Stage</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> General admission €499; early startup pass €299. No cash prize.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>No direct cash prize detected; value depends on mentorship or incubator access.</li><li>Eligibility blocker: Paid entry or registration fee.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> SummitCorp Events (source: Conference Feed; evidence status: Conditional).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> Non-cash benefits (non cash). Commercial founder conference requiring €299 student/startup ticket.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> London, UK · Event · Individual or Team · Stage: Any Stage.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Any Stage. Check submission deliverables vs. Non-cash benefits upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches event track (+20 keyword match (student, ai, startup, cash prize), -18 eligibility blocker(s))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/events/paid-founders-summit" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="Global Tech Founders Paid Summit (Ticketed)" data-org="SummitCorp Events" data-date="2027-02-12" data-url="https://example.org/events/paid-founders-summit" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="1d8c2be8906744ac" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="52" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="915dfe5c7effef40"
+      data-track="accelerator"
+      data-evidence="Conditional"
+      data-prize="cash"
+      data-deadline-status="upcoming"
+      data-fit="50"
+      data-search="eu b2b saas growth accelerator (registered co.) veloce ventures paris / berlin (hybrid) accelerator €25,000 investment option applicants must already have a registered legal entity (sas/sarl/ltd) and at least 2 paying b2b pilot customers. matches accelerator track (+8 preferred location, +10 verified cash prize (€25,000)) eligibility blocker: requires registered legal company.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Accelerator</span>
+          <span class="badge badge-conditional">Conditional</span>
+          <span class="badge badge-cash">Cash: €25,000</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-low" data-base-score="50" title="+8 preferred location; +10 verified cash prize (€25,000); -18 eligibility blocker(s)">
+            Fit: <span class="score-val">50</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">60d left (2027-02-15)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">EU B2B SaaS Growth Accelerator (Registered Co.)</h3>
+      <div class="card-meta">
+        <span>Veloce Ventures</span> · <span>Paris / Berlin (Hybrid)</span> ·
+        <span>Sources: Accelerator Directory</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Conditional</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Team of 2-6</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Registered Startup + Revenue</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Applicants must already have a registered legal entity (SAS/SARL/Ltd) and at least 2 paying B2B pilot customers.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>Eligibility blocker: Requires registered legal company.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> Veloce Ventures (source: Accelerator Directory; evidence status: Conditional).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> €25,000 (cash). 10-week B2B SaaS accelerator focused on enterprise pilot contracts.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Paris / Berlin (Hybrid) · Accelerator · Team of 2-6 · Stage: Registered Startup + Revenue.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Registered Startup + Revenue. Check submission deliverables vs. €25,000 upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches accelerator track (+8 preferred location, +10 verified cash prize (€25,000))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/accelerators/veloce-b2b-2027" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="EU B2B SaaS Growth Accelerator (Registered Co.)" data-org="Veloce Ventures" data-date="2027-02-15" data-url="https://example.org/accelerators/veloce-b2b-2027" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="915dfe5c7effef40" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="50" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card "
+      data-id="ceb3d9ff16f3e40c"
+      data-track="event"
+      data-evidence="Conditional"
+      data-prize="non_cash"
+      data-deadline-status="upcoming"
+      data-fit="23"
+      data-search="enterprise fintech partner roundtable (invite-only) eurofin executive network paris, france event non-cash executive matchmaking attendance is strictly invite-only for vetted b2b executives and incorporated fintech vendors. matches event track (+8 preferred location, -35 eligibility blocker(s)) no direct cash prize detected; value depends on mentorship or incubator access. eligibility blocker: requires registered legal company. eligibility blocker: invite-only / b2b closed access. eligibility blocker: not open to current students.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Event</span>
+          <span class="badge badge-conditional">Conditional</span>
+          <span class="badge badge-noncash">Non-Cash Perks</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-low" data-base-score="23" title="+8 preferred location; -35 eligibility blocker(s)">
+            Fit: <span class="score-val">23</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-ok">26d left (2027-01-12)</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Enterprise FinTech Partner Roundtable (Invite-Only)</h3>
+      <div class="card-meta">
+        <span>EuroFin Executive Network</span> · <span>Paris, France</span> ·
+        <span>Sources: B2B Events Feed</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Conditional</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>No</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Individual or Team</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Revenue / Series A+</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Yes</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>Yes</strong></div>
+        </div>
+        <div class="excerpt-box"><strong>Source Excerpt:</strong> Attendance is strictly invite-only for vetted B2B executives and incorporated fintech vendors.</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>No direct cash prize detected; value depends on mentorship or incubator access.</li><li>Eligibility blocker: Requires registered legal company.</li><li>Eligibility blocker: Invite-only / B2B closed access.</li><li>Eligibility blocker: Not open to current students.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> EuroFin Executive Network (source: B2B Events Feed; evidence status: Conditional).</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> Non-cash benefits (non cash). Closed-door B2B fintech buyer matchmaking summit for Series A+ executives.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Paris, France · Event · Individual or Team · Stage: Revenue / Series A+.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> Stage required: Revenue / Series A+. Check submission deliverables vs. Non-cash benefits upside.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Matches event track (+8 preferred location, -35 eligibility blocker(s))
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://example.org/eurofin-invite-roundtable" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          <button type="button" class="btn btn-sec export-ics-btn" data-title="Enterprise FinTech Partner Roundtable (Invite-Only)" data-org="EuroFin Executive Network" data-date="2027-01-12" data-url="https://example.org/eurofin-invite-roundtable" data-en="Export .ics" data-ar="تصدير .ics">Export .ics</button>
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="ceb3d9ff16f3e40c" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="23" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card card-blocked"
+      data-id="1b55aaf6494af94e"
+      data-track="hackathon"
+      data-evidence="UNVERIFIED_BLOCKED"
+      data-prize="zero"
+      data-deadline-status="unverified"
+      data-fit="45"
+      data-search="devpost-style blocked challenge (http 403 simulation) protected portal host online hackathon unverified — source blocked automated check  source blocked automated inspection — manual verification required before acting. source blocked automated check (http 403 forbidden / anti-bot protection). deadline, rules, and prize are unconfirmed — verify manually before committing.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Hackathon</span>
+          <span class="badge badge-blocked">Blocked - Manual Check Required</span>
+          <span class="badge badge-zero">Prize Unverified</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-low" data-base-score="45" title="+5 keyword match (ai); +8 target track (hackathon); +7 remote/online accessible; capped &lt;=45 due to UNVERIFIED_BLOCKED source">
+            Fit: <span class="score-val">45</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-blocked">Deadline Unverified</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Devpost-Style Blocked Challenge (HTTP 403 Simulation)</h3>
+      <div class="card-meta">
+        <span>Protected Portal Host</span> · <span>Online</span> ·
+        <span>Sources: Hackathon Directory</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Blocked - Manual Check Required</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Unconfirmed</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Unverified (open link manually)</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Unverified (open link manually)</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>Unconfirmed</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Unconfirmed</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box excerpt-warn"><strong>Verification Notice:</strong> HTTP 403 Forbidden / Anti-Bot Protection</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>Source blocked automated check (HTTP 403 Forbidden / Anti-Bot Protection). Deadline, rules, and prize are unconfirmed — verify manually before committing.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> Protected Portal Host — unverified because target page returned HTTP 403 Forbidden / Anti-Bot Protection.</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> Unconfirmed while page is blocked; do not assume cash prize or perks without opening the official link.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Online (hackathon); format details require manual page inspection.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> High uncertainty until verified: open URL manually to check rules before investing team time.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Source blocked automated inspection — manual verification required before acting.
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://blocked-challenge.example.devpost.com/2026" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="1b55aaf6494af94e" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="45" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="opp-card card-blocked"
+      data-id="887d77d01b3054d7"
+      data-track="event"
+      data-evidence="UNVERIFIED_BLOCKED"
+      data-prize="zero"
+      data-deadline-status="unverified"
+      data-fit="45"
+      data-search="regional robotics &amp; embedded systems expo (timeout sim) hardware guild paris, france event unverified — source blocked automated check  source blocked automated inspection — manual verification required before acting. source blocked automated check (request timed out after 8s). deadline, rules, and prize are unconfirmed — verify manually before committing.">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge badge-track">Event</span>
+          <span class="badge badge-blocked">Blocked - Manual Check Required</span>
+          <span class="badge badge-zero">Prize Unverified</span>
+          <span class="badge badge-syn">Synthetic</span>
+        </div>
+        <div class="score-dl-row">
+          <span class="score-pill score-low" data-base-score="45" title="+8 preferred location; capped &lt;=45 due to UNVERIFIED_BLOCKED source">
+            Fit: <span class="score-val">45</span>%
+            <span class="override-tag" hidden>(Human Override)</span>
+          </span>
+          <span class="dl-pill dl-blocked">Deadline Unverified</span>
+        </div>
+      </div>
+
+      <h3 class="card-title">Regional Robotics &amp; Embedded Systems Expo (Timeout Sim)</h3>
+      <div class="card-meta">
+        <span>Hardware Guild</span> · <span>Paris, France</span> ·
+        <span>Sources: Hardware Feed</span>
+      </div>
+      
+
+      <div class="fineprint-box">
+        <div class="fp-header">
+          <span class="fp-title" data-en="Fine Print Check" data-ar="فحص الشروط الدقيقة">Fine Print Check</span>
+          <span class="fp-status">Blocked - Manual Check Required</span>
+        </div>
+        <div class="fp-grid">
+          <div><span class="fp-k" data-en="Student Eligible:" data-ar="متاح للطلاب:">Student Eligible:</span> <strong>Unconfirmed</strong></div>
+          <div><span class="fp-k" data-en="Team:" data-ar="الفريق:">Team:</span> <strong>Unverified (open link manually)</strong></div>
+          <div><span class="fp-k" data-en="Stage:" data-ar="المرحلة:">Stage:</span> <strong>Unverified (open link manually)</strong></div>
+          <div><span class="fp-k" data-en="Company Required:" data-ar="يتطلب شركة:">Company Required:</span> <strong>Unconfirmed</strong></div>
+          <div><span class="fp-k" data-en="Free Entry:" data-ar="مجاني:">Free Entry:</span> <strong>Unconfirmed</strong></div>
+          <div><span class="fp-k" data-en="Invite Only:" data-ar="بدعوة فقط:">Invite Only:</span> <strong>No</strong></div>
+        </div>
+        <div class="excerpt-box excerpt-warn"><strong>Verification Notice:</strong> Request timed out after 8s</div>
+      </div>
+
+      <div class="da-box">
+        <div class="da-title" data-en="Devil's Advocate — Why You Might Skip This" data-ar="رأي نقدي — لماذا قد تتجاهل هذه الفرصة">Devil's Advocate — Why You Might Skip This</div>
+        <ul class="da-list"><li>Source blocked automated check (Request timed out after 8s). Deadline, rules, and prize are unconfirmed — verify manually before committing.</li></ul>
+      </div>
+
+      <details class="brief-box">
+        <summary data-en="Deep Event Brief (5 Decisive Founder Questions)" data-ar="ملخص الحدث العميق (5 أسئلة حاسمة للمؤسسين)">Deep Event Brief (5 Decisive Founder Questions)</summary>
+        <div class="brief-grid">
+          <div><strong data-en="1. Organizer & Legitimacy:" data-ar="1. الجهة المنظمة والموثوقية:">1. Organizer & Legitimacy:</strong> Hardware Guild — unverified because target page returned Request timed out after 8s.</div>
+          <div><strong data-en="2. Actual Offering (Cash vs. Non-Cash):" data-ar="2. العائد الفعلي (نقدي أم غير نقدي):">2. Actual Offering (Cash vs. Non-Cash):</strong> Unconfirmed while page is blocked; do not assume cash prize or perks without opening the official link.</div>
+          <div><strong data-en="3. Format & Commitment:" data-ar="3. الصيغة والالتزام:">3. Format & Commitment:</strong> Paris, France (event); format details require manual page inspection.</div>
+          <div><strong data-en="4. Recurrence & Scarcity:" data-ar="4. التكرار والندرة:">4. Recurrence & Scarcity:</strong> Annual</div>
+          <div><strong data-en="5. Effort vs. ROI:" data-ar="5. المجهود مقابل العائد:">5. Effort vs. ROI:</strong> High uncertainty until verified: open URL manually to check rules before investing team time.</div>
+        </div>
+      </details>
+
+      <div class="why-line">
+        <strong data-en="Relevance:" data-ar="سبب الملاءمة:">Relevance:</strong> Source blocked automated inspection — manual verification required before acting.
+      </div>
+
+      <div class="card-actions">
+        <div class="action-links">
+          <a class="btn btn-primary" href="https://slow-portal.example.org/robotics-expo-2027" target="_blank" rel="noopener noreferrer" data-en="Official Link ↗" data-ar="الرابط الرسمي ↗">Official Link ↗</a>
+          
+        </div>
+        <div class="decision-btns" role="group" aria-label="Human decision gate">
+          <button type="button" class="trk-btn" data-action="saved" data-en="Save" data-ar="حفظ">Save</button>
+          <button type="button" class="trk-btn" data-action="applied" data-en="Applied" data-ar="تم التقديم">Applied</button>
+          <button type="button" class="trk-btn" data-action="dismissed" data-en="Dismiss" data-ar="تجاهل">Dismiss</button>
+          <button type="button" class="trk-btn override-toggle-btn" data-en="Override Score" data-ar="تعديل التقييم">Override Score</button>
+        </div>
+      </div>
+
+      <div class="human-inputs">
+        <input type="text" class="note-input" data-note-id="887d77d01b3054d7" placeholder="Quick founder note (saved in browser localStorage)..." />
+        <div class="override-panel" hidden>
+          <label>Score (0–100): <input type="number" class="override-score-input" min="0" max="100" value="45" /></label>
+          <input type="text" class="override-reason-input" placeholder="Why are you overriding the AI/heuristic score?" />
+          <button type="button" class="btn btn-sec save-override-btn" data-en="Apply Override" data-ar="تطبيق التعديل">Apply Override</button>
+          <button type="button" class="btn btn-sec clear-override-btn" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+        </div>
+      </div>
+    </article>
+    </main>
+    <div id="empty-state" class="empty-msg" hidden>No opportunities match the active filters.</div>
+
+    <details class="filtered-section">
+      <summary><span data-en="Filtered Out Audit Log" data-ar="سجل العناصر المستبعدة">Filtered Out Audit Log</span> (2)</summary>
+      <table class="audit-tbl">
+        <thead><tr><th>Title</th><th>Organizer</th><th>Deterministic Reason</th></tr></thead>
+        <tbody><tr><td>Autumn Campus Innovation Sprint (Expired Entry)</td><td>NorthCampus Hub</td><td>Expired deadline (2026-11-10)</td></tr><tr><td>Forex Day Trading Signals Bootcamp (Spam Filter Test)</td><td>QuickRichFX</td><td>Excluded keyword match: &#x27;forex&#x27;</td></tr></tbody>
+      </table>
+    </details>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "opportunity_radar_decisions_v1";
+      const REPORT_META = {"profile_name": "Student Startup Team (Synthetic Persona)", "generated_at": "2026-12-17T21:29:51+01:00", "provider": "demo", "model": "deterministic-demo"};
+      let currentLang = "en";
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      const state = loadState();
+      const cards = Array.from(document.querySelectorAll(".opp-card"));
+
+      function applyCardState(card) {
+        const id = card.dataset.id;
+        const entry = state[id] || {};
+        card.dataset.userStatus = entry.status || "none";
+        card.querySelectorAll(".trk-btn[data-action]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.action === entry.status);
+        });
+        const noteInput = card.querySelector(".note-input");
+        if (noteInput && typeof entry.note === "string") {
+          noteInput.value = entry.note;
+        }
+        const scorePill = card.querySelector(".score-pill");
+        const scoreVal = card.querySelector(".score-val");
+        const ovTag = card.querySelector(".override-tag");
+        const baseScore = Number(scorePill.dataset.baseScore);
+        if (typeof entry.override_score === "number") {
+          scoreVal.textContent = String(entry.override_score);
+          ovTag.hidden = false;
+          ovTag.title = entry.override_reason || "Human override";
+        } else {
+          scoreVal.textContent = String(baseScore);
+          ovTag.hidden = true;
+        }
+      }
+
+      function applyFilters() {
+        const trk = document.getElementById("f-track").value;
+        const ev = document.getElementById("f-evidence").value;
+        const pz = document.getElementById("f-prize").value;
+        const dl = document.getElementById("f-deadline").value;
+        const q = document.getElementById("f-search").value.trim().toLowerCase();
+        const hideDis = document.getElementById("f-hide-dismissed").checked;
+
+        let visible = 0;
+        cards.forEach((card) => {
+          let ok = true;
+          if (trk !== "all" && card.dataset.track !== trk) ok = false;
+          if (ev !== "all" && card.dataset.evidence !== ev) ok = false;
+          if (pz !== "all" && card.dataset.prize !== pz) ok = false;
+          if (dl !== "all") {
+            const dst = card.dataset.deadlineStatus;
+            if (dl === "urgent_window" && dst !== "closing_today" && dst !== "urgent") ok = false;
+            else if (dl !== "urgent_window" && dst !== dl) ok = false;
+          }
+          if (hideDis && card.dataset.userStatus === "dismissed") ok = false;
+          if (q && !(card.dataset.search || "").includes(q)) ok = false;
+          card.hidden = !ok;
+          if (ok) visible += 1;
+        });
+        document.getElementById("empty-state").hidden = visible > 0;
+      }
+
+      cards.forEach((card) => {
+        const id = card.dataset.id;
+        applyCardState(card);
+
+        card.querySelectorAll(".trk-btn[data-action]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const action = btn.dataset.action;
+            state[id] = state[id] || {};
+            state[id].status = state[id].status === action ? "none" : action;
+            state[id].updated_at = new Date().toISOString();
+            saveState(state);
+            applyCardState(card);
+            applyFilters();
+          });
+        });
+
+        const noteInput = card.querySelector(".note-input");
+        noteInput.addEventListener("change", () => {
+          state[id] = state[id] || {};
+          state[id].note = noteInput.value;
+          state[id].updated_at = new Date().toISOString();
+          saveState(state);
+        });
+
+        const ovToggle = card.querySelector(".override-toggle-btn");
+        const ovPanel = card.querySelector(".override-panel");
+        ovToggle.addEventListener("click", () => {
+          ovPanel.hidden = !ovPanel.hidden;
+        });
+
+        card.querySelector(".save-override-btn").addEventListener("click", () => {
+          const val = Number(card.querySelector(".override-score-input").value);
+          const reason = card.querySelector(".override-reason-input").value.trim();
+          if (Number.isNaN(val) || val < 0 || val > 100) return;
+          state[id] = state[id] || {};
+          state[id].override_score = Math.round(val);
+          state[id].override_reason = reason || "Manual founder judgment override";
+          state[id].updated_at = new Date().toISOString();
+          saveState(state);
+          applyCardState(card);
+          ovPanel.hidden = true;
+        });
+
+        card.querySelector(".clear-override-btn").addEventListener("click", () => {
+          if (state[id]) {
+            delete state[id].override_score;
+            delete state[id].override_reason;
+            saveState(state);
+          }
+          applyCardState(card);
+          ovPanel.hidden = true;
+        });
+
+        const icsBtn = card.querySelector(".export-ics-btn");
+        if (icsBtn) {
+          icsBtn.addEventListener("click", () => {
+            const dt = (icsBtn.dataset.date || "").replace(/-/g, "");
+            if (dt.length !== 8) return;
+            const title = icsBtn.dataset.title || "Opportunity Deadline";
+            const org = icsBtn.dataset.org || "";
+            const url = icsBtn.dataset.url || "";
+            const ics = [
+              "BEGIN:VCALENDAR",
+              "VERSION:2.0",
+              "PRODID:-//OpportunityRadar//HETIC2026//EN",
+              "BEGIN:VEVENT",
+              "UID:" + id + "@opportunity-radar",
+              "DTSTART;VALUE=DATE:" + dt,
+              "SUMMARY:[Deadline] " + title,
+              "DESCRIPTION:Organizer: " + org + "\nURL: " + url,
+              "END:VEVENT",
+              "END:VCALENDAR"
+            ].join("\r\n");
+            const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "deadline-" + id + ".ics";
+            a.click();
+          });
+        }
+      });
+
+      ["f-track", "f-evidence", "f-prize", "f-deadline", "f-hide-dismissed"].forEach((fid) => {
+        document.getElementById(fid).addEventListener("change", applyFilters);
+      });
+      document.getElementById("f-search").addEventListener("input", applyFilters);
+
+      document.getElementById("export-decisions-btn").addEventListener("click", () => {
+        const payload = {
+          exported_at: new Date().toISOString(),
+          report_meta: REPORT_META,
+          decisions: state,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "decisions.json";
+        a.click();
+      });
+
+      document.getElementById("lang-toggle").addEventListener("click", () => {
+        currentLang = currentLang === "en" ? "ar" : "en";
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+        document.querySelectorAll("[data-en][data-ar]").forEach((el) => {
+          el.textContent = el.getAttribute("data-" + currentLang);
+        });
+      });
+
+      // Optional URL query-param presets for deep-linking (e.g. ?evidence=UNVERIFIED_BLOCKED&open_brief=1)
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("track")) document.getElementById("f-track").value = params.get("track");
+      if (params.get("evidence")) document.getElementById("f-evidence").value = params.get("evidence");
+      if (params.get("prize")) document.getElementById("f-prize").value = params.get("prize");
+      if (params.get("deadline")) document.getElementById("f-deadline").value = params.get("deadline");
+      if (params.get("search")) document.getElementById("f-search").value = params.get("search");
+
+      applyFilters();
+
+      const onlyParam = params.get("only");
+      if (onlyParam) {
+        const terms = onlyParam.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+        let vis = 0;
+        cards.forEach((card) => {
+          const blob = card.dataset.search || "";
+          const match = terms.some((t) => blob.includes(t));
+          card.hidden = !match;
+          if (match) vis += 1;
+        });
+        document.getElementById("empty-state").hidden = vis > 0;
+      }
+      if (params.get("open_brief") === "1") {
+        cards.filter((c) => !c.hidden).slice(0, 1).forEach((c) => {
+          const det = c.querySelector("details.brief-box");
+          if (det) det.open = true;
+        });
+      }
+      if (params.get("open_override") === "1") {
+        cards.filter((c) => !c.hidden).slice(0, 1).forEach((c) => {
+          const ov = c.querySelector(".override-panel");
+          if (ov) ov.hidden = false;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

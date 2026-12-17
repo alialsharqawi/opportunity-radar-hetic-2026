@@ -1,0 +1,41 @@
+# Synthetic Sample Persona 1: Solo AI SaaS Builder (Pre-Incorporation)
+profile_name: "Solo AI SaaS Builder (Synthetic Persona)"
+timezone: "Europe/Paris"
+
+founder:
+  academic_status: "recent_grad"
+  has_registered_company: false
+  team_size: 1
+  preferred_locations:
+    - "Paris"
+    - "Remote"
+    - "Online"
+    - "Europe"
+  target_tracks:
+    - "hackathon"
+    - "grant"
+    - "incubator"
+    - "accelerator"
+  allow_invite_only: false
+  require_free_entry: true
+
+interests:
+  boost_keywords:
+    - "ai"
+    - "agent"
+    - "llm"
+    - "saas"
+    - "b2b"
+    - "developer tools"
+    - "cloud credits"
+    - "mvp"
+    - "solo founder"
+  exclude_keywords:
+    - "forex"
+    - "mlm"
+    - "phd only"
+    - "high school only"
+    - "series b"
+
+assumptions:
+  review_minutes_per_listing: 4.0

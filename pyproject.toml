@@ -1,0 +1,20 @@
+[project]
+name = "opportunity-radar-hetic-2026"
+version = "1.0.0"
+description = "Frugal, deterministic-first opportunity discovery and critical-thinking evaluation radar for founders and student teams."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "pydantic>=2.7,<3.0",
+  "PyYAML>=6.0,<7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<10.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

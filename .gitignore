@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+
+# Environment & secrets
+.env
+*.env.local
+notify.env
+*.key
+*.pem
+cookies*
+
+# Generated artifacts & runtime logs
+work/
+logs/
+*.log
+dist/*.html
+dist/*.json
+!dist/.gitkeep
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

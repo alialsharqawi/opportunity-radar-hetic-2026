@@ -1,0 +1,42 @@
+# Synthetic Sample Persona 2: University Student Startup Team (3 Co-Founders)
+profile_name: "Student Startup Team (Synthetic Persona)"
+timezone: "Europe/Paris"
+
+founder:
+  academic_status: "student"
+  has_registered_company: false
+  team_size: 3
+  preferred_locations:
+    - "Paris"
+    - "Lyon"
+    - "France"
+    - "Europe"
+    - "Online"
+  target_tracks:
+    - "hackathon"
+    - "competition"
+    - "incubator"
+    - "grant"
+  allow_invite_only: false
+  require_free_entry: true
+
+interests:
+  boost_keywords:
+    - "student"
+    - "university"
+    - "hackathon"
+    - "ai"
+    - "startup"
+    - "pitch"
+    - "prototype"
+    - "social impact"
+    - "cash prize"
+    - "seed grant"
+  exclude_keywords:
+    - "forex"
+    - "mlm"
+    - "phd only"
+    - "senior executive"
+
+assumptions:
+  review_minutes_per_listing: 4.0
