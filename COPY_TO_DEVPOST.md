@@ -118,8 +118,8 @@ All time savings below are **transparent, formula-driven estimates** based on ex
 ---
 
 ## 5. Links & Thumbnail Assets
-- **GitHub Repository URL:** `<REPO_URL>`
-- **Try-it-out / Live Static Demo (GitHub Pages):** `<PAGES_URL>`
+- **GitHub Repository URL:** `https://github.com/alialsharqawi/opportunity-radar-hetic-2026`
+- **Try-it-out / Live Static Demo (GitHub Pages):** `https://alialsharqawi.github.io/opportunity-radar-hetic-2026/`
 - **Demo Video URL (YouTube / Vimeo, ≤ 3:00):** `<VIDEO_URL>`
 - **3:2 Thumbnail Upload:** `docs/screenshots/thumbnail-3x2.png` (`1200×800`)
 - **Additional Screenshot:** `docs/screenshots/checkpoint_and_blocked.png` (`1200×1680`)
@@ -130,7 +130,7 @@ All time savings below are **transparent, formula-driven estimates** based on ex
 
 - **0:00 – 0:25 | Hook & Problem:** Show cluttered hackathon/grant tabs. *"Student founders waste hours sifting through duplicate listings, hidden `$0` non-cash rules, and AI tools that hallucinate deadlines on HTTP 403 pages. Opportunity Radar fixes this deterministically for `$0.00`."*
 - **0:25 – 0:55 | End-to-End Run (`--demo` & `pytest`):** Run `.venv/bin/pytest -v` (`11 passed`) and `.venv/bin/python run_radar.py --demo` in terminal. Point out: `22 scanned → 1 duplicate collapsed, 2 filtered → 19 actionable (17 ready/conditional + 2 UNVERIFIED_BLOCKED)` and `16/22` projected live Ollama budget at `$0.00`.
-- **0:55 – 1:40 | Inside the Report & HTTP 403 Graceful Failure:** Open `<PAGES_URL>` (or `dist/demo_report.html`).
+- **0:55 – 1:40 | Inside the Report & HTTP 403 Graceful Failure:** Open `https://alialsharqawi.github.io/opportunity-radar-hetic-2026/` (or `dist/demo_report.html`).
   - Expand **Before vs. After Time-Saved Formula** (`88m → 22m = 66m saved`, plus 100-item weekly projection).
   - Filter to **Blocked (Manual Check)**: show the Devpost-style `HTTP 403` card tagged `UNVERIFIED_BLOCKED` with `Deadline Unverified`, `Prize Unverified`, and zero fabricated fields.
   - Filter to **$0 / Unverified**: show the `$0 Non-Cash` card and **Devil's Advocate** warning.

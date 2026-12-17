@@ -19,7 +19,9 @@ Early-stage founders and student startup teams lose hours every week sifting thr
 ## Zero-Cost Judge Testing (2 Options)
 
 ### Option A: 1-Click Static Preview (GitHub Pages / Local `file://`)
-- Open [dist/demo_report.html](dist/demo_report.html) locally in any browser, **or** enable **GitHub Pages** (`Settings → Pages → Deploy from branch: main /docs`) to serve [docs/index.html](docs/index.html) directly with zero backend required.
+- **Live GitHub Pages Demo:** https://alialsharqawi.github.io/opportunity-radar-hetic-2026/
+- **Repository:** https://github.com/alialsharqawi/opportunity-radar-hetic-2026
+- Or open [dist/demo_report.html](dist/demo_report.html) / [docs/index.html](docs/index.html) locally in any browser with zero backend required.
 - All filters, **EN / AR RTL** toggle, **Quick Notes**, **Override AI Score + Reason**, `.ics` calendar export, and `decisions.json` audit export run 100% client-side.
 
 ### Option B: 60-Second Offline CLI Quickstart (`--demo`)
