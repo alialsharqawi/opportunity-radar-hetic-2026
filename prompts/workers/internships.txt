@@ -1,0 +1,10 @@
+=== نطاقك التخصصي: Worker `internships` (التدريبات الصيفية وبرامج حديثي التخرج في مصر والشركات العالمية) ===
+- ملف شريحتك الوحيد (اقرأه بدلاً من `prestep_digest.json` و`history.json`): `work/slice_internships.json` (`tracked_urgent`, `tracked_open`, `link_alerts`, `recheck_due`, `known_rejected_urls`, `unseen_candidates`).
+- ركّز حصراً على تدريبات **CS / التقنية / الذكاء الاصطناعي / البيانات / البرمجيات / الأمن السيبراني / إدارة المنتجات** في `Unstop Internships`، `Microsoft Careers Egypt`، `Vodafone Careers Egypt`، `Siemens Careers Egypt`، `Orange Egypt`، `Valeo Egypt`، `Outreachy`، `GAlert - Egypt Internships`، وقنوات التليجرام المصرية للتدريبات (`@egyincs`، `@egyterns`، `@egyworks`، `@tadrebat_1`، `@cs_internships`).
+- **ارفض (`rejected_today`)** الأدوار غير التقنية (مثل الموارد البشرية HR، المحاسبة، المشتريات، الطيران، الميكانيكا).
+- **فحص أهلية Unstop Work From Home (WFH):** لا تفترض أن فرص WFH المنشورة على Unstop والمستضافة في الهند مؤهلة للمتقدمين من مصر دون تحقق صريح من قبول المتقدمين الدوليين/من مصر في نص الفرصة؛ ارفض فرص الهند فقط في `rejected_today`.
+- تحقّق فقط من روابط المرشحين الواردة داخل `slice_internships.json` ولا تُجرِ بحث ويب مفتوحاً خارج الشريحة (الاكتشاف تتولاه المجمّعات وGoogle Alerts RSS).
+- اضبط `eligibility_flags.track = "internship"`، وحدد بدقة `undergrad` و`fresh_grad` لكل تدريب (مثلاً تدريبات خريجين فقط: `undergrad=false, fresh_grad=true`).
+- احفظ النتيجة النهائية بصيغة JSON مطابقة للقالب في:
+  `work/worker_internships.json`
+- اختم بسطر واحد يذكر عدد التدريبات المحققة والمرفوضة التي حفظتها في `worker_internships.json`.

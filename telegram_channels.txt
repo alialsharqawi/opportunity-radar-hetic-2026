@@ -1,0 +1,20 @@
+# Egypt Opportunity Radar v6.0 — Verified Public Telegram Channels
+# Route syntax: channel_username:events|institutions|internships|hackathons|incubators|grants|auto
+# Strict acceptance rule: live t.me/s/ preview + post within last 30 days + >=1 post-rule candidate.
+# Note: @opportunitydesk and @al_forsa from v5.0 were dropped in v6.0 (stale >30 days; see docs/SOURCES_PROBE_REPORT.md).
+
+# === International & Regional Grants / Scholarships ===
+scholarships365:grants
+scholarshipscorner:grants
+brightscholarship:grants
+scholarshipregion:grants
+
+# === Egyptian Tech Internships, Courses, Scholarships & Events (verified active) ===
+egyincs:internships
+egyterns:internships
+egyworks:internships
+tadrebat_1:internships
+cs_internships:internships
+egylearns:grants
+egyscholars:grants
+egyais:events

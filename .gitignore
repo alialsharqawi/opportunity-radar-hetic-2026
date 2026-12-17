@@ -8,17 +8,26 @@ venv/
 *.egg-info/
 build/
 
-# Environment & secrets
+# Environment, secrets & local state
 .env
 *.env.local
 notify.env
+profile.json
+history.json
+portal_hashes.json
+prestep_digest.json
+enriched_today.json
+reminder_log.json
 *.key
 *.pem
 cookies*
 
-# Generated artifacts & runtime logs
+# Generated runtime artifacts & logs
+.cache/
 work/
 logs/
+backups/
+archive/
 *.log
 dist/*.html
 dist/*.json

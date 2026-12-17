@@ -1,81 +1,34 @@
-# Opportunity Radar — System Architecture
+# Opportunity Radar — System Architecture (`v6.1`)
 
-## 1. Design Philosophy: Deterministic-First, Skeptical by Design
+## 1. Hybrid "Collect Broad, Filter Narrow" Design
 
-Most AI opportunity tools pass raw scraped text straight to a paid frontier LLM, paying unnecessary token costs while letting the model hallucinate missing deadlines, gloss over non-cash terms, and emit duplicate listings.
+Opportunity Radar separates **mechanical high-volume collection & hygiene** (pure Python, `0` LLM tokens) from **bounded unstructured reasoning** (6 specialized Stage 1 workers + optional Stage 2 synthesizer via `llm_adapter.py`):
 
-Opportunity Radar inverts that pattern:
-1. **Deterministic Python handles everything verifiable:** URL normalization, canonical & near-duplicate collapsing, timezone deadline parsing, cash vs. `$0`/non-cash prize extraction, hard eligibility gates, weighted scoring, and HTTP `403`/timeout failure classification (`src/deterministic.py`).
-2. **Optional open-weight LLM handles only bounded unstructured synthesis:** When configured (`ollama` or `openai_compat`), `FrugalLLMProvider` (`src/llm_provider.py`) summarizes the 5-Question Brief and skeptical Devil's Advocate notes—strictly validated against `LLMCardEnrichment` (Pydantic v2) with bounded retries (`RADAR_MAX_LLM_RETRIES=2`) and deterministic fallback.
-3. **Human judgment stays in command:** Every card surfaces raw evidence, red flags, and a manual score-override control so founders never blindly trust an automated score.
-
----
-
-## 2. Pipeline & Human-in-the-Loop Flow
-
-```mermaid
-flowchart TD
-    A["Load FounderProfile YAML\n(src/pipeline.py)"] --> B["Validate RawOpportunity List\n(Pydantic v2)"]
-    B --> C["Deduplicate Exact + Near-Duplicates\n(canonicalize_url + title_similarity + org/window)"]
-    C --> D["Excluded Keyword Filter\n(word-boundary check, ignores 'no <kw>')"]
-    D --> E{"HTTP / Source Inspection\n(fetch_page_gracefully)"}
-
-    E -->|"HTTP 403 / WAF / Timeout"| F["Tag UNVERIFIED_BLOCKED\nForce deadline='unverified', prize='unknown'\nAdd manual-check Devil's Advocate flag"]
-    E -->|"Accessible (200 OK)"| G["Parse Deadline in Profile Timezone\n(parse_deadline_info)"]
-
-    G -->|"days_left < 0"| H["Filter Out as Expired\n(Record in Audit Log)"]
-    G -->|"Valid / Rolling"| I["Extract Prize & Eligibility\n(cash vs credits vs $0 non-cash)"]
-
-    I --> J["Weighted Fit Score + Blockers\n(Verified vs Conditional)"]
-    F --> K["Skip LLM (Frugality Guard)"]
-    J -->|"provider != demo AND fit >= 45"| L["FrugalLLMProvider\n(Ollama / OpenAI-compat + Pydantic Retries)"]
-    J -->|"demo OR fit < 45"| K
-    L -->|"Valid JSON"| M["Render HTML Report\n(src/report_renderer.py)"]
-    L -->|"Offline / Retry Exhausted"| N["Deterministic 5Q Brief Fallback"] --> M
-    K --> M
-
-    M --> O["Human-in-the-Loop Gate\nSave / Applied / Dismiss / .ics / Override AI Score + Reason"]
-    O --> P["Export decisions.json Audit Trail"]
-```
+1. **Deterministic Pre-Step (`radar_helper.py pre`):**
+   - `radar_collectors.py` + `radar_rules.py` gather from **122 verified sources** (`17` RSS/Google Alerts in `feeds.json`, `90` portals in `sources_egypt.json` with HTTP + optional Playwright, `12` `t.me/s/` channels in `telegram_channels.txt`, and `3` APIs: Devpost, GDG, MLH).
+   - Strips navigation noise (`is_portal_noise_url()`), applies vertical regex rules (`rules/verticals.json`), checks link health (`check_opportunity_link()`), pre-fetches up to `4,500` chars (`page_excerpt`), and shards bounded slices into `work/slice_<worker>.json`.
+2. **Stage 1 Workers (`llm_adapter.py stage1`):**
+   - Executes the 6 specialized prompts (`prompts/_stage1_base.txt` + `prompts/workers/{egypt_events,egypt_institutions,internships,hackathons,incubators,grants}.txt`) against **local open-weight Ollama** (`$0.00`) or an optional free-tier OpenAI-compatible endpoint.
+   - Enforces strict Pydantic v2 output validation (`Stage1WorkerOutput`) with bounded retries (`RADAR_MAX_LLM_RETRIES=2`) and quarantines failed/partial workers without dropping existing records.
+3. **Optional Stage 2 & Deterministic Merge (`radar_helper.py merge`):**
+   - When `RADAR_ENABLE_STAGE2=1`, `stage2-prep` + `llm_adapter.py stage2` adjudicate `fastembed` similarity clusters and `needs_review` items; when `0` (default), `cmd_merge()` runs purely deterministic deduplication and `personal_filter()`.
+4. **Storage & Human-in-the-Loop UI (`radar_store.py` + `radar_render.py`):**
+   - `JsonStore` (`history.json`, stdlib-only default) or optional `PgStore` (Postgres + pgvector).
+   - `radar_render.py` renders an English-default (with **EN / AR RTL** toggle) interactive report with Time-Saved funnel KPIs, Fine Print Check, 5-Question Deep Event Brief, **"Why You Might Skip"** risk callouts, **Override AI Score + Reason**, `.ics` calendar downloads, and `decisions.json` audit export.
 
 ---
 
-## 3. Near-Duplicate Collapsing (`src/deterministic.py`)
+## 2. Near-Duplicate Collapsing (`radar_helper.py`)
 
-A common failure in multi-source opportunity aggregators is showing the same event twice when different sources append tracking parameters or slightly alter the title (e.g., `"AI Agent Builders Summit & Hackathon 2026"` vs. `"AI Agent Builders Summit Hackathon — Global Edition"`).
-
-`is_near_duplicate()` collapses pairs when **either**:
-1. `canonicalize_url(a.url) == canonicalize_url(b.url)` (after stripping `www.`, trailing slashes, fragments, and `utm_*`/`fbclid`/`gclid`/`ref`/`source`/`ticket`/`si` query parameters), **or**
-2. Blended `title_similarity()` (token Jaccard + `SequenceMatcher`) meets threshold (`>= 0.85` with matching deadline window or organizer/host; or `>= 0.70` when both organizer/host AND deadline month match).
-
-`deduplicate_opportunities()` retains the richer record (preferring non-blocked records with explicit deadlines and fuller `source_excerpt`), merges missing fields, and records `sources` + `merged_duplicate_titles` on the surviving card for transparency.
+`_dedup_incoming_by_canonical_url()` and `cmd_merge()` combine:
+- `canonicalize_url()` (strips `utm_*`, `fbclid`, `gclid`, `ticket`, `ref`, `source`, `si`, `www.`, and trailing slashes).
+- `_is_near_duplicate_opp()`: computes blended token-Jaccard + `SequenceMatcher` similarity (`_title_similarity()`), matching organizer/host (`_norm_org_key()`, including prefix/substring org matching such as `"GDG on Campus"` vs. `"GDG on Campus AAST Abu Qir"`), and deadline month (`_deadline_month()`).
+- On match, `_merge_duplicate_items()` keeps the richer record, preserves `sources` and `merged_duplicate_titles` for card transparency, and keeps the earlier valid deadline. On the real 172-item snapshot, this collapsed **6 duplicate listings** (`172 → 166`).
 
 ---
 
-## 4. HTTP 403 / Anti-Bot Failure-Mode Design
+## 3. Graceful HTTP 403 / WAF / Timeout Degradation
 
-Anti-bot defenses (HTTP `403`, Cloudflare challenges, or network timeouts) frequently cause LLM pipelines to hallucinate `rolling` deadlines or infer prizes from stale anchor text.
-
-`fetch_page_gracefully()` prevents silent fabrication:
-- On HTTP `403`/`429`/WAF markers/timeouts, it returns `FetchResult(ok=False, blocked=True, block_reason=...)`.
-- `run_pipeline()` explicitly sets:
-  - `evidence_status = "UNVERIFIED_BLOCKED"`
-  - `deadline = "unverified"`, `deadline_status = "unverified"`, `days_left = None`
-  - `prize = PrizeInfo(prize_type="unknown", cash_amount_display="Unverified (Blocked)")`
-  - `eligibility` flags reset to `None` (`Unconfirmed`) where unverified
-  - `fit_score` capped at `<= 45`
-  - `devils_advocate` prepended with the exact block reason instructing manual inspection.
-- No LLM call is attempted on blocked records, saving tokens and eliminating hallucination risk.
-
----
-
-## 5. Module Map
-
-| File | Responsibility |
-|---|---|
-| [src/schemas.py](src/schemas.py) | Pydantic v2 data contracts (`RawOpportunity`, `EvaluatedOpportunity`, `LLMCardEnrichment`, `FrugalityMetrics`, `PipelineReport`). |
-| [src/deterministic.py](src/deterministic.py) | URL canonicalization, near-duplicate collapsing, timezone deadline parsing, prize extraction, eligibility rules, scoring, 403 degradation, deterministic 5Q brief & Devil's Advocate flags. |
-| [src/llm_provider.py](src/llm_provider.py) | Model-agnostic adapter (`demo`, `ollama`, `openai_compat`), bounded schema retries, and `FrugalityTracker`. |
-| [src/pipeline.py](src/pipeline.py) | Hybrid orchestration connecting profile loading, filtering, graceful fetch, scoring, optional LLM synthesis, and KPI calculation. |
-| [src/report_renderer.py](src/report_renderer.py) | Self-contained HTML5 report generator with EN/AR RTL toggle, `.ics` export, AI score override, and `decisions.json` audit export. |
-| [src/cli.py](src/cli.py) / [run_radar.py](run_radar.py) | Command-line interface (`--demo`, `--profile`, `--provider`, `--fetch-live`). |
+- `check_opportunity_link()` and `prefetch_candidate_page_status()` classify HTTP `401`/`403`/`429`, WAF markers (`PREFETCH_BLOCK_MARKERS`), and timeouts as `blocked=True` with explicit `block_reason` instead of returning a silent empty string.
+- In `cmd_merge()` and `radar_render.py` (`_infer_evidence_status()`), any entry with `link_check.http_status in {401, 403, 429}`, `blocked=True`, or `evidence_status="UNVERIFIED_BLOCKED"` is tagged **`Blocked · Manual Check`**, never defaults missing deadlines to `rolling`, and displays a prominent **"Why You Might Skip"** warning instructing the human to verify rules manually.
+- In the real sanitized snapshot (`data/snapshot_enriched.json`), **`33` Devpost/portal entries** with `http_status: 403` are cleanly surfaced with this `UNVERIFIED_BLOCKED` checkpoint.

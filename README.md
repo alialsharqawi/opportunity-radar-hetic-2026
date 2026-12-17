@@ -1,77 +1,52 @@
-# Opportunity Radar — Frugal, Human-Judgment-First Opportunity Intelligence
+# Opportunity Radar v6.1 — 122-Source Hybrid Founder Intelligence Engine
 
 > **HETIC 2026 "AI Agents for Founders Challenge"** submission repository.  
-> Built to save early-stage founders and student teams manual triage time while enforcing **critical thinking by design**, **graceful failure handling**, and **$0.00 local open-weight runtime frugality**.
-
----
-
-## Problem Statement
-
-Early-stage founders and student startup teams lose hours every week sifting through scattered hackathons, grants, incubators, and pitch competitions. Naive LLM wrappers create three failure modes:
-1. **Duplicate noise:** The same event appears across multiple aggregators with slightly different titles and tracking URLs.
-2. **Silent hallucination on blocked pages:** Anti-bot/HTTP `403` portals cause naive agents to guess deadlines, cash prizes, and eligibility.
-3. **Unquestioned hype:** Aggregators surface headline prizes while burying `$0` non-cash rules, registered-company gates, or steep effort-to-ROI mismatches.
-
-**Opportunity Radar** uses a **deterministic-first pipeline** for canonicalization, fuzzy near-duplicate collapsing, timezone deadlines, prize classification, hard eligibility rules, and HTTP `403` graceful degradation—invoking a free/local open-weight LLM only where unstructured synthesis is genuinely needed.
+> Ports the full 122-source Opportunity Radar engine (`radar_collectors.py`, `radar_rules.py`, `radar_helper.py`, `radar_store.py`, `radar_render.py`, and 6 Stage 1 + Stage 2 prompts) while replacing proprietary CLI calls with a model-agnostic open-weight `llm_adapter.py` (`$0.00` local Ollama / free-tier OpenAI-compatible).
 
 ---
 
 ## Zero-Cost Judge Testing (2 Options)
 
-### Option A: 1-Click Static Preview (GitHub Pages / Local `file://`)
-- **Live GitHub Pages Demo:** https://alialsharqawi.github.io/opportunity-radar-hetic-2026/
-- **Repository:** https://github.com/alialsharqawi/opportunity-radar-hetic-2026
-- Or open [dist/demo_report.html](dist/demo_report.html) / [docs/index.html](docs/index.html) locally in any browser with zero backend required.
-- All filters, **EN / AR RTL** toggle, **Quick Notes**, **Override AI Score + Reason**, `.ics` calendar export, and `decisions.json` audit export run 100% client-side.
+### Option A: 1-Click Static Preview (Sanitized Real Snapshot)
+- **Live GitHub Pages Demo:** https://alialsharqawi.github.io/opportunity-radar-hetic-2026/ *(serves `docs/index.html` after merge to `main`)*
+- **Local `file://` Preview:** Open [docs/index.html](docs/index.html) or [dist/radar_report.html](dist/radar_report.html) in any browser—renders **166 deduplicated real public opportunities** (`133` ready/conditional + `33` `UNVERIFIED_BLOCKED` HTTP 403 items, `29` near-miss, `218` filtered, `493` raw inbox) with **EN / AR RTL** toggle, **Fine Print Check**, **5-Question Deep Event Brief**, **"Why You Might Skip"** risk note, **Override AI Score + Reason**, `.ics` export, and `decisions.json` audit export.
 
-### Option B: 60-Second Offline CLI Quickstart (`--demo`)
-Requires **zero API keys**, **zero external databases**, and **zero network access**:
-
+### Option B: Run Locally & Verify Tests
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# Run the offline demo pipeline against the bundled synthetic dataset
-python run_radar.py --demo
+# 1. Re-render the sanitized real public snapshot (zero API keys, zero network)
+python radar_helper.py render \
+  --enriched data/snapshot_enriched.json \
+  --digest data/snapshot_digest.json \
+  --output dist/radar_report.html
 
-# Run the unit & safety test suite (11 tests)
+# 2. Run the unit & PII-safety test suite on the real modules
 pytest -v
 ```
 
-Latest `--demo` run output (`22` synthetic listings):
-- `Scanned=22 | DuplicatesCollapsed=1 | Filtered=2 | Actionable=19 (17 ready/conditional + 2 UNVERIFIED_BLOCKED for manual check)`
-- `Est. Time Saved (Assumed): ~66 min (75%)` — Before (`22 × 4m = 88m`) − After (`17 ready × 1m + 2 blocked × 2.5m = 22m`); illustrative 100-listing week: `~300.5 min (~5.0 hrs)` saved.
-- `Projected Live Ollama Budget: 16/22 eligible calls (~7,680 prompt + ~3,520 completion tokens, $0.00 local cost)`.
-
----
-
-## Plug In Local Ollama or Free-Tier OpenAI-Compatible Endpoint
-
-### 1. Local Open-Weight Ollama (`$0.00` runtime)
+### Option C: Full Live Collection + Local Open-Weight Ollama (`$0.00` Runtime)
 ```bash
-# Install Ollama (https://ollama.com) and pull a small open-weight model
+# Install Ollama (https://ollama.com) and pull an open-weight model
 ollama pull qwen2.5:7b
 
 cp .env.example .env
-python run_radar.py \
-  --input data/demo_opportunities.json \
-  --profile config/personas/solo_ai_saas.yaml \
-  --provider ollama \
-  --model qwen2.5:7b \
-  --fetch-live \
-  --output dist/report.html
-```
+cp profile.example.json profile.json
 
-### 2. Free-Tier OpenAI-Compatible Endpoint
+# Run deterministic 122-source pre-step (0 LLM tokens) + 6 Stage 1 Ollama workers + merge + render
+bash run_radar.sh
+```
+Or configure a free-tier OpenAI-compatible endpoint in `.env`:
 ```bash
 export RADAR_LLM_PROVIDER=openai_compat
 export RADAR_OPENAI_BASE_URL="https://your-free-tier-endpoint.example/v1"
 export RADAR_LLM_MODEL="qwen2.5-7b-instruct"
 export RADAR_OPENAI_API_KEY="your_token"
-python run_radar.py --input data/demo_opportunities.json --output dist/report.html
+python llm_adapter.py stage1 --worker hackathons
 ```
-*(If the endpoint is unreachable or fails Pydantic JSON validation after `RADAR_MAX_LLM_RETRIES=2`, `FrugalLLMProvider` logs the retries and falls back cleanly to deterministic synthesis.)*
+*(Build environment check: `ollama` is not installed on the build host and `127.0.0.1:11434` is inactive, so no large model weights were downloaded; `llm_adapter.py` includes `estimate_live_llm_budget()` for projected token accounting.)*
 
 ---
 
@@ -84,28 +59,27 @@ python run_radar.py --input data/demo_opportunities.json --output dist/report.ht
 
 ---
 
-## Competition Rubric Alignment
+## Real Codebase Inventory
 
-| Rubric Criterion (Weight) | How Opportunity Radar Addresses It |
+| Component | Role |
 |---|---|
-| **Business Value & Time Saved (25%)** | Transparent Before vs. After KPI panel showing `22 -> 19 (17 ready/conditional + 2 UNVERIFIED_BLOCKED)` and assumed `66 min (75%)` savings (`~300.5 min` per 100-item week). |
-| **Human Judgment by Design (20%) + Critical Thinking Award** | Every card includes **Fine Print Check** + source excerpt, **5-Question Deep Event Brief**, **Devil's Advocate** red flags, and **Human-in-the-Loop Gate** (`Save`/`Applied`/`Dismiss`, `.ics`, Quick Note, **Override AI Score + Reason**, `decisions.json` export). |
-| **Agent Design & Reliability (20%)** | Deterministic-first core (`src/deterministic.py`), Pydantic v2 validation (`src/schemas.py`) with bounded retries, and `UNVERIFIED_BLOCKED` degradation on HTTP 403/timeouts. |
-| **Frugality & Accessibility (15%)** | Offline `--demo` (`0` LLM calls) + local open-weight Ollama (`$0.00`), plus `ProjectedLLMBudget` telemetry showing `6/22` calls skipped deterministically. |
-| **User Experience (10%)** | Self-contained HTML5 report (`dist/demo_report.html` / `docs/index.html`) in English with instant **EN / AR RTL** toggle and zero external CDN dependencies. |
-| **Documentation & Responsible AI (10%)** | Synchronized [AI_DISCLOSURE.md](AI_DISCLOSURE.md) + [SUBMISSION_DRAFT.md](SUBMISSION_DRAFT.md) with `[VERIFY]` gates and automated leak tests. |
+| [radar_collectors.py](radar_collectors.py) + [radar_playwright.py](radar_playwright.py) | Deterministic collection across **122 sources** (`17` feeds in [feeds.json](feeds.json), `90` portals in [sources_egypt.json](sources_egypt.json), `12` Telegram channels in [telegram_channels.txt](telegram_channels.txt), `3` APIs: Devpost/GDG/MLH). |
+| [radar_rules.py](radar_rules.py) + [rules/verticals.json](rules/verticals.json) | Two-layer regex engine (`global` + `tech`/`business`/`grants`/`internships` overrides) filtering spam, nav noise, and non-actionable news before any LLM call. |
+| [radar_helper.py](radar_helper.py) | `pre`, `stage2-prep`, `merge`, `render`, canonical + fuzzy near-duplicate collapsing, `personal_filter()`, `compute_fit_score()`, and `UNVERIFIED_BLOCKED` HTTP 403/timeout degradation. |
+| [llm_adapter.py](llm_adapter.py) + [prompts/](prompts/_stage1_base.txt) | Model-agnostic adapter executing the 6 Stage 1 worker prompts (`egypt_events`, `egypt_institutions`, `internships`, `hackathons`, `incubators`, `grants`) + optional Stage 2 synthesizer via Ollama or OpenAI-compatible APIs with Pydantic retries. |
+| [radar_store.py](radar_store.py) + [radar_embed.py](radar_embed.py) | Unified storage (`JsonStore` default fallback + optional `PgStore` Postgres/pgvector) and optional multilingual `fastembed`. |
+| [radar_render.py](radar_render.py) | Self-contained EN/AR RTL HTML report generator with Time-Saved KPI strip, Fine Print Check, 5Q Deep Event Brief, Why You Might Skip, Score Override, `.ics`, and `decisions.json` export. |
+| [run_radar.sh](run_radar.sh) | Portable end-to-end orchestrator (`RADAR_HOME`, `.env`, `pre` → `llm_adapter.py` → `merge` → `render`). |
 
 ---
 
-## Screenshots & Honest Limitations
+## Screenshots & Real Snapshot Metrics
+
+- **Snapshot Funnel (`data/snapshot_enriched.json` + `data/snapshot_digest.json`):** `906` raw items evaluated → `166` actionable cards (`133` ready/conditional + `33` `UNVERIFIED_BLOCKED` HTTP 403 items, with `6` duplicates collapsed from `172` raw open items), `29` near-miss, `218` rejected, `493` raw discovery inbox.
+- **Estimated Time Saved (Assumed Formula):** Before (`906 × 4.0m = 3,624.0 min`) − After (`133 × 1.0m + 33 × 2.5m = 215.5 min`) = **`3,408.5 min` (`~56.8 hrs`, `94.1%`)**.
 
 ### Report Overview (`1200×800`, 3:2 Thumbnail)
 ![Opportunity Radar Overview](docs/screenshots/thumbnail-3x2.png)
 
 ### Human Checkpoint & HTTP 403 Graceful Degradation
 ![Human Checkpoint and UNVERIFIED_BLOCKED](docs/screenshots/checkpoint_and_blocked.png)
-
-- All visual assets live under [docs/screenshots/](docs/screenshots/README.md).
-- **Bundled data is synthetic:** `data/demo_opportunities.json` contains sanitized synthetic test cases (no personal data, no live scraping during offline `--demo`).
-- **Time-saved & projected token numbers are explicit assumptions:** Clearly labeled as formula-driven estimates rather than empirical benchmarks; live Ollama was not executed on this machine because `ollama` is not installed (`ollama_not_installed`).
-- **Strict WAF walls remain manual:** HTTP `403`/anti-bot portals are intentionally flagged `UNVERIFIED_BLOCKED` instead of bypassed.

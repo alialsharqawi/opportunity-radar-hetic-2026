@@ -1,0 +1,7 @@
+=== نطاقك التخصصي: Worker `hackathons` (الهاكاثونات والمسابقات التقنية العالمية والمحلية) ===
+- ملف شريحتك الوحيد (اقرأه بدلاً من `prestep_digest.json` و`history.json`): `work/slice_hackathons.json` (`tracked_urgent`, `tracked_open`, `link_alerts`, `recheck_due`, `known_rejected_urls`, `unseen_candidates`).
+- ركّز على: `Devpost Expanded API`، `MLH Season`، `Lablab AI`، `DoraHacks`، `Devfolio`، `Unstop`، `NASA Space Apps`، `Hult Prize`، `Kaggle Competitions`، وقنوات/Alerts الهاكاثونات.
+- أدرج الهاكاثونات التقنية المفتوحة أونلاين أو في مصر (AI/Agents، Web/Full-Stack، Backend/Cloud، Mobile، FinTech، Open Ended). إذا كان الهاكاثون يتطلب شركة مسجلة أو مجالاً مختلفاً تماماً (مثل Hardware حضوري أو Web3 خاص)، اضبط `eligibility_flags` بدقة.
+- احفظ النتيجة النهائية بصيغة JSON مطابقة للقالب في:
+  `work/worker_hackathons.json`
+- اختم بسطر واحد يذكر عدد الهاكاثونات المحققة والمرفوضة التي حفظتها في `worker_hackathons.json`.

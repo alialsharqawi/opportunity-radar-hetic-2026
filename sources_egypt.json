@@ -1,0 +1,756 @@
+[
+  {
+    "name": "GovTech Innovation Lab Egypt",
+    "url": "https://govtechlab.gov.eg/program/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators"
+  },
+  {
+    "name": "Nile University IECC",
+    "url": "https://iecc.nu.edu.eg/newsroom/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Ain Shams Innovation Sector",
+    "url": "https://www.asu.edu.eg/innovation-training-sector/events",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "BUE Events",
+    "url": "https://www.bue.edu.eg/events",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "MUST Events",
+    "url": "https://must.edu.eg/event/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "AUC Events Calendar",
+    "url": "https://www.aucegypt.edu/events",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Zewail City Events",
+    "url": "https://www.zewailcity.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "GUC Portal",
+    "url": "https://www.guc.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Cairo University",
+    "url": "https://cu.edu.eg/Home",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "AASTMT Events",
+    "url": "https://aast.edu/en/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "NTI Programs & Training",
+    "url": "https://www.nti.sci.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "IEEE Egypt Section Events",
+    "url": "https://ieee.org.eg/events/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_community",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Flat6Labs Events",
+    "url": "https://flat6labs.com/category/events/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators"
+  },
+  {
+    "name": "Career 180 Events",
+    "url": "https://career-180.com/en/events",
+    "tier": "Tier 1",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Techne Egypt",
+    "url": "https://techne.me/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Cairo ICT",
+    "url": "https://cairoict.com/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Luma Cairo",
+    "url": "https://lu.ma/cairo",
+    "tier": "Tier 3",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Eventbrite Cairo Tech",
+    "url": "https://www.eventbrite.com/d/egypt--al-qahirah/tech-events/",
+    "tier": "Tier 3",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Eventbrite Cairo Science & Tech",
+    "url": "https://www.eventbrite.com/d/egypt--al-qahirah/science-and-tech/",
+    "tier": "Tier 3",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Eventbrite Cairo Business",
+    "url": "https://www.eventbrite.com/d/egypt--al-qahirah/business/",
+    "tier": "Tier 3",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Meetup Egypt",
+    "url": "https://www.meetup.com/find/egypt/",
+    "tier": "Tier 3",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Alexandria University Conferences",
+    "url": "https://www.alexu.edu.eg/index.php/en/conferences-and-workshop",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Eventbrite Alexandria Tech",
+    "url": "https://www.eventbrite.com/d/egypt--alexandria/tech-events/",
+    "tier": "Tier 3",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Eventbrite Alexandria Science & Tech",
+    "url": "https://www.eventbrite.com/d/egypt--alexandria/science-and-tech/",
+    "tier": "Tier 3",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Eventbrite Alexandria Business",
+    "url": "https://www.eventbrite.com/d/egypt--alexandria/business/",
+    "tier": "Tier 3",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Luma Alexandria",
+    "url": "https://lu.ma/alexandria",
+    "tier": "Tier 3",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "Benha University (Qalyubia)",
+    "url": "https://bu.edu.eg/en/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Zagazig University (Sharqia)",
+    "url": "https://www.zu.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Menoufia University",
+    "url": "https://www.menofia.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Startup Grind Cairo",
+    "url": "https://www.startupgrind.com/cairo/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_community",
+    "vertical": "tech",
+    "worker": "egypt_events"
+  },
+  {
+    "name": "AUC Venture Lab (V-Lab)",
+    "url": "https://business.aucegypt.edu/centers/vlab",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators"
+  },
+  {
+    "name": "Falak Startups",
+    "url": "https://falakstartups.com/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators"
+  },
+  {
+    "name": "Entlaq Egypt",
+    "url": "https://entlaq.com/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators"
+  },
+  {
+    "name": "FinTech Egypt (CBE)",
+    "url": "https://fintech-egypt.com/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators"
+  },
+  {
+    "name": "Startup Factory Egypt",
+    "url": "https://startup-factory.co/programs/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators"
+  },
+  {
+    "name": "INJAZ Egypt",
+    "url": "https://www.injaz-egypt.org/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators"
+  },
+  {
+    "name": "Endeavor Egypt",
+    "url": "https://endeavoreg.org/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators"
+  },
+  {
+    "name": "For9a Opportunities (EN)",
+    "url": "https://www.for9a.com/en/opportunities",
+    "tier": "Tier 2",
+    "track_hint": "egypt_incubator",
+    "vertical": "grants",
+    "worker": "grants"
+  },
+  {
+    "name": "For9a Opportunities (AR)",
+    "url": "https://www.for9a.com/opportunities",
+    "tier": "Tier 2",
+    "track_hint": "egypt_incubator",
+    "vertical": "grants",
+    "worker": "grants"
+  },
+  {
+    "name": "Lablab AI Hackathons",
+    "url": "https://lablab.ai/event",
+    "tier": "Tier 1",
+    "track_hint": "hackathon_api",
+    "vertical": "tech",
+    "worker": "hackathons"
+  },
+  {
+    "name": "DoraHacks Global",
+    "url": "https://dorahacks.io/hackathon",
+    "tier": "Tier 1",
+    "track_hint": "hackathon_api",
+    "vertical": "tech",
+    "worker": "hackathons"
+  },
+  {
+    "name": "Devfolio Hackathons",
+    "url": "https://devfolio.co/hackathons",
+    "tier": "Tier 1",
+    "track_hint": "hackathon_api",
+    "vertical": "tech",
+    "worker": "hackathons"
+  },
+  {
+    "name": "Hult Prize",
+    "url": "https://www.hultprize.org/",
+    "tier": "Tier 1",
+    "track_hint": "hackathon_api",
+    "vertical": "tech",
+    "worker": "hackathons"
+  },
+  {
+    "name": "FUE Events",
+    "url": "https://www.fue.edu.eg/events",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "TKH Events",
+    "url": "https://tkh.edu.eg/events/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Mansoura University",
+    "url": "https://www.mans.edu.eg/en",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Assiut University",
+    "url": "https://www.aun.edu.eg/main/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Galala University",
+    "url": "https://www.gu.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "MSA University",
+    "url": "https://msa.edu.eg/msauniversity/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Alamein International University",
+    "url": "https://aiu.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Tanta University",
+    "url": "https://tanta.edu.eg/en/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions",
+    "render": "playwright",
+    "optional": true
+  },
+  {
+    "name": "Pharos University (PUA)",
+    "url": "https://www.pua.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "E-JUST Events",
+    "url": "https://www.ejust.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Arab Open University Egypt",
+    "url": "https://www.aou.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "MIU Egypt",
+    "url": "https://www.miuegypt.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "The GrEEK Campus",
+    "url": "https://www.thegreekcampus.com/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators"
+  },
+  {
+    "name": "NilePreneurs",
+    "url": "https://np.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators"
+  },
+  {
+    "name": "Orange Jobs Egypt",
+    "url": "https://orange.jobs/jobs/search.do?keyword=&country=EG",
+    "tier": "Tier 2",
+    "track_hint": "internships",
+    "vertical": "internships",
+    "worker": "internships"
+  },
+  {
+    "name": "Valeo Egypt",
+    "url": "https://www.valeo.com/en/egypt/",
+    "tier": "Tier 2",
+    "track_hint": "internships",
+    "vertical": "internships",
+    "worker": "internships"
+  },
+  {
+    "name": "Youth Opportunities",
+    "url": "https://www.youthop.com/",
+    "tier": "Tier 2",
+    "track_hint": "fellowships_grants",
+    "vertical": "grants",
+    "worker": "grants"
+  },
+  {
+    "name": "Aspire Leaders",
+    "url": "https://www.aspireleaders.org/",
+    "tier": "Tier 1",
+    "track_hint": "fellowships_grants",
+    "vertical": "grants",
+    "worker": "grants",
+    "render": "playwright",
+    "optional": true
+  },
+  {
+    "name": "Millennium Fellowship",
+    "url": "https://www.millenniumfellows.org/",
+    "tier": "Tier 1",
+    "track_hint": "fellowships_grants",
+    "vertical": "grants",
+    "worker": "grants"
+  },
+  {
+    "name": "MLH Fellowship",
+    "url": "https://fellowship.mlh.com/",
+    "tier": "Tier 1",
+    "track_hint": "fellowships_grants",
+    "vertical": "grants",
+    "worker": "grants"
+  },
+  {
+    "name": "MIT Solve",
+    "url": "https://solve.mit.edu/",
+    "tier": "Tier 1",
+    "track_hint": "fellowships_grants",
+    "vertical": "grants",
+    "worker": "grants"
+  },
+  {
+    "name": "Falling Walls Lab",
+    "url": "https://falling-walls.com/lab/",
+    "tier": "Tier 1",
+    "track_hint": "fellowships_grants",
+    "vertical": "grants",
+    "worker": "grants"
+  },
+  {
+    "name": "NASA Space Apps",
+    "url": "https://www.spaceappschallenge.org/",
+    "tier": "Tier 1",
+    "track_hint": "hackathon_api",
+    "vertical": "tech",
+    "worker": "hackathons",
+    "insecure_tls": true
+  },
+  {
+    "name": "Kaggle Competitions",
+    "url": "https://www.kaggle.com/competitions",
+    "tier": "Tier 2",
+    "track_hint": "hackathon_api",
+    "vertical": "tech",
+    "worker": "hackathons",
+    "render": "playwright",
+    "optional": true
+  },
+  {
+    "name": "Egypt University of Informatics (EUI)",
+    "url": "https://eui.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Mahara-Tech (ITI)",
+    "url": "https://maharatech.gov.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_event",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "YC Startup School",
+    "url": "https://www.startupschool.org/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators"
+  },
+  {
+    "name": "Outreachy",
+    "url": "https://www.outreachy.org/",
+    "tier": "Tier 1",
+    "track_hint": "internships",
+    "vertical": "internships",
+    "worker": "internships"
+  },
+  {
+    "name": "Damietta University",
+    "url": "https://www.du.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions",
+    "insecure_tls": true
+  },
+  {
+    "name": "Beni-Suef University",
+    "url": "https://www.bsu.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Aswan University",
+    "url": "https://aswu.edu.eg/en/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Nile University News/Events",
+    "url": "https://www.nu.edu.eg/events",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "MINT by EGBANK",
+    "url": "https://mint.eg-bank.com/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_incubator",
+    "vertical": "business",
+    "worker": "incubators",
+    "render": "playwright",
+    "optional": true
+  },
+  {
+    "name": "Egypt Career Summit",
+    "url": "https://egyptcareersummit.com/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_event",
+    "vertical": "internships",
+    "worker": "egypt_events",
+    "render": "playwright",
+    "optional": true
+  },
+  {
+    "name": "Sohag University",
+    "url": "https://www.sohag-univ.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions",
+    "insecure_tls": true
+  },
+  {
+    "name": "Fayoum University",
+    "url": "https://www.fayoum.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions",
+    "render": "playwright",
+    "insecure_tls": true,
+    "optional": true
+  },
+  {
+    "name": "Kafrelsheikh University",
+    "url": "https://kfs.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions",
+    "render": "playwright",
+    "insecure_tls": true,
+    "optional": true
+  },
+  {
+    "name": "Damanhour University",
+    "url": "https://damanhour.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions",
+    "insecure_tls": true
+  },
+  {
+    "name": "New Mansoura University",
+    "url": "https://www.nmu.edu.eg/en",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions",
+    "render": "playwright",
+    "optional": true
+  },
+  {
+    "name": "Badr University in Cairo (BUC)",
+    "url": "https://buc.edu.eg/",
+    "tier": "Tier 1",
+    "track_hint": "egypt_university",
+    "vertical": "tech",
+    "worker": "egypt_institutions"
+  },
+  {
+    "name": "Scholarships365 Portal",
+    "url": "https://scholarships365.info/",
+    "tier": "Tier 2",
+    "track_hint": "fellowships_grants",
+    "vertical": "grants",
+    "worker": "grants"
+  },
+  {
+    "name": "Scholarships Corner Portal",
+    "url": "https://scholarshipscorner.website/",
+    "tier": "Tier 2",
+    "track_hint": "fellowships_grants",
+    "vertical": "grants",
+    "worker": "grants"
+  },
+  {
+    "name": "Unstop Hackathons",
+    "url": "https://unstop.com/hackathons",
+    "tier": "Tier 2",
+    "track_hint": "hackathon_api",
+    "vertical": "tech",
+    "worker": "hackathons",
+    "render": "playwright",
+    "scroll": 2,
+    "optional": true
+  },
+  {
+    "name": "Unstop Internships",
+    "url": "https://unstop.com/internships",
+    "tier": "Tier 2",
+    "track_hint": "internships",
+    "vertical": "internships",
+    "worker": "internships",
+    "render": "playwright",
+    "scroll": 2,
+    "optional": true
+  },
+  {
+    "name": "Microsoft Careers Egypt",
+    "url": "https://jobs.careers.microsoft.com/global/en/search?lc=Egypt&exp=Students%20and%20graduates",
+    "tier": "Tier 2",
+    "track_hint": "internships",
+    "vertical": "internships",
+    "worker": "internships",
+    "render": "playwright",
+    "optional": true
+  },
+  {
+    "name": "Vodafone Careers Egypt",
+    "url": "https://jobs.vodafone.com/careers?location=Egypt",
+    "tier": "Tier 2",
+    "track_hint": "internships",
+    "vertical": "internships",
+    "worker": "internships",
+    "render": "playwright",
+    "optional": true
+  },
+  {
+    "name": "Siemens Careers Egypt",
+    "url": "https://jobs.siemens.com/careers?location=Egypt",
+    "tier": "Tier 2",
+    "track_hint": "internships",
+    "vertical": "internships",
+    "worker": "internships",
+    "render": "playwright",
+    "optional": true
+  }
+]

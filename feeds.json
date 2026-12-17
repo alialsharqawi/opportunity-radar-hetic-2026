@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "ecosystem_feeds": [
+    {
+      "name": "Wamda",
+      "url": "https://www.wamda.com/feed",
+      "track_hint": "startup_ecosystem",
+      "vertical": "business",
+      "worker": "incubators",
+      "enabled": true,
+      "query_hint": ""
+    },
+    {
+      "name": "MENAbytes",
+      "url": "https://www.menabytes.com/feed/",
+      "track_hint": "startup_ecosystem",
+      "vertical": "business",
+      "worker": "incubators",
+      "enabled": true,
+      "query_hint": ""
+    },
+    {
+      "name": "WAYA",
+      "url": "https://waya.media/feed/",
+      "track_hint": "startup_ecosystem",
+      "vertical": "business",
+      "worker": "incubators",
+      "enabled": true,
+      "query_hint": ""
+    },
+    {
+      "name": "VC4A Programs",
+      "url": "https://vc4a.com/programs/feed/",
+      "track_hint": "incubators_grants",
+      "vertical": "grants",
+      "worker": "grants",
+      "enabled": true,
+      "query_hint": ""
+    },
+    {
+      "name": "Flat6Labs",
+      "url": "https://flat6labs.com/feed/",
+      "track_hint": "startup_ecosystem",
+      "vertical": "business",
+      "worker": "incubators",
+      "enabled": true,
+      "query_hint": ""
+    },
+    {
+      "name": "Entrepreneur ME",
+      "url": "https://www.entrepreneur.com/en-ae/feed",
+      "track_hint": "startup_ecosystem",
+      "vertical": "business",
+      "worker": "incubators",
+      "enabled": true,
+      "query_hint": ""
+    },
+    {
+      "name": "Opportunities Corners",
+      "url": "https://opportunitiescorners.com/feed/",
+      "track_hint": "fellowships_grants",
+      "vertical": "grants",
+      "worker": "grants",
+      "enabled": true,
+      "query_hint": ""
+    },
+    {
+      "name": "After School Africa",
+      "url": "https://www.afterschoolafrica.com/feed/",
+      "track_hint": "fellowships_grants",
+      "vertical": "grants",
+      "worker": "grants",
+      "enabled": true,
+      "query_hint": ""
+    }
+  ],
+  "google_alerts_feeds": [
+    {
+      "name": "GAlert - Egypt AR",
+      "url": "https://www.google.com/alerts/feeds/05651452697924094945/5283772982481755911",
+      "track_hint": "alert",
+      "vertical": "tech",
+      "worker": "egypt_events",
+      "enabled": true,
+      "query_hint": ""
+    },
+    {
+      "name": "GAlert - Egypt EN",
+      "url": "https://www.google.com/alerts/feeds/05651452697924094945/12034098623738120150",
+      "track_hint": "alert",
+      "vertical": "tech",
+      "worker": "egypt_events",
+      "enabled": true,
+      "query_hint": ""
+    },
+    {
+      "name": "GAlert - AI Fellowships",
+      "url": "https://www.google.com/alerts/feeds/05651452697924094945/15214982121697373578",
+      "track_hint": "alert",
+      "vertical": "grants",
+      "worker": "grants",
+      "enabled": true,
+      "query_hint": ""
+    },
+    {
+      "name": "GAlert - Luma Egypt",
+      "url": "https://www.google.com/alerts/feeds/05651452697924094945/2099788308433522382",
+      "track_hint": "alert",
+      "vertical": "tech",
+      "worker": "egypt_events",
+      "enabled": true,
+      "query_hint": ""
+    },
+    {
+      "name": "GAlert - Devpost AI",
+      "url": "https://www.google.com/alerts/feeds/05651452697924094945/234569925482363157",
+      "track_hint": "alert",
+      "vertical": "tech",
+      "worker": "hackathons",
+      "enabled": true,
+      "query_hint": ""
+    },
+    {
+      "name": "GAlert - Egypt Internships",
+      "url": "https://www.google.com/alerts/feeds/05651452697924094945/12288761613544238440",
+      "track_hint": "alert",
+      "vertical": "internships",
+      "worker": "internships",
+      "enabled": true,
+      "query_hint": "(internship OR \"summer training\" OR \"تدريب صيفي\" OR \"تدريب طلاب\") (software OR AI OR backend OR tech) (Egypt OR Cairo OR Alexandria)"
+    },
+    {
+      "name": "GAlert - Egypt Startups & Incubators",
+      "url": "https://www.google.com/alerts/feeds/05651452697924094945/5727974989504379350",
+      "track_hint": "alert",
+      "vertical": "business",
+      "worker": "incubators",
+      "enabled": true,
+      "query_hint": "(incubator OR accelerator OR \"pre-incubation\" OR \"حاضنة أعمال\" OR \"مسرعة\") (Egypt OR Cairo OR CREATIVA OR TIEC) (apply OR \"باب التقديم\")"
+    },
+    {
+      "name": "GAlert - Egypt Grants & Scholarships",
+      "url": "https://www.google.com/alerts/feeds/05651452697924094945/1803665592230354715",
+      "track_hint": "alert",
+      "vertical": "grants",
+      "worker": "grants",
+      "enabled": true,
+      "query_hint": "(fellowship OR scholarship OR grant OR \"منحة\" OR \"زمالة\") (Egypt OR Egyptian OR MENA) (tech OR AI OR startup OR student)"
+    },
+    {
+      "name": "GAlert - Egypt Tech Events & Workshops",
+      "url": "https://www.google.com/alerts/feeds/05651452697924094945/16854482421258718505",
+      "track_hint": "alert",
+      "vertical": "tech",
+      "worker": "egypt_events",
+      "enabled": true,
+      "query_hint": "(hackathon OR workshop OR bootcamp OR conference OR \"هاكاثون\" OR \"ورشة\") (Cairo OR Alexandria OR Mansoura OR Benha OR Zagazig OR Menoufia)"
+    }
+  ]
+}
