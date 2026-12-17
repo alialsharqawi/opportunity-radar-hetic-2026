@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "global": {
+    "accept_signals": [
+      "\\bhackathon\\b", "\\bsummit\\b", "\\bconference\\b", "\\bworkshop\\b", "\\bbootcamp\\b", "\\bfellowship\\b",
+      "\\bincubator\\b", "\\bincubation\\b", "\\bpre-incubation\\b", "\\baccelerator\\b", "\\bcompetition\\b",
+      "\\bchallenge\\b", "\\bpitch\\b", "demo\\s*day", "\\bdevfest\\b", "\\bmeetup\\b", "\\btech\\b", "\\bai\\b", "\\bllm\\b",
+      "\\bagentic\\b", "\\bstartup\\b", "\\bstartups\\b", "\\bgrant\\b", "\\bgrants\\b", "\\bscholarship\\b",
+      "\\binnovation\\b", "\\bentrepreneur", "\\bfounder\\b", "\\bfounders\\b", "\\bventure\\b", "\\bsaas\\b",
+      "\\bfintech\\b", "\\bb2b\\b", "product\\s+management", "go-to-market", "\\bgtm\\b", "\\bfundraising\\b",
+      "\\binternship\\b", "\\binternships\\b", "\\bforum\\b", "\\bsymposium\\b", "\\bcohort\\b", "\\bintake\\b",
+      "\\bapply\\s+now\\b", "\\bapplications?\\s+open\\b", "\\bregister\\b", "\\bevent\\b", "\\bevents\\b",
+      "هاكاثون", "مؤتمر", "قمة", "ورشة", "معسكر", "حاضنة", "احتضان", "مسرعة", "مسابقة", "منحة", "منح", "زمالة", "ريادة",
+      "ذكاء\\s*اصطناعي", "تدريب\\s*صيفي", "تدريب\\s*عملي", "فرصة\\s*تدريب", "فعالية", "فعاليات",
+      "بيزنس", "مبيعات", "تمويل", "استثمار", "مؤسسين", "خطة\\s*عمل", "تقديم", "سجل\\s*الآن", "باب\\s*التقديم"
+    ],
+    "spam": [
+      "\\bforex\\b", "binary\\s+options", "crypto\\s+trading", "trading\\s+signals", "day\\s+trading",
+      "dropshipping", "network\\s+marketing", "\\bmlm\\b", "get\\s+rich", "manifest\\s+wealth",
+      "life\\s+coach", "spiritual\\s+healing", "tarot", "astrology", "weight\\s+loss", "zumba",
+      "real\\s+estate\\s+(investing|sales|broker)", "property\\s+expo", "pyramids\\s+nile\\s+petra",
+      "online\\s+scams", "mrcs\\s+part\\s+b", "denimsandjeans",
+      "تداول\\s+فوركس", "تسويق\\s+شبكي", "ربح\\s+سريع", "دروبشيبينج", "كوتشينج\\s+حياة", "تخسيس", "عقارات"
+    ],
+    "nav_noise": [
+      "owa/auth", "email\\.", "webmail", "questionnaire", "complaints", "univ_admin",
+      "/about-us", "/people/", "/faculty", "/academics/", "/execed", "/research/excellence",
+      "/sponsorship", "/corporate-engagement", "/corporate-innovation", "/lifelong-learning/?$",
+      "council\\s+of\\s+education", "student\\s+affairs", "search\\s+for\\s+e-?mail",
+      "cooperation\\s+protocol", "minister\\s+of\\s+", "president\\s+signs",
+      "meet\\s+our\\s+faculty", "research\\s+approach", "sponsor\\s+our\\s+programs",
+      "بريد\\s+اعضاء", "استبيانات", "مقترحات\\s+وشكاوى", "اختيار\\s+قيادات", "أختيار\\s+قيادات",
+      "شهادة\\s+اساسيات\\s+التحول\\s+الرقمي", "مكافآت\\s+تشجيع\\s+النشر", "بروتوكول\\s+تعاون",
+      "إنجازات\\s+التدريب", "انجازات\\s+التدريب", "^كل[يية]\\s+ال", "^قطاع\\s+شئون", "^الموقع\\s+الإلكتروني\\s+لحجز"
+    ],
+    "link_noise": [
+      "^mailto:", "^tel:", "^javascript:", "^#", "/login", "/signin", "/signup", "/register$", "/privacy", "/terms",
+      "/cookie", "/about$", "/contact$", "/category/", "/tag/", "/author/", "/page/\\d",
+      "facebook\\.com", "instagram\\.com", "twitter\\.com", "x\\.com",
+      "youtube\\.com", "tiktok\\.com", "linkedin\\.com/company/"
+    ],
+    "generic_link_text": [
+      "view\\s+all", "see\\s+all", "all\\s+events", "more\\s+events", "read\\s+more", "learn\\s+more",
+      "upcoming\\s+events", "past\\s+events", "events\\s+calendar", "browse\\s+events", "show\\s+more",
+      "home\\s*page", "home", "events", "programs", "news", "newsroom", "sustainability", "undergraduate",
+      "عرض\\s+الكل", "المزيد", "اقرأ\\s+المزيد", "كل\\s+الفعاليات", "الرئيسية", "الأخبار"
+    ],
+    "news_noise": [
+      "\\braises\\b", "\\braised\\b", "\\bsecures\\s+\\$", "\\bcloses\\s+\\$", "\\bbags\\s+\\$", "\\bnets\\s+\\$", "\\bsnags\\s+\\$",
+      "\\bseries\\s+[a-f]\\b", "\\bseed\\s+round\\b", "\\bpre-seed\\s+round\\b", "\\bseed\\s+funding\\b", "\\bbridge\\s+round\\b",
+      "\\bacquires\\b", "\\bacquired\\b", "\\bacquisition\\b", "\\bmerger\\b", "\\bexpands\\s+into\\b", "\\bexpansion\\s+into\\b",
+      "\\bappoints\\b", "\\bnames\\s+new\\b", "\\binvestment\\s+debut\\b", "\\bipo\\b", "\\bvaluation\\b",
+      "\\bhas\\s+concluded\\b", "\\bconcludes\\s+its\\b", "\\bawards\\s+\\$", "\\bannounces\\s+winners\\b",
+      "جولة\\s+استثمارية", "جولة\\s+تمويلية", "إغلاق\\s+جولة", "تستحوذ\\s+على", "استحواذ", "تتوسع\\s+في", "تعيين\\s+رئيس"
+    ],
+    "actionable_call": [
+      "\\bhackathon\\b", "\\bincubator\\b", "\\bincubation\\b", "\\bpre-incubation\\b", "\\baccelerator\\b", "\\bfellowship\\b",
+      "\\bbootcamp\\b", "\\bcompetition\\b", "\\bchallenge\\b", "\\bgrant\\b", "\\bscholarship\\b", "\\binternship\\b", "\\bcourse\\b",
+      "\\bworkshop\\b", "\\bsummit\\b", "\\bconference\\b", "\\bpitch\\b", "\\bcohort\\b", "\\bprogramme\\b", "\\bprogram\\b",
+      "\\bapplications?\\s+open\\b", "\\bapply\\s+now\\b", "\\bcall\\s+for\\b", "\\bregister\\s+now\\b",
+      "\\blaunches?\\s+.*(program|programme|incubator|accelerator|fund|challenge|hackathon)",
+      "هاكاثون", "حاضنة", "احتضان", "مسرعة", "مسابقة", "منحة", "زمالة", "معسكر", "تدريب", "كورس", "ورشة", "قمة", "مؤتمر",
+      "باب\\s+التقديم", "سجل\\s+الآن"
+    ],
+    "signal_keywords": [
+      "hackathon", "incubator", "incubation", "pre-incubation", "accelerator",
+      "fellowship", "bootcamp", "founder", "startup", "competition", "challenge",
+      "grant", "credits", "scholarship", "summit", "conference", "pitch",
+      "demo day", "applications open", "apply now", "call for applications",
+      "student", "undergraduate", "youth", "university", "mvp", "idea stage",
+      "ai agent", "generative ai", "llm", "fintech", "saas", "devpost", "mlh",
+      "techstars", "imagine cup", "hult prize", "startup weekend", "egypt", "cairo", "mena",
+      "هاكاثون", "حاضنة", "احتضان", "ما قبل الاحتضان", "مسرعة", "مسابقة",
+      "منحة", "زمالة", "معسكر", "ريادة الأعمال", "ريادة أعمال", "شركات ناشئة",
+      "طلاب", "جامعات", "تقديم", "سجل الآن", "باب التقديم", "ذكاء اصطناعي",
+      "قمة", "مؤتمر", "فعالية", "انطلاق", "كريتيفا", "إيتيدا", "رواد النيل", "مصر"
+    ]
+  },
+  "verticals": {
+    "tech": {
+      "accept_signals_extra": ["\\bdevfest\\b", "\\bllm\\b", "\\brag\\b", "\\bmcp\\b", "\\bdatathon\\b", "\\bideathon\\b", "\\bcoding\\b", "\\bcloud\\b"],
+      "spam_extra": [],
+      "require_actionable": false
+    },
+    "business": {
+      "accept_signals_extra": ["\\bventure\\s+lab\\b", "\\bseed\\b", "\\bpitch\\s+night\\b", "\\bfounders?\\b"],
+      "spam_extra": [],
+      "require_actionable": true
+    },
+    "grants": {
+      "accept_signals_extra": ["\\bscholarship\\b", "\\bfellowship\\b", "\\bfunding\\b", "\\bstipend\\b", "\\bcloud\\s+credits\\b", "منحة\\s+دراسية", "تمويل\\s+بحثي"],
+      "spam_extra": [],
+      "require_actionable": false
+    },
+    "internships": {
+      "accept_signals_extra": ["\\bintern(ship)?s?\\b", "\\btrainee\\b", "\\bgraduate\\s+program\\b", "\\bearly\\s+career\\b", "\\bjunior\\b", "\\bsoftware\\s+engineer\\b", "\\bsummer\\s+training\\b", "تدريب\\s*صيفي", "تدريب\\s*طلاب", "خريجين\\s*جدد"],
+      "spam_extra": ["\\bunpaid\\s+commission\\b", "\\bcommission\\s+only\\b", "\\bmulti-level\\b"],
+      "require_actionable": false
+    }
+  }
+}

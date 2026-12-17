@@ -1,42 +1,42 @@
 # AI & Open-Source Disclosure (`AI_DISCLOSURE.md`)
 
 > **Transparency Notice (HETIC 2026 Rules #4 & #7):**  
-> This document is synchronized with `SUBMISSION_DRAFT.md` and separates: (1) Runtime AI models, (2) AI-assisted building tools, and (3) Pre-existing open-source libraries. Items marked **`[VERIFY]`** must be confirmed by the human student team against the official Devpost `Overview` tab **Equal Access AI Policy** prior to submission.
+> This document is synchronized with `SUBMISSION_DRAFT.md` and `COPY_TO_DEVPOST.md`. Items marked **`[VERIFY]`** require manual confirmation by the student team against the official Devpost `Overview` tab **Equal Access AI Policy** prior to submission.
 
 ---
 
 ## 1. Runtime AI Models (Submission Execution)
 
-- **Runtime Cost Budget:** **`$0.00`** (no paid API keys, commercial endpoints, or subscription CLIs are required or used as defaults at runtime).
-- **Offline Demo Mode (`--demo`, default quickstart):**
-  - Provider/Model: `demo` / `deterministic-demo` (`0` LLM calls, `0` tokens, `0` network requests).
-  - All deduplication, timezone parsing, prize classification, eligibility checks, 5Q briefs, and Devil's Advocate flags run deterministically in Python.
-- **Primary Live Provider (`--provider ollama`, configured in `.env.example`):**
-  - Local open-weight Ollama (`qwen2.5:7b` / `llama3.1` / `mistral` at `http://127.0.0.1:11434`), `$0.00` runtime cost.
-- **Optional OpenAI-Compatible Endpoint (`--provider openai_compat`):**
-  - User-configured open-weight or free-tier endpoint via `RADAR_OPENAI_BASE_URL` and `RADAR_LLM_MODEL` (no keys or endpoints hardcoded).
-- **Environment Availability & Projected Live Token Budget:**
-  - Exact check on build machine: **`ollama` is not installed** (`ollama_not_installed`, `http://127.0.0.1:11434` inactive). No large model weights were auto-downloaded.
-  - **Projected live Ollama budget on the 22-item demo dataset** (computed by `estimate_live_llm_budget()` in `src/llm_provider.py`): deterministic filtering skips `6/22` items (`1` duplicate, `2` expired/excluded, `2` `UNVERIFIED_BLOCKED`, `1` low-fit `<45`), leaving **`16/22` eligible LLM calls** → projected **`~7,680` prompt + `~3,520` completion tokens** (assumed `~480` prompt / `~220` completion tokens per call) at **`$0.00` local runtime cost**.
+- **Runtime Cost Budget:** **`$0.00`** (no paid API keys or subscription CLIs are required or used as defaults at runtime).
+- **Deterministic Pre-Step & Offline Snapshot Mode (`0` LLM calls):**
+  - `radar_collectors.py`, `radar_rules.py`, `radar_helper.py`, and `radar_render.py` run deterministically (`0` LLM tokens) for 122-source collection, regex noise filtering, URL canonicalization, fuzzy near-duplicate collapsing, scoring, HTTP `403` degradation, and rendering `docs/index.html`.
+- **Live Runtime Adapter (`llm_adapter.py`):**
+  - **Default:** Local open-weight **Ollama** (`RADAR_LLM_PROVIDER=ollama`, configurable via `OLLAMA_MODELS` / `RADAR_LLM_MODEL`, e.g., `qwen2.5:7b`, `llama3.1:8b`, `mistral:7b` at `http://127.0.0.1:11434`), **`$0.00` runtime cost**.
+  - **Optional:** Any user-configured free-tier OpenAI-compatible endpoint (`RADAR_LLM_PROVIDER=openai_compat`, `RADAR_OPENAI_BASE_URL`, `RADAR_LLM_MODEL`, `RADAR_OPENAI_API_KEY`).
+- **Projected Live Token Budget & Pre-Rendered Snapshot Provenance:**
+  - Build environment check: `ollama` is **not installed** (`ollama_not_installed`, `http://127.0.0.1:11434` inactive) and `/home` has `17G` free; no large weights were downloaded.
+  - **Runtime Provenance vs. Static Demo Snapshot:** Inside this repository, `llm_adapter.py` executes strictly via local open-weight **Ollama** or a **free-tier OpenAI-compatible endpoint** (`$0.00` runtime cost; zero `agy` calls exist anywhere in this codebase). The bundled pre-rendered static judge preview (`data/snapshot_enriched.json` / `docs/index.html`) captures a **full accumulated multi-source sweep** (`902` items, not daily volume) exported from the earlier personal prototype run (`~/.opportunity_radar` using `agy` / `gemini-4-hydrogen-high`), stripped of all personal/third-party PII, and re-deduplicated/rendered deterministically via `radar_helper.py` + `radar_render.py`.
+  - Projected live Ollama budget (`estimate_live_llm_budget()` in `llm_adapter.py`): deterministic pre-filtering and deduplication eliminate expired/noise/duplicate items (`218` rejected + `10` duplicate pairs collapsed + `493` unpromoted raw inbox items), so only bounded Stage 1 slices (`162` surfaced / up to `50` unseen candidates per worker) invoke `llm_adapter.py` (`~1,650` prompt + `~950` completion tokens per batch call at `$0.00` local cost).
 
 ---
 
 ## 2. AI-Assisted Building Tools (Development & Prototyping)
 
-- **Submission Architecture & Code Generation:**
-  - **`Gemini 4 Hydrogen High`** (via Antigravity IDE assistant) was used to help refactor the architecture into `src/`, implement the deterministic pipeline and `FrugalLLMProvider`, upgrade the English/Arabic HTML report UX, write `pytest` tests, and draft documentation.
-- **Prior Local Prototype Origin — `[TEAM MUST VERIFY]`:**
-  - [ ] `[VERIFY]` The project originated from a separate personal/local prototype (`~/.opportunity_radar`) that invoked the `agy` CLI (`gemini-4-hydrogen-high`) for parallel worker extraction. Confirm that all `agy` invocations and personal data remain completely absent from `~/opportunity-radar-hetic-2026`.
-  - [ ] `[VERIFY]` Verify against the exact HETIC 2026 Devpost **Overview** tab **Equal Access AI Policy** whether `Gemini 4 Hydrogen High` (as an IDE coding assistant) and the prior `agy` prototype require any additional form fields on Devpost, and ensure the Devpost `AI Disclosure Statement` matches this file word-for-word.
-  - [ ] `[VERIFY]` Confirm all 2–4 student teammates have reviewed and approved this disclosure before final submission.
+- **Competition Refactoring & Porting (`feat/real-radar-port`):**
+  - **`Gemini 4 Hydrogen High`** (via Antigravity IDE assistant) was used to port the codebase from the personal prototype, replace hardcoded paths and `agy` CLI calls with `llm_adapter.py`, implement fuzzy near-duplicate collapsing and HTTP `403` `UNVERIFIED_BLOCKED` handling, add the EN/AR RTL toggle and score-override checkpoints in `radar_render.py`, sanitize the real snapshot, and write `pytest` tests and documentation.
+- **Original Local Prototype History — `[TEAM MUST VERIFY]`:**
+  - [ ] `[VERIFY]` The real system originated as a local prototype (`~/.opportunity_radar`) that ran the 6 Stage 1 prompts and optional Stage 2 synthesizer using the `agy` CLI (`gemini-4-hydrogen-high`). Confirm that all `agy` calls, personal `profile.json` details, `.env`/`notify.env` tokens, and private notes have been cleanly removed from `~/opportunity-radar-hetic-2026`.
+  - [ ] `[VERIFY]` Check the exact **Equal Access AI Policy** on the HETIC 2026 Devpost **Overview** tab: confirm that declaring `Gemini 4 Hydrogen High` (IDE coding assistant), the prior `agy` prototype origin, and the `$0.00` local Ollama / deterministic runtime satisfies all rules, and ensure Devpost matches this file word-for-word.
+  - [ ] `[VERIFY]` Confirm all 2–4 student teammates have reviewed and approved this disclosure and the sanitized snapshot (`docs/index.html`) before submitting.
 
 ---
 
-## 3. Pre-Existing Open-Source Libraries (Rule #4)
+## 3. Pre-Existing Open-Source Libraries & Components (Rule #4)
 
-| Package | License | Role in Submission |
+| Component | License | Role in Submission |
 |---|---|---|
-| Python 3.10+ Standard Library (`urllib`, `json`, `re`, `html`, `argparse`, `zoneinfo`, `difflib`, `hashlib`) | PSF | Deterministic URL normalization, fuzzy deduplication, HTTP inspection, CLI, and HTML rendering. |
-| `pydantic` (`>=2.7,<3.0`) | MIT | Strict schema validation for inputs, pipeline outputs, and bounded LLM JSON retries. |
-| `PyYAML` (`>=6.0,<7.0`) | MIT | Loading founder profile and synthetic persona YAML configs. |
-| `pytest` (`>=8.0,<10.0`, dev/test only) | MIT | Automated test suite (`tests/`). |
+| Python 3.10+ Standard Library (`urllib`, `json`, `re`, `html`, `argparse`, `zoneinfo`, `difflib`, `hashlib`, `xml.etree`) | PSF | 122-source HTTP/RSS/Telegram collectors, regex rules, URL/fuzzy dedup, `JsonStore`, and HTML rendering. |
+| `pydantic` (`>=2.7,<3.0`) | MIT | Strict schema validation & bounded retries in `llm_adapter.py`. |
+| `PyYAML` (`>=6.0,<7.0`) | MIT | Config tooling support. |
+| `pytest` (`>=8.0,<10.0`, dev/test only) | MIT | Automated verification suite (`tests/`). |
+| Optional extras (graceful fallback when absent): `playwright`, `fastembed`, `psycopg3` | Apache-2.0 / MIT / LGPL-3.0 | Optional JS-portal rendering, local 384-dim semantic clustering, and optional Postgres/pgvector storage. |

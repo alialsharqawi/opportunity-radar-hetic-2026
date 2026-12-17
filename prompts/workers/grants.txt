@@ -1,0 +1,6 @@
+=== نطاقك التخصصي: Worker `grants` (المنح والزمالات وبرامج الـ Cloud Credits) ===
+- ملف شريحتك الوحيد (اقرأه بدلاً من `prestep_digest.json` و`history.json`): `work/slice_grants.json` (`tracked_urgent`, `tracked_open`, `link_alerts`, `recheck_due`, `known_rejected_urls`, `unseen_candidates`).
+- ركّز على: `VC4A Programs`، `For9a (EN/AR)`، `Opportunities Corners`، `After School Africa`، `Youth Opportunities`، `Millennium Fellowship`، `MLH Fellowship`، `MIT Solve`، `Falling Walls Lab`، `Scholarships365`، `Scholarships Corner`، وقنوات التليجرام والـ Alerts الخاصة بالمنح والزمالات، بالإضافة إلى الموارد الدائمة `rolling` (GitHub Student Pack، Cloud Credits، إلخ) الموجودة في `tracked_open`.
+- احفظ النتيجة النهائية بصيغة JSON مطابقة للقالب في:
+  `work/worker_grants.json`
+- اختم بسطر واحد يذكر عدد المنح والزمالات المحققة والمرفوضة التي حفظتها في `worker_grants.json`.

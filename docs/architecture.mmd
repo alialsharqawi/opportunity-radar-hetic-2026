@@ -1,8 +1,10 @@
 flowchart LR
-    SRC["Public Sources\n(RSS, APIs, Demo Snapshot)"] --> DET["Deterministic Filter & Fuzzy Dedup\n(URL canon + title/date/org + timezone + $0 prize)"]
-    DET -->|"Expired / Spam / Duplicate"| AUD["Filtered Audit Log\n(0 LLM calls)"]
-    DET --> HTTP["Graceful HTTP 403 Degradation\n(WAF / Timeout -> UNVERIFIED_BLOCKED)"]
-    HTTP -->|"Blocked (skip LLM)"| HITL
-    HTTP -->|"Accessible & fit >= 45"| LLM["Free / Open-Weight LLM Layer\n(Local Ollama $0.00 / Demo Offline + Pydantic Retries)"]
-    LLM --> HITL["Human Judgment Checkpoint\n(Fine Print + Devil's Advocate + Score Override)"]
-    HITL --> EXP["Local Export\n(decisions.json + .ics Calendar)"]
+    SRC["122 Verified Public Sources\n(17 Feeds · 90 Portals · 12 Telegram · 3 APIs)"] --> PRE["Deterministic Pre-Step (radar_helper.py pre)\n(radar_collectors + radar_rules + prefetch)"]
+    PRE -->|"0 LLM tokens · Noise / Expired Filtered"| SLICE["6 Bounded Worker Slices\n(work/slice_<worker>.json)"]
+    SLICE -->|"403 / WAF / Timeout"| BLK["Graceful UNVERIFIED_BLOCKED\n(Zero Fabricated Deadlines/Prizes)"]
+    SLICE --> LLM["llm_adapter.py (6 Stage 1 Workers)\n(Ollama $0.00 / OpenAI-compat + Pydantic Retries)"]
+    LLM --> MERGE["Deterministic Merge + Dedup\n(Canonical URL + Fuzzy Title/Org/Date + personal_filter)"]
+    BLK --> MERGE
+    MERGE --> STORE["radar_store.py\n(JsonStore / Optional PgStore)"]
+    MERGE --> UI["radar_render.py (docs/index.html)\n(EN/AR RTL · Fine Print · 5Q Brief · Why Skip · Score Override)"]
+    UI --> EXP["Local Export\n(decisions.json + .ics Calendar)"]

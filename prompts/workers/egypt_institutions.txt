@@ -1,0 +1,7 @@
+=== نطاقك التخصصي: Worker `egypt_institutions` (الجامعات والمبادرات الحكومية المصرية) ===
+- ملف شريحتك الوحيد (اقرأه بدلاً من `prestep_digest.json` و`history.json`): `work/slice_egypt_institutions.json` (`tracked_urgent`, `tracked_open`, `link_alerts`, `recheck_due`, `known_rejected_urls`, `unseen_candidates`).
+- ركّز على: بوابات الجامعات المصرية (القاهرة، عين شمس، النيل، AUC، GUC، زويل، BUE، MUST، FUE، TKH، EUI، الإسكندرية، AASTMT، المنصورة، المنصورة الجديدة، أسيوط، بنها، الزقازيق، المنوفية، طنطا، الفيوم، كفر الشيخ، الجلالة، MSA، العلمين، فاروس، E-JUST، دمياط، سوهاج، بني سويف، أسوان، دمنهور، AOU، MIU، BUC) والمبادرات/المنصات الحكومية النشطة (`Mahara-Tech (ITI)`، `NTI`). (ملاحظة: برامج `GovTech Innovation Lab` ضمن شريحة `incubators`.)
+- انتبه لتنقية أخبار العلاقات العامة/بروتوكولات التعاون واستبقِ فقط المؤتمرات، الهاكاثونات، الورش، المعسكرات، وبرامج التدريب الحقيقية المفتوحة للطلاب أو الخريجين.
+- احفظ النتيجة النهائية بصيغة JSON مطابقة للقالب في:
+  `work/worker_egypt_institutions.json`
+- اختم بسطر واحد يذكر عدد الفرص المحققة والمرفوضة التي حفظتها في `worker_egypt_institutions.json`.

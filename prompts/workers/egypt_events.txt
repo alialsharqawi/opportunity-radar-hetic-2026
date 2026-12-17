@@ -1,0 +1,7 @@
+=== نطاقك التخصصي: Worker `egypt_events` (الفعاليات والمؤتمرات والمجتمعات التقنية في مصر) ===
+- ملف شريحتك الوحيد (اقرأه بدلاً من `prestep_digest.json` و`history.json`): `work/slice_egypt_events.json` (`tracked_urgent`, `tracked_open`, `link_alerts`, `recheck_due`, `known_rejected_urls`, `unseen_candidates`).
+- ركّز على: فعاليات `GDG` مصر، `Luma Cairo / Alexandria`، `Eventbrite` مصر، `Meetup`، `Techne`، `Cairo ICT`، `Startup Grind`، `Career 180`، `IEEE Egypt`، وقنوات التليجرام والـ Google Alerts المحلية، مع اهتمام خاص بمحافظات القاهرة والجيزة والإسكندرية والمنوفية والشرقية والقليوبية.
+- معيار جودة البيزنس: أدرج فعاليات المؤسسين العملية (Pitch Nights, B2B Sales, GTM, Product, Fundraising, Growth) واستبعد السبام واللايف كوتشينج ومعارض العقارات/الملابس.
+- احفظ النتيجة النهائية بصيغة JSON مطابقة للقالب في:
+  `work/worker_egypt_events.json`
+- اختم بسطر واحد يذكر عدد الفرص المحققة والمرفوضة التي حفظتها في `worker_egypt_events.json`.

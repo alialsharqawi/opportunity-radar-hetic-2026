@@ -1,0 +1,58 @@
+{
+  "version": "6.1",
+  "owner": {
+    "role": "Early-stage university student & AI software builder (sample founder profile)",
+    "country": "Egypt / Global Online",
+    "preferred_cities": [
+      "Cairo",
+      "Giza",
+      "Alexandria",
+      "Paris",
+      "Online",
+      "Remote"
+    ],
+    "academic_status": "undergrad",
+    "has_registered_company": false,
+    "mvp_project": {
+      "name": "B2B AI SaaS MVP",
+      "category": "B2B AI SaaS",
+      "stage": "Working MVP"
+    }
+  },
+  "skills": [
+    "Full-Stack Engineering",
+    "Backend & Systems",
+    "AI Agents & RAG",
+    "Cloud & DevOps",
+    "Mobile & Web Apps",
+    "FinTech & B2B SaaS",
+    "Entrepreneurship & Startup Building",
+    "Product Management & Go-to-Market"
+  ],
+  "interests_scope": [
+    "Hackathons & Tech Competitions",
+    "Business Plan, Case & Pitch Competitions",
+    "Incubators, Pre-Incubators & Accelerators",
+    "Founder-Grade Business Sessions (B2B Sales, GTM, Product, Fundraising, Growth)",
+    "Student Internships & Early-Career Training",
+    "Tech Courses, Bootcamps & Workshops",
+    "Fellowships, Grants & Cloud Credits",
+    "Tech & Founder Conferences, Meetups & Demo Days"
+  ],
+  "boost_keywords": [
+    "ai agent", "agentic", "multi-agent", "mcp", "rag", "llm",
+    "generative ai", "ai", "machine learning", "saas", "b2b", "fintech",
+    "full-stack", "backend", "cloud", "devops", "mobile", "python", "typescript", "nextjs", "fastapi",
+    "incubator", "pre-incubation", "accelerator", "venture", "founder", "startup",
+    "pitch", "demo day", "fundraising", "investor", "b2b sales", "gtm", "go-to-market",
+    "product management", "business model", "business plan", "case competition", "growth",
+    "internship", "student", "undergraduate", "bootcamp", "workshop", "course", "scholarship",
+    "ذكاء اصطناعي", "تدريب", "معسكر", "حاضنة", "مسرعة", "ريادة"
+  ],
+  "exclude_keywords": [
+    "k-12 only", "high school only", "phd only", "postdoc only",
+    "forex", "binary options", "crypto trading", "trading signals", "dropshipping",
+    "network marketing", "mlm", "get rich quick", "manifest wealth", "life coaching",
+    "tarot", "astrology", "real estate broker"
+  ]
+}

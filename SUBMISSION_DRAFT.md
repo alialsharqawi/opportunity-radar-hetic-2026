@@ -1,58 +1,38 @@
 # Devpost Submission Draft & Pre-Submit Kit
 
-> Ready-to-edit draft for the **HETIC 2026 "AI Agents for Founders Challenge"** (Deadline: Dec 18, 2026, 5:00 PM Europe/Paris / 6:00 PM Cairo).  
-> The four standalone headings below (`AI Disclosure Statement`, `Time-Saved Report`, `Human Judgment`, `Responsible AI`) are formatted for direct copy-paste into Devpost.
-
----
-
-## 1. Devpost `Project Details` Draft
-
-### Tagline
-Frugal, deterministic-first opportunity radar that deduplicates founder programs, refuses to hallucinate on blocked pages, and enforces critical thinking before you apply.
-
-### Inspiration
-Student founders lose hours every week scanning scattered hackathon directories, grant portals, and startup newsletters. Worse, naive AI scrapers create two costly errors: surfacing near-duplicate events under slightly different titles, and guessing deadlines or prizes when a portal returns HTTP `403` anti-bot blocks. We built **Opportunity Radar** to automate the repetitive triage while keeping **human critical thinking** at the center of every go/no-go decision.
-
-### What it does
-- **Deterministic Filtering & Near-Duplicate Collapsing:** Normalizes tracking URLs, collapses near-duplicate events across titles/organizers/date windows, converts deadlines to the founder's timezone, removes expired/spam listings, and distinguishes real cash awards from `$0` non-cash badge events or cloud credits.
-- **Graceful HTTP 403 Degradation:** Blocked or timed-out pages are never guessed as `rolling`; they are tagged `UNVERIFIED_BLOCKED` (`Blocked - Manual Check Required`) and routed to manual human review.
-- **Critical Thinking & Human Judgment Workbench:** Every card displays a **Fine Print Check** + raw source excerpt, a **5-Question Deep Event Brief**, a **Devil's Advocate** ("Why You Might Skip This") red-flag callout, and a **Human-in-the-Loop Decision Gate** (`Save`, `Applied`, `Dismiss`, `.ics` calendar export, Quick Note, **Override AI Score + Reason**, and exportable `decisions.json`).
-- **Zero-Cost Portability:** Runs 100% offline via `--demo` (zero API keys, zero network) or live against local open-weight Ollama (`$0.00` runtime cost) or any free-tier OpenAI-compatible endpoint.
-
-### How we built it
-- **Deterministic Core (`src/deterministic.py`):** Pure Python handling URL canonicalization, blended token-Jaccard + `SequenceMatcher` near-duplicate collapsing, `zoneinfo` deadline parsing, currency/prize classification, weighted scoring, and HTTP error classification.
-- **Model-Agnostic Frugal AI Layer (`src/llm_provider.py` + `src/schemas.py`):** Pydantic v2 schema enforcement with bounded retries (`max_retries=2`), per-run telemetry (deterministic steps, skipped LLM calls, tokens, latency, `$0.00` cost), and a live token-budget projector.
-- **Static Judge-Ready UX (`src/report_renderer.py`):** Self-contained HTML5 report (`dist/demo_report.html` and GitHub Pages `docs/index.html`) defaulting to English with an instant **EN / AR RTL** toggle and `localStorage` decision persistence.
+> Synchronized with `COPY_TO_DEVPOST.md` and `AI_DISCLOSURE.md` for the **HETIC 2026 "AI Agents for Founders Challenge"** (Deadline: Dec 18, 2026, 5:00 PM Europe/Paris / 6:00 PM Cairo).
 
 ---
 
 ## AI Disclosure Statement
 
 ### 1. Runtime AI Models (Submission Execution)
-- **Runtime Budget:** **`$0.00`** (zero paid API subscriptions or commercial model calls required at runtime).
-- **Offline Demo Mode (`--demo`, default judge quickstart):** **`0` LLM calls** and **`0` tokens** (`provider: demo`, `model: deterministic-demo`). All deduplication, timezone parsing, prize extraction, eligibility gating, 5-question briefs, and Devil's Advocate flags execute deterministically in Python.
-- **Live Open-Weight Mode (`--provider ollama`, default live config):** Configured in `.env.example` for local open-weight inference (`qwen2.5:7b` / `llama3.1` / `mistral` via `http://127.0.0.1:11434`) or any user-supplied free-tier OpenAI-compatible endpoint (`--provider openai_compat`).
-- **Projected vs. Measured Live Token Usage:** Because Ollama is not installed on the build environment (`ollama_not_installed`), live Ollama calls were not executed here; instead, the pipeline logs an explicit **projected budget** for the 22-item dataset: deterministic pre-filtering skips `6/22` items (`1` duplicate, `2` expired/excluded, `2` `UNVERIFIED_BLOCKED`, `1` low-fit `<45`), leaving **`16/22` eligible LLM calls** (`~7,680` prompt + `~3,520` completion tokens at an assumed `~480` prompt / `~220` completion tokens per call, **`$0.00` local cost**).
+- **Runtime Cost Budget:** **`$0.00`** (no paid API keys or subscription CLIs are required or used at runtime).
+- **Deterministic Core & Static Judge Demo (`0` LLM calls):** `radar_collectors.py`, `radar_rules.py`, `radar_helper.py`, and `radar_render.py` handle 122-source collection, regex noise filtering, canonical + fuzzy deduplication, scoring, HTTP `403` graceful degradation, and rendering `docs/index.html` (`162` real sanitized opportunities) with `0` LLM tokens.
+- **Open-Weight Worker Adapter (`llm_adapter.py`):** Executes the 6 Stage 1 worker prompts + optional Stage 2 synthesizer strictly via **local Ollama** (`qwen2.5:7b` / `llama3.1:8b` / `mistral:7b` at `http://127.0.0.1:11434`, `$0.00`) or any user-configured free-tier OpenAI-compatible endpoint (`RADAR_LLM_PROVIDER=openai_compat`) with Pydantic v2 bounded retries; zero `agy` calls exist in this repository.
+- **Pre-Rendered Snapshot Provenance & Projected Live Usage:** Because `ollama` is not installed on the build host (`ollama_not_installed`), live Ollama calls were not executed here (`estimate_live_llm_budget()` projects `~1,650` prompt + `~950` completion tokens per eligible slice item at `$0.00`). Note transparently that the static snapshot (`data/snapshot_enriched.json` / `docs/index.html`) captures a **full accumulated multi-source sweep** (`902` items, not daily volume) exported from the earlier personal prototype sweep (`~/.opportunity_radar` using `agy` / `gemini-4-hydrogen-high`), sanitized of all personal/third-party PII, and re-deduplicated/rendered cleanly by the ported Python modules.
 
 ### 2. AI-Assisted Building Tools (Development & Prototyping)
-- **Submission Refactoring & Engineering:** **`Gemini 4 Hydrogen High`** (via Antigravity IDE assistant) was used to help design and refactor the clean public architecture (`src/`), build the English/Arabic HTML report UX, implement `pytest` coverage, and draft documentation.
-- **Prior Local Prototype Origin (`[VERIFY]`):**
-  - `[VERIFY]` This repository was refactored from an earlier personal/local prototype (`~/.opportunity_radar`) that used the `agy` CLI (`gemini-4-hydrogen-high`) for multi-worker scraping synthesis. All `agy` and proprietary dependencies were removed from this submission's runtime.
-  - `[VERIFY]` Human team to confirm final wording against the official HETIC 2026 Devpost `Overview` tab **Equal Access AI Policy** before submitting.
+- **Engineering & Refactoring:** **`Gemini 4 Hydrogen High`** (via Antigravity IDE assistant) was used to port the real 122-source system, build `llm_adapter.py`, implement fuzzy near-duplicate collapsing (including bilingual AR/EN matches) and HTTP `403` `UNVERIFIED_BLOCKED` handling, add EN/AR RTL + Bidi isolation + score-override UI controls, sanitize the real snapshot, and write tests/docs.
+- **Original Prototype Origin (`[VERIFY]`):**
+  - `[VERIFY]` Originated from a separate local prototype (`~/.opportunity_radar`) that used the `agy` CLI (`gemini-4-hydrogen-high`) for Stage 1/2 prompts; all `agy` invocations and personal data were stripped from the ported runtime.
+  - `[VERIFY]` Confirm against the HETIC 2026 Devpost `Overview` tab **Equal Access AI Policy** before submitting.
 
 ---
 
 ## Time-Saved Report
 
-All time savings below are **transparent, formula-driven estimates** based on explicitly stated, configurable assumptions (not empirical laboratory benchmarks):
+All time-saved figures below are **transparent, conservative tiered estimates** derived from explicitly stated, configurable assumptions on a **full accumulated multi-source sweep snapshot** (`902` total items in `data/snapshot_enriched.json` + `data/snapshot_digest.json`, explicitly noted as an accumulated sweep—not daily volume):
 
-- **Assumed Manual Baseline (Before):** **`4.0 min` per raw listing** (`1.0m` open link & check duplicates + `0.75m` verify deadline/timezone + `1.25m` read fine print & cash vs. `$0` prize rules + `1.0m` risk triage & logging).
-- **Assumed Agent-Assisted + Human Checkpoint (After):** **`0.0 min`** for auto-collapsed duplicates and auto-filtered expired/spam items + **`1.0 min`** human checkpoint per ready/conditional card (skim 5Q brief, Fine Print Check, Devil's Advocate, decide) + **`2.5 min`** manual link verification per `UNVERIFIED_BLOCKED` card.
+- **Assumed Tiered Manual Baseline (Before):**
+  - **`4.0 min` per substantive listing** (`162` open + `29` near-miss = `191` items: opening link, checking dupes, verifying deadline/timezone, reading fine print, checking cash vs. non-cash terms).
+  - **`0.5 min` quick-skim triage per noise/raw item** (`218` rejected + `493` raw discovery inbox = `711` items).
+- **Assumed Agent-Assisted + Human Checkpoint (After):** **`0.0 min`** for auto-collapsed/filtered/bucketed items (`10` duplicate pairs collapsed + `218` rejected + `29` near-miss + `493` raw inbox) + **`1.0 min`** human checkpoint per ready/conditional card (`129` cards: skim Fine Print Check, 5Q Brief, Why You Might Skip, decide) + **`2.5 min`** manual verification per `UNVERIFIED_BLOCKED` card (`33` HTTP 403 cards).
 
-| Scenario | Raw Scanned | Collapsed / Filtered | Actionable Surfaced | Manual Baseline (Before) | Agent + Human Checkpoint (After) | Net Time Saved (Assumed) |
-|---|---:|---:|---|---:|---:|---:|
-| **Bundled Demo Batch** | 22 | 1 dupe + 2 filtered | **19** (`17` ready/cond. + `2` blocked) | `22 × 4.0m =` **88.0 min** | `(17 × 1.0m) + (2 × 2.5m) =` **22.0 min** | **66.0 min (75.0%)** |
-| **Illustrative Scaled Week** *(using demo ratios)* | 100 | ~5 dupes + ~9 filtered | **~86** (`77` ready/cond. + `9` blocked) | `100 × 4.0m =` **400.0 min** | `(77 × 1.0m) + (9 × 2.5m) =` **99.5 min** | **300.5 min (~5.0 hrs/wk)** |
+| Scenario | Sweep Scope & Breakdown | Filtered / Collapsed / Bucketed | Actionable Surfaced | Manual Baseline (Before) | Agent + Human Checkpoint (After) | Net Time Saved (Assumed) |
+|---|---|---|---|---:|---:|---:|
+| **Real Sanitized Snapshot** *(Full Accumulated Sweep)* | 902 items (`191` substantive · `711` noise/inbox) | 10 dupes + 218 rejected + 29 near-miss + 493 inbox | **162** (`129` ready/cond. + `33` `UNVERIFIED_BLOCKED`) | `(191×4.0m) + (711×0.5m) =` **1,119.5 min** (`18.7 hrs`) | `(129×1.0m) + (33×2.5m) =` **211.5 min** (`3.5 hrs`) | **~908.0 min (~15.1h · 81%)** |
+| **Weekly 100-Item Batch** *(illustrative, same tiered model)* | 100 items (`21` substantive [18 open + 3 near-miss] · `79` noise/inbox) | ~24 rejected + ~55 inbox + ~3 near-miss | **~18** (`15` ready/cond. + `3` blocked) | `(21×4.0m) + (79×0.5m) =` **123.5 min** | `(15×1.0m) + (3×2.5m) =` **22.5 min** | **101.0 min (~1.7h/wk · 82%)** |
 
 ---
 
@@ -60,45 +40,38 @@ All time savings below are **transparent, formula-driven estimates** based on ex
 
 | What the Agent Does | What the Human Decides | Why |
 |---|---|---|
-| Canonicalizes URLs, collapses near-duplicates, parses timezone deadlines, and filters expired/spam items. | Reviews the `Filtered Out Audit Log` if desired and adjusts `founder_profile.yaml` keywords/constraints. | Mechanical hygiene is error-prone for humans; deterministic Python handles it reliably at `0` token cost. |
-| Classifies cash vs. credits vs. `$0` non-cash prizes and checks eligibility flags against founder profile. | Evaluates whether non-cash prestige/mentorship or a conditional blocker (e.g., team size) is worth pursuing. | Strategic trade-offs (portfolio value vs. cash runway) depend on founder context, not regexes. |
-| Flags HTTP `403` / WAF / timeout pages as `UNVERIFIED_BLOCKED` with zero guessed fields. | Opens the blocked URL manually if the title looks promising, or dismisses it. | Prevents silent AI hallucination of deadlines or prize pools on anti-bot portals. |
-| Surfaces **Fine Print Check** + excerpt, **5-Question Brief**, **Devil's Advocate** red flags, and a baseline `fit_score`. | Sets final status (`Save` / `Applied` / `Dismiss`), writes Quick Notes, and can **Override AI Score + Reason** before exporting `decisions.json`. | Keeps the founder accountable as the final decision-maker with an auditable reasoning trail. |
+| Collects across 122 sources, strips nav/spam via `radar_rules.py`, canonicalizes URLs, and collapses near-duplicates (`172 → 162`). | Audits the `Rejected` and `Raw Discovery Inbox` sections if desired and tunes `profile.json` keywords. | Mechanical triage across 122 portals is error-prone; deterministic Python filters noise at `0` token cost. |
+| Evaluates eligibility flags (`undergrad`, `requires_company`, `is_free`), routes blockers to `Near-Miss` (`29`), and computes baseline `fit_score`. | Decides whether a conditional restriction or non-cash benefit is still strategically worth applying for. | Strategic ROI trade-offs depend on the founding team's goals, not static rules. |
+| Tags HTTP `403`/WAF/timeout entries (`33` items) as `UNVERIFIED_BLOCKED` (`Blocked · Manual Check`) without guessing deadlines/prizes. | Opens blocked links manually when promising or dismisses them. | Prevents silent AI hallucination of rules on anti-bot portals. |
+| Surfaces **Fine Print Check**, **5-Question Deep Event Brief**, and **"Why You Might Skip"** risk note on every card. | Sets final tracker state (`Save` / `Applied` / `Dismiss`), writes Quick Notes, and can **Override AI Score + Reason** before exporting `decisions.json`. | Keeps the human founder accountable as final decision-maker with an auditable trail. |
 
 ---
 
 ## Responsible AI
 
-- **Data Sources & Privacy (Rule #4):** The bundled `data/demo_opportunities.json` dataset and `config/personas/*.yaml` files are 100% synthetic/public-style test cases. Zero third-party personal data, private emails, cookies, or credentials are stored or processed; an automated `pytest` leak check (`tests/test_pipeline_and_safety.py`) enforces this on every run.
+- **Data Sources & Privacy (Rule #4):** All `122` configured sources in `feeds.json`, `sources_egypt.json`, `telegram_channels.txt`, and `radar_collectors.py` are public opportunity portals, feeds, channels, and APIs. The bundled `data/snapshot_enriched.json` + `data/snapshot_digest.json` snapshot strips all personal `user_status`/`user_notes`, personal profile references, and third-party contact info (`wa.me/`, WhatsApp links, Eastern Arabic numerals, phone numbers, personal-domain emails like `@gmail.com`/`@yahoo.com`/`@outlook.com`/`@hotmail.com`, and personal `@handles` — verified clean by `pytest` + PCRE2 scans).
 - **Known Limitations:**
-  - *HTTP 403 / Anti-Bot Walls:* Live portals protected by strict WAFs (e.g., Cloudflare/Devpost-style blocks) cannot be read automatically without bypassing protections, so we intentionally halt extraction and flag `UNVERIFIED_BLOCKED`.
-  - *Timezone & Stale Snapshot Risk:* Deadlines parsed from snapshots reflect the snapshot's reference clock and configured timezone (`Europe/Paris` default); rolling intakes may close early without notice.
+  - *HTTP 403 / Anti-Bot Walls:* `33` live Devpost/portal entries in the snapshot returned HTTP `403` during automated link checks; Opportunity Radar intentionally refuses to bypass WAFs and flags them `UNVERIFIED_BLOCKED`.
+  - *Language & Timezone Assumptions:* Snapshot dates reflect the `2026-12-17` `Africa/Cairo` run; rolling intakes can close early without notice.
 - **Potential Bias:**
-  - *Language & Geography Skew:* Keyword-boost scoring favors English-language listings and the user's configured `preferred_locations`, which could under-rank valid opportunities phrased in other languages or regions unless keywords are localized.
-  - *Track/Cash Bias:* Weighted scoring rewards verified cash prizes (`+6` to `+10`) and penalizes `$0` non-cash events (`-6`), which can under-value high-signal non-cash fellowships unless a human overrides the score.
+  - *Keyword & Regional Bias:* `compute_fit_score()` boosts configured `boost_keywords` and `preferred_cities`, and mixes English/Arabic source feeds; users outside those regions should customize `profile.json` and `sources_egypt.json`.
 - **Explicit Failure Cases & Safe Fallbacks:**
-  - *HTTP 403 / Timeout:* Forces `evidence_status="UNVERIFIED_BLOCKED"`, `deadline="unverified"`, `prize="unknown"`, caps `fit_score <= 45`, and skips LLM calls.
-  - *Ollama Offline or Malformed LLM JSON:* Bounded `max_retries=2` Pydantic validation; on failure, logs retry count and falls back cleanly to deterministic 5Q synthesis.
+  - *Worker Failure / Timeout:* `run_radar.sh` quarantines partial JSONs (`.partial.json`) and passes `--keep-missing` to `merge` so existing open records are preserved.
+  - *HTTP 403 / Timeout:* `check_opportunity_link()` and `prefetch_candidate_page_status()` set `blocked=True` and force `UNVERIFIED_BLOCKED`.
+  - *Malformed LLM JSON:* `llm_adapter.py` enforces Pydantic schemas with `max_retries=2` before failing safely.
 
 ---
 
-## 2. Demo Video Script (2:40 — Strictly ≤ 3:00)
+## What's Next
 
-- **0:00 – 0:25 | Hook & Problem:** Show cluttered hackathon/grant tabs. *"Student founders waste hours sifting through duplicate listings, hidden `$0` non-cash rules, and AI tools that hallucinate deadlines on HTTP 403 pages. Opportunity Radar fixes this deterministically for `$0.00`."*
-- **0:25 – 0:55 | End-to-End Run (`--demo` & `pytest`):** Run `.venv/bin/pytest -v` (`11 passed`) and `.venv/bin/python run_radar.py --demo` in terminal. Point out: `22 scanned → 1 duplicate collapsed, 2 filtered → 19 actionable (17 ready/conditional + 2 UNVERIFIED_BLOCKED)` and `16/22` projected live Ollama budget at `$0.00`.
-- **0:55 – 1:40 | Inside the Report & HTTP 403 Graceful Failure:** Open `dist/demo_report.html` (or GitHub Pages `docs/index.html`).
-  - Expand **Before vs. After Time-Saved Formula** (`88m → 22m = 66m saved`, plus 100-item weekly projection).
-  - Filter to **Blocked (Manual Check)**: show the Devpost-style `HTTP 403` card tagged `UNVERIFIED_BLOCKED` with `Deadline Unverified`, `Prize Unverified`, and zero fabricated fields.
-  - Filter to **$0 / Unverified**: show the `$0 Non-Cash` card and **Devil's Advocate** warning.
-- **1:40 – 2:20 | Human Checkpoint Pause (Critical Thinking):** On a student hackathon card, expand **Fine Print Check** (source excerpt) and **5-Question Deep Event Brief**, read **Devil's Advocate**, then click **Override Score** → set a custom score + typed reason, add a **Quick Note**, export an `.ics` deadline, and click **Export decisions.json** to display the human audit log.
-- **2:20 – 2:40 | Toggle & Wrap-up:** Click **EN / AR** to show instant RTL accessibility, flash `docs/architecture.svg` + `AI_DISCLOSURE.md`, and close.
+Next, we will ship **v8-Lite Onboarding + `Domain × Region Source Packs`**, letting any builder spin up a verified opportunity radar for a new domain or region via a source-seeder agent instead of hand-maintaining URLs. Because every feed mixes public portals, Telegram alerts, and RSS signals into one noisy stream, scaling vetted packs is the fastest path to universal founder coverage. Once sufficient verified builder shortlists exist, Opportunity Radar evolves into a **High-Intent Two-Sided Opportunity Platform ("Anti-Feed")**, connecting ecosystem organizers directly with relevant, pre-qualified student builders through structured proof-of-work signals rather than algorithmic social-media ads. That closes the loop between discovering niche opportunities (`$0.00` client-side triage) and helping genuine programs reach the right teams without spam.
 
 ---
 
-## 3. Pre-Submit Checklist (Manual Human Steps)
+## Demo Video Script (2:45 — Strictly ≤ 3:00)
 
-- [ ] **Team Roster (Devpost):** Add all 2–4 student team members before Dec 18, 2026, 5:00 PM Europe/Paris / 6:00 PM Cairo.
-- [ ] **Student Enrollment Proof:** Keep valid student enrollment proof ready for every teammate.
-- [ ] **Equal Access AI Policy Check:** Verify every `[VERIFY]` box in [AI_DISCLOSURE.md](AI_DISCLOSURE.md) against the Devpost `Overview` tab policy.
-- [ ] **Public GitHub + Optional GitHub Pages:** Push `~/opportunity-radar-hetic-2026` to a public GitHub repo; optionally enable GitHub Pages on `main` → `/docs` for 1-click judge testing via `docs/index.html`.
-- [ ] **3:2 Thumbnail & Video:** Capture `docs/screenshots/thumbnail-3x2.png` from `dist/demo_report.html` and upload the ≤ 3:00 video.
+- **0:00 – 0:25 | Hook & Problem:** Show cluttered portals. *"Student founders waste hours checking 100+ portals, duplicate posts, and AI tools that guess rules on HTTP 403 pages. Opportunity Radar is a real 122-source hybrid system refactored to run on open-weight models for `$0.00` with human critical thinking built in."*
+- **0:25 – 0:55 | CLI & Tests:** Run `.venv/bin/pytest -v` (`10 passed`) and `python radar_helper.py render --enriched data/snapshot_enriched.json --digest data/snapshot_digest.json --output dist/radar_report.html`. Note `172 → 162` real duplicates collapsed (including bilingual AR/EN duplicates like GDG AAST) and `33` HTTP `403` items flagged `UNVERIFIED_BLOCKED`.
+- **0:55 – 1:40 | Inside the Real Report & Time-Saved Funnel:** Open `https://alialsharqawi.github.io/opportunity-radar-hetic-2026/`. Show the Hero KPI strip (`902`-item accumulated sweep → `162` surfaced, `29` Closing ≤ 7d matching the Closing Soon banner, `~15.1h (81%)` conservative tiered time saved), `Top 3 Picks`, and filter to `Evidence: Blocked (Manual Check)` to highlight `Creators AI Winter Challenge` (`HTTP 403`, zero guessed rules).
+- **1:40 – 2:25 | Human Judgment Checkpoint:** Inspect `DevFest Cairo 2026` (`Collapsed duplicate` badge + `Fine Print Check` + `Why You Might Skip` tight-deadline warning + expanded `Deep Event Brief`), then click **✏️ Override Score**, enter a custom score + reason, add a Quick Note, click `⬇ .ics`, and click **💾 Export decisions.json**.
+- **2:25 – 2:45 | Bilingual RTL & Disclosure:** Click **🌐 EN / AR** to demonstrate instant RTL switching, briefly show `docs/architecture.png` + `AI_DISCLOSURE.md`, and close.

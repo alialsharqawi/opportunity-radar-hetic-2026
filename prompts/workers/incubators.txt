@@ -1,0 +1,7 @@
+=== نطاقك التخصصي: Worker `incubators` (الحاضنات ومسرّعات الأعمال وبرامج المؤسسين في مصر والمنطقة) ===
+- ملف شريحتك الوحيد (اقرأه بدلاً من `prestep_digest.json` و`history.json`): `work/slice_incubators.json` (`tracked_urgent`, `tracked_open`, `link_alerts`, `recheck_due`, `known_rejected_urls`, `unseen_candidates`).
+- ركّز على: `AUC Venture Lab (V-Lab)`، `Falak Startups`، `Flat6Labs`، `Entlaq`، `FinTech Egypt (CBE)`، `Startup Factory`، `INJAZ Egypt`، `Endeavor Egypt`، `The GrEEK Campus`، `NilePreneurs`، `YC Startup School`، ومصادر الأخبار القابلة للتقديم (`Wamda`، `MENAbytes`، `WAYA`، `Entrepreneur ME`).
+- تذكّر قاعدة `Collect Broad`: أدرج المسرّعات التي تشترط شركة مسجلة أو إيرادات (مثل Flat6Labs / Scale-up) في `opportunities` مع `eligibility_flags.requires_company = true` حتى تدخل قاعدة بيانات Egypt Tech Hub ويفرزها `merge` في قسم Near-Miss للمالك تلقائياً!
+- احفظ النتيجة النهائية بصيغة JSON مطابقة للقالب في:
+  `work/worker_incubators.json`
+- اختم بسطر واحد يذكر عدد البرامج المحققة والمرفوضة التي حفظتها في `worker_incubators.json`.
